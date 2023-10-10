@@ -13,6 +13,11 @@ using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 
+using System.ComponentModel;
+using System.Drawing;
+using System.Data;
+using System.IO.Ports;
+
 namespace MZ21_ADCTester
 {
     /// <summary>
@@ -23,6 +28,11 @@ namespace MZ21_ADCTester
         public MainWindow()
         {
             InitializeComponent();
+        }
+
+        private void PageTestADC_Loaded(object sender, RoutedEventArgs e)
+        {
+
         }
     }
 }
