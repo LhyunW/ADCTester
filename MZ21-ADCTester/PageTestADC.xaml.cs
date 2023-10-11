@@ -29,7 +29,7 @@ namespace MZ21_ADCTester
     /// </summary>
     public partial class PageTestADC : UserControl
     {
-        MczComm _mczComm;
+        IMCZComm _mczComm;
         bool _isPossibleRefresh;
         public PageTestADC()
         {
@@ -40,9 +40,6 @@ namespace MZ21_ADCTester
             SetAxixLimitDefault();
             SetTBLimitsEnable(!(bool)CbAutoScale.IsChecked);
 
-            _mczComm = new MczComm();
-            _mczComm.OnDataRead += OnDataRead;
-
             DispatcherTimer timer = new DispatcherTimer();      //객체생성
             timer.Interval = TimeSpan.FromMilliseconds(500);    //시간간격 설정
             timer.Tick += new EventHandler(MainUITimerTick);    //이벤트 추가
@@ -51,7 +48,7 @@ namespace MZ21_ADCTester
 
         private void MainUITimerTick(object sender, EventArgs e)
         {
-            if(_mczComm.VDCDataList != null && _mczComm.VDCDataList.Count > 0)
+            if(_mczComm != null && _mczComm.VDCDataList != null && _mczComm.VDCDataList.Count > 0)
             {
                 LBCurrIdx.Content = "IDX: " + _mczComm.VDCDataList.Last().Index;
             }
@@ -90,27 +87,82 @@ namespace MZ21_ADCTester
                 return;
             }
 
-            if (!_mczComm.IsConnected)
+            if (_mczComm == null || !_mczComm.IsConnected)
             {
-                _mczComm.Connect(CBPorts.SelectedItem.ToString(), baudRate);
+                _mczComm = new MCZComm();
+                ((MCZComm)_mczComm).OnDataRead += OnDataRead;
+                ((MCZComm)_mczComm).Connect(CBPorts.SelectedItem.ToString(), baudRate);
                 Properties.Settings.Default.BaudRate = baudRate;
                 Properties.Settings.Default.Save();
 
-                BtnConnect.Content = "Disconnect";
-                CBPorts.IsEnabled = false;
-                TBBaudRate.IsEnabled = false;
+                DisableConUI(true);
                 _isPossibleRefresh = true;
                 //timerUpdateVolt.Start();
             }
             else
             {
                 _mczComm.Disconnect();
-                BtnConnect.Content = "Connect";
-                CBPorts.IsEnabled = true;
-                TBBaudRate.IsEnabled = true;
+                DisableConUI(false);
                 //timerUpdateVolt.Stop();
             }
             //RefreshForm();
+        }
+
+        private void BtnConnectTCP_Click(object sender, RoutedEventArgs e)
+        {
+            int port;
+            if (!int.TryParse(TBTcpPort.Text, out port))
+            {
+                TBTcpPort.Text = "" + Properties.Settings.Default.TCPPort;
+                return;
+            }
+
+            if (_mczComm == null || !_mczComm.IsConnected)
+            {
+                _mczComm = new MCZCommTcp();
+                ((MCZCommTcp)_mczComm).OnDataRead += OnDataRead;
+                ((MCZCommTcp)_mczComm).Connect(TBHostName.Text, port);
+                Properties.Settings.Default.TCPHostName = TBHostName.Text;
+                Properties.Settings.Default.TCPPort = port;
+                Properties.Settings.Default.Save();
+
+                DisableConUI(true);
+                _isPossibleRefresh = true;
+                //timerUpdateVolt.Start();
+            }
+            else
+            {
+                DisableConUI(false);
+                _mczComm.Disconnect();
+
+                //timerUpdateVolt.Stop();
+            }
+        }
+
+        private void DisableConUI(bool disable)
+        {
+            if(disable)
+            {
+                RbSerial.IsEnabled = false;
+                RbTCP.IsEnabled = false;
+                BtnConnect.Content = "Disconnect";
+                CBPorts.IsEnabled = false;
+                TBBaudRate.IsEnabled = false;
+                BtnConnectTCP.Content = "Disconnect";
+                TBHostName.IsEnabled = false;
+                TBTcpPort.IsEnabled = false;
+            }
+            else
+            {
+                RbSerial.IsEnabled = true;
+                RbTCP.IsEnabled = true;
+                BtnConnect.Content = "Connect";
+                CBPorts.IsEnabled = true;
+                TBBaudRate.IsEnabled = true;
+                BtnConnectTCP.Content = "Connect";
+                TBHostName.IsEnabled = true;
+                TBTcpPort.IsEnabled = true;
+            }
         }
 
         double[] _idxs;
@@ -379,6 +431,29 @@ namespace MZ21_ADCTester
         private void BtnAxixLimitsDefault_Click(object sender, RoutedEventArgs e)
         {
             SetAxixLimitDefault();
+        }
+
+        private void RadioButton_Checked(object sender, RoutedEventArgs e)
+        {
+            var radioButton = (RadioButton)sender;
+
+            string tag = radioButton.Tag as string;
+            switch(tag)
+            {
+                case "Serial":
+                    PNSerial.Visibility = Visibility.Visible;
+                    PNTcp.Visibility = Visibility.Collapsed;
+                    break;
+                case "TCP":
+                    PNSerial.Visibility = Visibility.Collapsed;
+                    PNTcp.Visibility = Visibility.Visible;
+                    break;
+            }
+        }
+
+        private void UserControl_Loaded(object sender, RoutedEventArgs e)
+        {
+            RbTCP.IsChecked = true;
         }
     }
 }

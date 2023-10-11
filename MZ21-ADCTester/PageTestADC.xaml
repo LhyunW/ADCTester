@@ -6,10 +6,10 @@
              xmlns:local="clr-namespace:MZ21_ADCTester"
              xmlns:properties="clr-namespace:MZ21_ADCTester.Properties"
              xmlns:dx="http://schemas.devexpress.com/winfx/2008/xaml/core" x:Class="MZ21_ADCTester.PageTestADC"
-             mc:Ignorable="d" d:DesignHeight="800" d:DesignWidth="1200">
+             mc:Ignorable="d" d:DesignHeight="800" d:DesignWidth="1200" Loaded="UserControl_Loaded">
     <Grid Background="White">
         <Grid.RowDefinitions>
-            <RowDefinition Height="100" />
+            <RowDefinition Height="120" />
             <RowDefinition />
         </Grid.RowDefinitions>
         <Grid.ColumnDefinitions>
@@ -17,25 +17,34 @@
             <ColumnDefinition Width="*" />
         </Grid.ColumnDefinitions>
         <StackPanel Orientation="Horizontal" Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2">
-            <GroupBox Header="접속" Margin="10,0,0,0">
-                <StackPanel Orientation="Horizontal" Margin="0,0,0,-5">
-                    <StackPanel>
-                        <Label Content="Ports" VerticalAlignment="Center" Height="25"/>
-                        <Label Content="BaudRate" VerticalAlignment="Center" Height="25"/>
+            <GroupBox Header="접속" Margin="10,0,0,0" Width="210">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal">
+                        <RadioButton x:Name="RbSerial" Content="Serial" Tag="Serial" Checked="RadioButton_Checked"/>
+                        <RadioButton x:Name="RbTCP" Content="TCP/IP" Tag="TCP" Checked="RadioButton_Checked" Margin="10,0,0,0"/>
                     </StackPanel>
-                    <StackPanel Margin="10,0,0,0" >
-                        <ComboBox x:Name="CBPorts" Width="125" SelectionChanged="CBPorts_SelectionChanged" DropDownOpened="CBPorts_DropDownOpened" Height="25" />
-                        <TextBox x:Name="TBBaudRate" Width="125" Text="{Binding BaudRate, Source={x:Static properties:Settings.Default}}" Height="25"/>
-                        <Button x:Name="BtnConnect" Content="Connect" Width="125" VerticalAlignment="Center" Click="BtnConnect_Click" Margin="0,5,0,0"/>
+                    <StackPanel x:Name="PNSerial" Orientation="Horizontal" Margin="0,0,0,-5">
+                        <StackPanel Width="70">
+                            <Label Content="Ports" VerticalAlignment="Center" Height="25"/>
+                            <Label Content="BaudRate" VerticalAlignment="Center" Height="25"/>
+                        </StackPanel>
+                        <StackPanel Margin="10,0,0,0" >
+                            <ComboBox x:Name="CBPorts" Width="115" SelectionChanged="CBPorts_SelectionChanged" DropDownOpened="CBPorts_DropDownOpened" Height="25" />
+                            <TextBox x:Name="TBBaudRate" Width="115" Text="{Binding BaudRate, Source={x:Static properties:Settings.Default}}" Height="25"/>
+                            <Button x:Name="BtnConnect" Content="Connect" Width="115" VerticalAlignment="Center" Click="BtnConnect_Click" Margin="0,5,0,0"/>
+                        </StackPanel>
                     </StackPanel>
-                </StackPanel>
-            </GroupBox>
-            <GroupBox Header="설정" Width="320" Margin="10,0,0,0" >
-                <StackPanel Orientation="Horizontal">
-                    <CheckBox x:Name="CbWriteFile" Content="Write File" Click="CbWriteFile_Click" VerticalContentAlignment="Center" Margin="20,0,0,0"/>
-                    <Label x:Name="LBCurrIdx" Content="" VerticalAlignment="Center" Margin="20,0,0,0"/>
-                    <TextBlock x:Name="tbRecv" TextWrapping="Wrap" Text="Recv: " Padding="20,0,0,0" VerticalAlignment="Center"/>
-                    <TextBlock x:Name="tbOut" TextWrapping="Wrap" Text="Out: " VerticalAlignment="Center" Padding="20,0,0,0"/>
+                    <StackPanel x:Name="PNTcp" Orientation="Horizontal" Margin="0,0,0,-5">
+                        <StackPanel Width="70">
+                            <Label Content="HostName" VerticalAlignment="Center" Height="25"/>
+                            <Label Content="Port" VerticalAlignment="Center" Height="25"/>
+                        </StackPanel>
+                        <StackPanel Margin="10,0,0,0" >
+                            <TextBox x:Name="TBHostName" Width="115" Text="{Binding TCPHostName, Source={x:Static properties:Settings.Default}}" Height="25"/>
+                            <TextBox x:Name="TBTcpPort" Width="115" Text="{Binding TCPPort, Source={x:Static properties:Settings.Default}}" Height="25"/>
+                            <Button x:Name="BtnConnectTCP" Content="Connect" Width="115" VerticalAlignment="Center" Margin="0,5,0,0" Click="BtnConnectTCP_Click"/>
+                        </StackPanel>
+                    </StackPanel>
                 </StackPanel>
             </GroupBox>
             <GroupBox Header="그래프" Margin="10,0,0,0" >
@@ -72,6 +81,14 @@
                     <Button x:Name="BtnDefaultLimits" Content="Default" Margin="10,0,0,0" Click="BtnAxixLimitsDefault_Click"/>
                 </StackPanel>
             </GroupBox>
+            <GroupBox Header="설정" Width="320" Margin="10,0,0,0" >
+                <StackPanel Orientation="Horizontal">
+                    <CheckBox x:Name="CbWriteFile" Content="Write File" Click="CbWriteFile_Click" VerticalContentAlignment="Center" Margin="20,0,0,0"/>
+                    <Label x:Name="LBCurrIdx" Content="" VerticalAlignment="Center" Margin="20,0,0,0"/>
+                    <TextBlock x:Name="tbRecv" TextWrapping="Wrap" Text="Recv: " Padding="20,0,0,0" VerticalAlignment="Center"/>
+                    <TextBlock x:Name="tbOut" TextWrapping="Wrap" Text="Out: " VerticalAlignment="Center" Padding="20,0,0,0"/>
+                </StackPanel>
+            </GroupBox>
             <Button Content="Test" Width="75" Click="Button_Click" Margin="200,0,0,0" Visibility="Collapsed"/>
         </StackPanel>
         <Border Grid.Row="1" Grid.Column="1">
@@ -80,8 +97,8 @@
                     <ColumnDefinition/>
                 </Grid.ColumnDefinitions>
                 <Grid.RowDefinitions>
-                    <RowDefinition Height="*" />
-                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
                 <Panels:WaveChart x:Name="ChartVdc" Grid.Row="0"  Grid.ColumnSpan="3" AxesChanged="ChartVdc1_AxesChanged"/>
                 <!--<WpfPlot   AxesChanged="ChartVdc1_AxesChanged"/>-->
@@ -103,7 +120,7 @@
                 <WpfPlot Grid.Row="1" x:Name="ChartVdc2" />
             </Grid>
         </Border>
-        <GroupBox Margin="10,10,0,0" Grid.Row="1" Header="파형 정보">
+        <GroupBox Margin="10,10,0,10" Grid.Row="1" Header="파형 정보">
             <Panels:PanelSignalInfo x:Name="PnSignalInfo"/>
         </GroupBox>
     </Grid>

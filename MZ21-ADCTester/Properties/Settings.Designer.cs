@@ -46,5 +46,29 @@ namespace MZ21_ADCTester.Properties {
                 this["IsWriteFile"] = value;
             }
         }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("169.254.17.2")]
+        public string TCPHostName {
+            get {
+                return ((string)(this["TCPHostName"]));
+            }
+            set {
+                this["TCPHostName"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("2000")]
+        public int TCPPort {
+            get {
+                return ((int)(this["TCPPort"]));
+            }
+            set {
+                this["TCPPort"] = value;
+            }
+        }
     }
 }
