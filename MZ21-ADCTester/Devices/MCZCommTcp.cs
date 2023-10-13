@@ -90,6 +90,10 @@ namespace Mintech.Devices
                     networkStream = _tcpClient.GetStream();
                     streamReader = new StreamReader(networkStream, Encoding.UTF8);
                 }
+                else
+                {
+                    return false;
+                }
 
                 //if (ar.AsyncWaitHandle.WaitOne(TimeSpan.FromSeconds(4), false))
                 //{

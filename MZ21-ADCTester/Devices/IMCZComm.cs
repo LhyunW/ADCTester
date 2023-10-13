@@ -6,6 +6,24 @@ using System.Threading.Tasks;
 
 namespace Mintech.Devices
 {
+    public class VDCItem
+    {
+        public int Index;
+        public double V;
+        public double I;
+        public double Frequency;
+        public int PointsInCycle;
+
+        public VDCItem(int index, double v, double i, int pointsInCycle, double freq)
+        {
+            this.Index = index;
+            this.V = v;
+            this.I = i;
+            this.Frequency = freq;
+            this.PointsInCycle = pointsInCycle;
+        }
+    }
+
     public enum CurrentRange
     {
         A04 = '1',
@@ -76,24 +94,6 @@ namespace Mintech.Devices
             this.Freq = freq;
             this.Delay = delay;
             this.IsSingle = single;
-        }
-    }
-
-    public class VDCItem
-    {
-        public int Index;
-        public double V;
-        public double I;
-        public double Frequency;
-        public int PointsInCycle;
-
-        public VDCItem(int index, double v, double i, int pointsInCycle, double freq)
-        {
-            this.Index = index;
-            this.V = v;
-            this.I = i;
-            this.Frequency = freq;
-            this.PointsInCycle = pointsInCycle;
         }
     }
 

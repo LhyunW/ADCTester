@@ -254,8 +254,6 @@ namespace MZ21_ADCTester
             file.Dispose();
         }
 
-        int k = 0;
-
         private void Button_Click(object sender, RoutedEventArgs e)
         {
             //var vdcItems = new List<VDCItem>();

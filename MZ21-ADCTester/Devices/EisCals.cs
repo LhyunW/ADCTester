@@ -174,9 +174,9 @@ namespace Mintech.Devices
             {
                 if (index > iStrtIdx && index < iStopIdx)
                 {
-                    double num5 = Math.Sqrt(Math.Pow(psPlotOrgEis.vsMeas[index].rdRe - psPlotOrgEis.vsMeas[iStrtIdx].rdRe, 2.0) + 
-                                Math.Pow(psPlotOrgEis.vsMeas[index].rdIm - psPlotOrgEis.vsMeas[iStrtIdx].rdIm, 2.0)) * 
-                                Math.Sqrt(Math.Pow(psPlotOrgEis.vsMeas[iStopIdx].rdRe - psPlotOrgEis.vsMeas[index].rdRe, 2.0) + 
+                    double num5 = Math.Sqrt(Math.Pow(psPlotOrgEis.vsMeas[index].rdRe - psPlotOrgEis.vsMeas[iStrtIdx].rdRe, 2.0) +
+                                Math.Pow(psPlotOrgEis.vsMeas[index].rdIm - psPlotOrgEis.vsMeas[iStrtIdx].rdIm, 2.0)) *
+                                Math.Sqrt(Math.Pow(psPlotOrgEis.vsMeas[iStopIdx].rdRe - psPlotOrgEis.vsMeas[index].rdRe, 2.0) +
                                 Math.Pow(psPlotOrgEis.vsMeas[iStopIdx].rdIm - psPlotOrgEis.vsMeas[index].rdIm, 2.0));
                     if (num5 >= num3)
                     {

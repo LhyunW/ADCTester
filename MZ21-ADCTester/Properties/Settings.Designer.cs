@@ -70,5 +70,29 @@ namespace MZ21_ADCTester.Properties {
                 this["TCPPort"] = value;
             }
         }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("169.254.17.2")]
+        public string CalibTCPHostName {
+            get {
+                return ((string)(this["CalibTCPHostName"]));
+            }
+            set {
+                this["CalibTCPHostName"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("2000")]
+        public int CalibTCPPort {
+            get {
+                return ((int)(this["CalibTCPPort"]));
+            }
+            set {
+                this["CalibTCPPort"] = value;
+            }
+        }
     }
 }

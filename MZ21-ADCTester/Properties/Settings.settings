@@ -14,5 +14,11 @@
     <Setting Name="TCPPort" Type="System.Int32" Scope="User">
       <Value Profile="(Default)">2000</Value>
     </Setting>
+    <Setting Name="CalibTCPHostName" Type="System.String" Scope="User">
+      <Value Profile="(Default)">169.254.17.2</Value>
+    </Setting>
+    <Setting Name="CalibTCPPort" Type="System.Int32" Scope="User">
+      <Value Profile="(Default)">2000</Value>
+    </Setting>
   </Settings>
 </SettingsFile>

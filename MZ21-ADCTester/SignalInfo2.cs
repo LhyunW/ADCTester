@@ -26,7 +26,7 @@ namespace MZ21_ADCTester
             get => _signalInfoI;
         }
 
-        public Complex Impedence
+        public Complex Impedance
         {
             get => _impedence;
         }
