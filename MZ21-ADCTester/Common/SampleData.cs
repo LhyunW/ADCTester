@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-using Mintech.Devices;
+using Mintech.Device;
 
 namespace MZ21_ADCTester
 {

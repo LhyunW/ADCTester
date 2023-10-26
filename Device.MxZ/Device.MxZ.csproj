@@ -35,6 +35,8 @@
     <Prefer32Bit>false</Prefer32Bit>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="DevExpress.Data.v22.2, Version=22.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.Xpo.v22.2, Version=22.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
     <Reference Include="System" />
     <Reference Include="System.ComponentModel.DataAnnotations" />
     <Reference Include="System.Core" />
@@ -55,6 +57,7 @@
     <Compile Include="Packets\ConfigStruct.cs" />
     <Compile Include="Packets\DeviceStruct.cs" />
     <Compile Include="Packets\FlowStruct.cs" />
+    <Compile Include="Packets\NewFlowStruct.cs" />
     <Compile Include="Packets\NoiseStruct.cs" />
     <Compile Include="Packets\RangeStruct.cs" />
     <Compile Include="Utilities\Extensions.cs" />

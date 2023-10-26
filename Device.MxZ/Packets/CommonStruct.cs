@@ -191,4 +191,115 @@ namespace Mintech.Device.MxZ.Packets
             pinnedArr.Free();
         }
     }
+
+    [Serializable]
+    [StructLayout(LayoutKind.Sequential, Pack = 1)]
+    public struct st_dds_cond // 0xDA
+    {
+        public uint DDSMode;// 1 : Triangle
+                            // 2 : Sine
+                            // 3 : Square
+        public float DDSFrequency;
+        public float DDSPhase;
+
+        public st_dds_cond(byte init)
+        {
+            DDSMode = 0;
+            DDSFrequency = 0;
+            DDSPhase = 0;
+        }
+
+        public byte[] ToByteArray()
+        {
+            int Size = Marshal.SizeOf(this);
+            byte[] arr;
+            arr = new byte[Size];
+            IntPtr Ptr = Marshal.AllocHGlobal(Size);
+            Marshal.StructureToPtr(this, Ptr, false);
+            Marshal.Copy(Ptr, arr, 0, Size);
+            Marshal.FreeHGlobal(Ptr);
+            return arr;
+        }
+
+        public void ToWritePtr(byte[] Arr)
+        {
+            GCHandle pinnedArr = GCHandle.Alloc(Arr, GCHandleType.Pinned);
+            this = (st_dds_cond)Marshal.PtrToStructure(pinnedArr.AddrOfPinnedObject(), typeof(st_dds_cond));
+            pinnedArr.Free();
+        }
+    }
+
+    [Serializable]
+    [StructLayout(LayoutKind.Sequential, Pack = 1)]
+    public struct st_adc_cond // 0xDB
+    {
+        public float ADCFilter; // 0 : Wideband filter
+                                // 1 : Wideband filter BW 433khz
+                                // 2 : Sinc6 filter
+                                // 3 : Sinc3 filter
+                                // 4 : Sinc3 filter with 50 Hz and 60 Hz rejection
+        public float ADCDataRate; // 0.01~921600
+
+        public st_adc_cond(byte init)
+        {
+            ADCFilter = 0;
+            ADCDataRate = 0;
+        }
+
+        public byte[] ToByteArray()
+        {
+            int Size = Marshal.SizeOf(this);
+            byte[] arr;
+            arr = new byte[Size];
+            IntPtr Ptr = Marshal.AllocHGlobal(Size);
+            Marshal.StructureToPtr(this, Ptr, false);
+            Marshal.Copy(Ptr, arr, 0, Size);
+            Marshal.FreeHGlobal(Ptr);
+            return arr;
+        }
+
+        public void ToWritePtr(byte[] Arr)
+        {
+            GCHandle pinnedArr = GCHandle.Alloc(Arr, GCHandleType.Pinned);
+            this = (st_adc_cond)Marshal.PtrToStructure(pinnedArr.AddrOfPinnedObject(), typeof(st_adc_cond));
+            pinnedArr.Free();
+        }
+    }
+
+    [Serializable]
+    [StructLayout(LayoutKind.Sequential, Pack = 1)]
+    public struct st_range_cond // 0xDC
+    {
+        public byte Range;  // 1 : 4A
+                            // 2 : 2A
+                            // 3 : 400mA
+                            // 4 : 200mA
+        [MarshalAs(UnmanagedType.ByValArray, SizeConst = 3)]
+        public byte[] Padding;
+
+        public st_range_cond(byte init)
+        {
+            Range = 4;
+            Padding = new byte[3];
+        }
+
+        public byte[] ToByteArray()
+        {
+            int Size = Marshal.SizeOf(this);
+            byte[] arr;
+            arr = new byte[Size];
+            IntPtr Ptr = Marshal.AllocHGlobal(Size);
+            Marshal.StructureToPtr(this, Ptr, false);
+            Marshal.Copy(Ptr, arr, 0, Size);
+            Marshal.FreeHGlobal(Ptr);
+            return arr;
+        }
+
+        public void ToWritePtr(byte[] Arr)
+        {
+            GCHandle pinnedArr = GCHandle.Alloc(Arr, GCHandleType.Pinned);
+            this = (st_range_cond)Marshal.PtrToStructure(pinnedArr.AddrOfPinnedObject(), typeof(st_range_cond));
+            pinnedArr.Free();
+        }
+    }
 }

@@ -7,14 +7,21 @@ using System.Threading;
 using System.IO.Ports;
 using System.Diagnostics;
 using System.ComponentModel;
+using System.Net;
+using System.Net.NetworkInformation;
+using System.Net.Sockets;
+using System.IO;
 
-namespace Mintech.Devices
+namespace Mintech.Device
 {
-    public class MCZComm : IMCZComm
+    public class MCZCommTcp : IMCZComm
     {
         public DataReadEventHandler OnDataRead;
 
-        private SerialPort _serial;
+        private TcpClient _tcpClient;
+        private NetworkStream networkStream;
+        private StreamReader streamReader;
+
         private Thread _readThread;
         private Object _monitorLock = new Object();
 
@@ -30,7 +37,7 @@ namespace Mintech.Devices
         }
 
         #region Properties
-        public bool IsConnected => _serial == null ? false : _serial.IsOpen;
+        public bool IsConnected => _tcpClient == null ? false : _tcpClient.Connected;
         public bool IsMeasuring => _isMeasuring;
 
         public DateTime StartTime => _startTime;
@@ -49,7 +56,7 @@ namespace Mintech.Devices
         // ------------------------------------
         //
         // ------------------------------------
-        public MCZComm()
+        public MCZCommTcp()
         {
             //this._serial.DataReceived += new SerialDataReceivedEventHandler(EventDataReceived);
         }
@@ -57,7 +64,7 @@ namespace Mintech.Devices
         // ------------------------------------
         //
         // ------------------------------------
-        ~MCZComm()
+        ~MCZCommTcp()
         {
             Disconnect();
         }
@@ -65,66 +72,51 @@ namespace Mintech.Devices
         // -------------------------------------------------------
         // open communication port
         // -------------------------------------------------------
-        public bool Connect(string port, int baudrate)
+        public bool Connect(string hostName, int port)
         {
             if (this.IsConnected) return true;
-            this._serial = new SerialPort();
-            // TODO:
-            // 예외:
-            //   T:System.UnauthorizedAccessException:
-            //     포트에 액세스할 수 없습니다. 또는 지정된 된 COM 포트를 열에 이미 현재 프로세스 또는 시스템에서 다른 프로세스는 System.IO.Ports.SerialPort
-            //     인스턴스 또는 관리 되지 않는 코드입니다.
-            //
-            //   T:System.ArgumentOutOfRangeException:
-            //     이 인스턴스에 대 한 속성 중 하나 이상이 올바르지 않습니다. 예를 들어는 System.IO.Ports.SerialPort.Parity,
-            //     System.IO.Ports.SerialPort.DataBits, 또는 System.IO.Ports.SerialPort.Handshake
-            //     속성이 잘못 된 값 이며, System.IO.Ports.SerialPort.BaudRate 보다 작거나 같으면 0;는 System.IO.Ports.SerialPort.ReadTimeout
-            //     또는 System.IO.Ports.SerialPort.WriteTimeout 속성 보다 작은 0 이며 아닌 경우 System.IO.Ports.SerialPort.InfiniteTimeout합니다.
-            //
-            //   T:System.ArgumentException:
-            //     포트 이름을 "COM"으로 시작 되지 않습니다. 또는 포트의 파일 형식이 지원 되지 않습니다.
-            //
-            //   T:System.IO.IOException:
-            //     포트가 잘못 된 상태입니다. 또는 기본 포트의 상태를 설정 하지 못했습니다. 이 매개 변수가 전달 되는 예를 들어 System.IO.Ports.SerialPort
-            //     개체가 잘못 되었습니다.
-            //
-            //   T:System.InvalidOperationException:
-            //     현재 인스턴스에서 지정된 된 포트는 System.IO.Ports.SerialPort 가 이미 열려 있습니다.
 
             try
             {
-                // ---------------------------------------------------------
-                // Set comport
-                // ---------------------------------------------------------
-                this._serial.PortName = port;
-                this._serial.BaudRate = baudrate;
-                this._serial.DataBits = 8;
-                this._serial.StopBits = StopBits.One;
-                this._serial.Parity = Parity.None;
-                this._serial.Handshake = Handshake.None;
+                _tcpClient = new TcpClient();
 
-                this._serial.RtsEnable = true;
-                this._serial.DtrEnable = true;
+                _tcpClient.SendTimeout = 2000;
+                _tcpClient.ReceiveTimeout = 4000;
+                _tcpClient.NoDelay = true;
 
-                this._serial.ReadTimeout = 3000;
-                this._serial.ReadBufferSize = 2048;
-                this._serial.WriteBufferSize = 2048;
-
-                this._serial.Open();
-                if (!this._serial.IsOpen)
+                _tcpClient.Connect(hostName, port);
+                if (_tcpClient.Connected)
+                {
+                    networkStream = _tcpClient.GetStream();
+                    streamReader = new StreamReader(networkStream, Encoding.UTF8);
+                }
+                else
                 {
                     return false;
                 }
-                //_serial.ReadTo("\r\n");
+
+                //if (ar.AsyncWaitHandle.WaitOne(TimeSpan.FromSeconds(4), false))
+                //{
+                //    _tcpClient.EndConnect(ar);
+
+
+                //    trialsDisconnection = 0;
+                //}
+                //else
+                //{
+                //    _tcpClient.Close();
+                //    SocketException SocketEx = new SocketException(10060);
+                //    ErrorMessage = SocketEx.Message;
+                //    isConnected = false;
+                //}
             }
             catch (Exception ex)
             {
+                Debug.WriteLine(ex.StackTrace);
                 Debug.WriteLine(ex.Message);
-                Disconnect();
+                //isConnected = false;
                 return false;
             }
-
-            this._serial.DiscardInBuffer();
 
             this._readThread = new Thread(new ThreadStart(this.ReadDataThreadFunc));
             this._readThread.IsBackground = true;
@@ -135,8 +127,8 @@ namespace Mintech.Devices
 
         public void Disconnect()
         {
-            this._serial?.Close();
-            this._serial = null;
+            this._tcpClient?.Close();
+            this._tcpClient = null;
         }
 
         private void ReadDataThreadFunc()
@@ -149,7 +141,7 @@ namespace Mintech.Devices
                 string res;
                 try
                 {
-                    res = _serial.ReadTo("\r\n");
+                    res = streamReader.ReadLine();
 
                     var resSplit = res.Split(',');
                     var idx = int.Parse(resSplit[0]);
@@ -158,7 +150,7 @@ namespace Mintech.Devices
                     var vdc1 = double.Parse(resSplit[3]);
                     var vdc2 = double.Parse(resSplit[4]);
 
-                    if(idx == 0)
+                    if (idx == 0)
                     {
                         if (VDCDataList.Count > 0)
                         {

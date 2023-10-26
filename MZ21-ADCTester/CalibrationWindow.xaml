@@ -20,21 +20,20 @@
             </TabItem>
             <TabItem Header="AC ADC">
                 <Grid>
-                    <ComboBox x:Name="CbACADCCurrent" Width="120" Margin="0,0,201,257" SelectionChanged="CbACADCCurrent_SelectionChanged">
+                    <ComboBox x:Name="CbACADCCurrent" Width="120" Margin="0,0,201,257" SelectionChanged="CbACADCCurrent_SelectionChanged" HorizontalAlignment="Left" VerticalAlignment="Top">
                         <ComboBoxItem>4A</ComboBoxItem>
                         <ComboBoxItem>2A</ComboBoxItem>
                         <ComboBoxItem>400mA</ComboBoxItem>
                         <ComboBoxItem>200mA</ComboBoxItem>
-                        <ComboBoxItem>IAC</ComboBoxItem>
                     </ComboBox>
-                    <DataGrid Name="DgAcAdc" AutoGenerateColumns="True" Height="150" Margin="0,25,0,102" CellEditEnding="DgAcAdc_CellEditEnding" />
+                    <DataGrid Name="DgAcAdc" AutoGenerateColumns="True" Height="150" Margin="0,25,0,102" CellEditEnding="DgAcAdc_CellEditEnding" CanUserSortColumns="False" />
                     <Button x:Name="BtnApplyACADC" Content="Apply" HorizontalAlignment="Left" VerticalAlignment="Top" Width="75" Margin="166,255,0,0" Click="BtnApplyACADC_Click"/>
                     <Button x:Name="BtnResetACADC" Content="Reset" HorizontalAlignment="Left" VerticalAlignment="Top" Width="75" Margin="246,255,0,0" Click="BtnResetACADC_Click"/>
                 </Grid>
             </TabItem>
             <TabItem Header="DC ADC">
                 <Grid>
-                    <DataGrid Name="DgDcAdc" AutoGenerateColumns="True" Height="150" Margin="0,25,0,102" CellEditEnding="DgDcAdc_CellEditEnding" />
+                    <DataGrid Name="DgDcAdc" AutoGenerateColumns="True" Height="150" Margin="0,25,0,102" CellEditEnding="DgDcAdc_CellEditEnding" CanUserSortColumns="False" />
                     <Button x:Name="BtnApplyDcAdc" Content="Apply" HorizontalAlignment="Left" VerticalAlignment="Top" Width="75" Margin="166,255,0,0" Click="BtnApplyDcAdc_Click" />
                     <Button x:Name="BtnResetDcAdc" Content="Reset" HorizontalAlignment="Left" VerticalAlignment="Top" Width="75" Margin="246,255,0,0" Click="BtnResetDcAdc_Click" />
                 </Grid>

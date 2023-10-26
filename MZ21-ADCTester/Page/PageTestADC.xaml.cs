@@ -19,7 +19,7 @@ using System.Windows.Threading;
 using System.ComponentModel;
 
 using ScottPlot;
-using Mintech.Devices;
+using Mintech.Device;
 using MathNet.Numerics.LinearAlgebra;
 using MathNet.Numerics;
 namespace MZ21_ADCTester

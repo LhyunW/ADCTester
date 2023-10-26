@@ -34,5 +34,15 @@ namespace MZ21_ADCTester
         {
 
         }
+
+        private void BtnTestADC_Click(object sender, RoutedEventArgs e)
+        {
+            new ADCCalibWindow().ShowDialog();
+        }
+
+        private void BtnTestImpedance_Click(object sender, RoutedEventArgs e)
+        {
+            new TestImpedanceWindow().ShowDialog();
+        }
     }
 }

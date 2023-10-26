@@ -19,10 +19,10 @@ using System.Windows.Threading;
 using System.ComponentModel;
 
 using ScottPlot;
-using Mintech.Devices;
 using MathNet.Numerics.LinearAlgebra;
 using MathNet.Numerics;
 
+using Mintech.Device;
 using Mintech.Device.MxZ;
 using Mintech.Device.MxZ.Packets;
 
@@ -35,6 +35,7 @@ namespace MZ21_ADCTester
     {
         MxZCom _mxzComm;
         bool _isPossibleRefresh;
+        bool _isChkErrStarted;
         public PageADCCalib()
         {
             InitializeComponent();
@@ -99,14 +100,11 @@ namespace MZ21_ADCTester
                     DisableConUI(true);
                     _isPossibleRefresh = true;
                 }
-                //timerUpdateVolt.Start();
             }
             else
             {
                 DisableConUI(false);
                 _mxzComm.Disconnect();
-
-                //timerUpdateVolt.Stop();
             }
         }
 
@@ -118,6 +116,7 @@ namespace MZ21_ADCTester
                 TBHostName.IsEnabled = false;
                 TBTcpPort.IsEnabled = false;
                 BtnStartTest.IsEnabled = true;
+                BtnCalibration.IsEnabled = true;
             }
             else
             {
@@ -125,6 +124,7 @@ namespace MZ21_ADCTester
                 TBHostName.IsEnabled = true;
                 TBTcpPort.IsEnabled = true;
                 BtnStartTest.IsEnabled = false;
+                BtnCalibration.IsEnabled = false;
             }
         }
 
@@ -179,6 +179,32 @@ namespace MZ21_ADCTester
             {
                 WriteDataFile2(vdcItems);
             }
+
+            if (_isChkErrStarted)
+            {
+                double vPer = 0.01;
+                double iPer = 0.01;
+                var vp = (_errChkLimitVMax - _errChkLimitVMin) * (vPer);
+                var ip = (_errChkLimitIMax - _errChkLimitIMin) * (iPer);
+                var outterVMax = _errChkLimitVMax + vp;
+                var innerVMax = _errChkLimitVMax - vp;
+                var outterVMin = _errChkLimitVMin - vp;
+                var innerVMin = _errChkLimitVMin + vp;
+
+                var outterIMax = _errChkLimitIMax + ip;
+                var innerIMax = _errChkLimitIMax - ip;
+                var outterIMin = _errChkLimitIMin - ip;
+                var innerIMin = _errChkLimitIMin + ip;
+
+                if (vdc1s.Max() > outterVMax || vdc1s.Max() < innerVMax
+                    || vdc1s.Min() < outterVMin || vdc1s.Min() > innerVMin
+                    || vdc2s.Max() > outterIMax || vdc2s.Max() < innerIMax
+                    || vdc2s.Min() < outterIMin || vdc2s.Min() > innerIMin)
+                {
+                    WriteDataFile3(vdcItems);
+                }
+            }
+
             recvCnt = (recvCnt + 1) % (int.MaxValue - 1);
             if (_isPossibleRefresh)
             {
@@ -283,6 +309,37 @@ namespace MZ21_ADCTester
             }
             file.WriteLine();
 
+            file.Flush();
+            file.Close();
+            file.Dispose();
+        }
+
+        public void WriteDataFile3(List<VDCItem> vdcItems)
+        {
+            var targForderPath = string.Format("{0}Data\\{1}\\", AppDomain.CurrentDomain.BaseDirectory, _chkErrDirName);
+            var filePath = string.Format("{0}ADCData_{1}.csv", targForderPath, DateTime.Now.ToString("yyyyMMddHHmmss"));
+
+            var di = new DirectoryInfo(targForderPath);
+            if (!di.Exists)
+            {
+                di.Create();
+            }
+
+            StreamWriter file;
+            try
+            {
+                file = new StreamWriter(filePath, false);
+            }
+            catch (Exception e)
+            {
+                Debug.WriteLine(e.StackTrace);
+                return;
+            }
+
+            foreach (var vdcItem in vdcItems)
+            {
+                file.WriteLine("{0},{1},{2},", vdcItem.Index, vdcItem.V, vdcItem.I);
+            }
             file.Flush();
             file.Close();
             file.Dispose();
@@ -446,12 +503,15 @@ namespace MZ21_ADCTester
                     BtnStartTest.Content = "START";
                     timer.Stop();
                     timer = null;
+                    RBTestModeSingle.IsEnabled = true;
+                    RBTestModeAuto.IsEnabled = true;
                 }
                 else
                 {
                     _isTesting = true;
                     BtnStartTest.Content = "STOP";
-
+                    RBTestModeSingle.IsEnabled = false;
+                    RBTestModeAuto.IsEnabled = false;
                     timer = new DispatcherTimer();      //객체생성
                     timer.Interval = TimeSpan.FromMilliseconds(100);    //시간간격 설정
                     timer.Tick += new EventHandler(MainUITimerTick);    //이벤트 추가
@@ -472,6 +532,148 @@ namespace MZ21_ADCTester
                 _cbWindow = new CalibrationWindow(_mxzComm);
                 _cbWindow.Show();
             }
+        }
+
+        private void BtnXMaxDoubling_Click(object sender, RoutedEventArgs e)
+        {
+            ChartVdc.AxisLimitXMax *= 2.0;
+            ChartVdc.AxisLimitXMin *= 2.0;
+            RefrashLimitValues();
+        }
+
+        private void BtnXMaxHalving_Click(object sender, RoutedEventArgs e)
+        {
+            ChartVdc.AxisLimitXMax /= 2.0;
+            ChartVdc.AxisLimitXMin /= 2.0;
+            RefrashLimitValues();
+        }
+
+        private void RBSettingRange_Checked(object sender, RoutedEventArgs e)
+        {
+            if(_mxzComm.IsConnected)
+            {
+                var name = ((RadioButton)sender).Name;
+                int range = name == "RBSettingRange4A" ? 1
+                    : name == "RBSettingRange2A" ? 2
+                    : name == "RBSettingRange02A" ? 3 : 4;
+
+                var ddsCond = new st_range_cond(0);
+                //ddsCond.Range = range;
+                //_mxzComm.WriteData( DDSMode)
+            }
+        }
+
+        private void TbChkErrLimit_LostFocus(object sender, RoutedEventArgs e)
+        {
+            if (sender is TextBox)
+            {
+                var tbox = (TextBox)sender;
+                var tbName = ((TextBox)sender).Name;
+                double limit;
+                if (!double.TryParse(tbox.Text, out limit))
+                {
+                    RefrashLimitValues();
+                    return;
+                }
+                switch (tbName)
+                {
+                    case "TbChkErrLimitVMax":
+                        if (limit > ChartVdc.AxisLimitXMin)
+                        {
+                            ChartVdc.AxisLimitXMax = limit;
+                        }
+                        break;
+                    case "TbChkErrLimitVMin":
+                        if (ChartVdc.AxisLimitXMax > limit)
+                        {
+                            ChartVdc.AxisLimitXMin = limit;
+                        }
+                        break;
+                    case "TbChkErrLimitIMax":
+                        if (limit > ChartVdc.AxisLimitYMin)
+                        {
+                            ChartVdc.AxisLimitYMax = limit;
+                        }
+                        break;
+                    case "TbChkErrLimitIMin":
+                        if (ChartVdc.AxisLimitYMax > limit)
+                        {
+                            ChartVdc.AxisLimitYMin = limit;
+                        }
+                        break;
+                    default:
+                        return;
+                }
+            }
+        }
+
+        double _errChkLimitVMax;
+        double _errChkLimitVMin;
+        double _errChkLimitIMax;
+        double _errChkLimitIMin;
+        string _chkErrDirName;
+        private void BtnStartLogErr_Click(object sender, RoutedEventArgs e)
+        {
+            if (_isChkErrStarted)
+            {
+                _isChkErrStarted = false;
+                BtnStartLogErr.Content = "START";
+                TbChkErrLimitVMax.IsEnabled = true;
+                TbChkErrLimitVMin.IsEnabled = true;
+                TbChkErrLimitIMax.IsEnabled = true;
+                TbChkErrLimitIMin.IsEnabled = true;
+            }
+            else
+            {
+                double limit;
+                if (!double.TryParse(TbChkErrLimitVMax.Text, out limit))
+                {
+                    MessageBox.Show("올바른 V Max 값을 입력하세요.");
+                    return;
+                }
+                _errChkLimitVMax = limit;
+
+                if (!double.TryParse(TbChkErrLimitVMin.Text, out limit))
+                {
+                    MessageBox.Show("올바른 V Min 값을 입력하세요.");
+                    return;
+                }
+                _errChkLimitVMin = limit;
+
+                if (!double.TryParse(TbChkErrLimitIMax.Text, out limit))
+                {
+                    MessageBox.Show("올바른 I Max 값을 입력하세요.");
+                    return;
+                }
+                _errChkLimitIMax = limit;
+
+                if (!double.TryParse(TbChkErrLimitIMin.Text, out limit))
+                {
+                    MessageBox.Show("올바른 I Min 값을 입력하세요.");
+                    return;
+                }
+                _errChkLimitIMin = limit;
+
+                if(_errChkLimitVMin >= _errChkLimitVMax
+                    || _errChkLimitIMin >= _errChkLimitIMax)
+                {
+                    MessageBox.Show("Max값은 Min값보다 커야합니다.");
+                    return;
+                }
+
+                _chkErrDirName = "CheckErrerLog_" + DateTime.Now.ToString("yyyyMMdd_HHmmss");
+                _isChkErrStarted = true;
+                BtnStartLogErr.Content = "STOP";
+                TbChkErrLimitVMax.IsEnabled = false;
+                TbChkErrLimitVMin.IsEnabled = false;
+                TbChkErrLimitIMax.IsEnabled = false;
+                TbChkErrLimitIMin.IsEnabled = false;
+            }
+        }
+
+        private void UserControl_Unloaded(object sender, RoutedEventArgs e)
+        {
+            _mxzComm?.Disconnect();
         }
     }
 }

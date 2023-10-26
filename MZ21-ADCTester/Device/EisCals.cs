@@ -6,7 +6,7 @@
 
 using System;
 
-namespace Mintech.Devices
+namespace Mintech.Device
 {
     public class EisCals
     {

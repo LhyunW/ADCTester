@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Mintech.Devices
+namespace Mintech.Device
 {
     public class VDCItem
     {

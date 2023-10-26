@@ -63,9 +63,10 @@ namespace Mintech.Device.MxZ.Packets
             pinnedArr.Free();
         }
     }
+
     [Serializable]
     [StructLayout(LayoutKind.Sequential, Pack = 1)]
-    public struct st_calib_ac_adc_data3
+    public struct st_calib_ac_adc_data2
     {
         public float Factor;
         [MarshalAs(UnmanagedType.ByValArray, SizeConst = 6)]
@@ -75,7 +76,7 @@ namespace Mintech.Device.MxZ.Packets
         [MarshalAs(UnmanagedType.ByValArray, SizeConst = 6)]
         public float[] CoeffC;
 
-        public st_calib_ac_adc_data3(byte init)
+        public st_calib_ac_adc_data2(byte init)
         {
             Factor = 0;
             CoeffR = new float[6];
@@ -98,7 +99,7 @@ namespace Mintech.Device.MxZ.Packets
         public void ToWritePtr(byte[] Arr)
         {
             GCHandle pinnedArr = GCHandle.Alloc(Arr, GCHandleType.Pinned);
-            this = (st_calib_ac_adc_data3)Marshal.PtrToStructure(pinnedArr.AddrOfPinnedObject(), typeof(st_calib_ac_adc_data3));
+            this = (st_calib_ac_adc_data2)Marshal.PtrToStructure(pinnedArr.AddrOfPinnedObject(), typeof(st_calib_ac_adc_data2));
             pinnedArr.Free();
         }
     }
@@ -107,37 +108,54 @@ namespace Mintech.Device.MxZ.Packets
     [StructLayout(LayoutKind.Sequential, Pack = 1)]
     public struct st_calib_ac_adc_data
     {
-        public st_calib_ac_adc_data3 VAC1OffsetFactor;
-        public st_calib_ac_adc_data3 VAC1GainFactor;
-        public st_calib_ac_adc_data3 VAC2OffsetFactor;
-        public st_calib_ac_adc_data3 VAC2GainFactor;
-        public st_calib_ac_adc_data3 VAC3OffsetFactor;
-        public st_calib_ac_adc_data3 VAC3GainFactor;
-        public st_calib_ac_adc_data3 VAC4OffsetFactor;
-        public st_calib_ac_adc_data3 VAC4GainFactor;
-        public st_calib_ac_adc_data3 IACOffsetFactor;
-        public st_calib_ac_adc_data3 IACGainFactor;
+        public st_calib_ac_adc_data2 VAC1OffsetFactor;
+        public st_calib_ac_adc_data2 VAC1GainFactor;
+        public st_calib_ac_adc_data2 IAC1OffsetFactor;
+        public st_calib_ac_adc_data2 IAC1GainFactor;
         public float VI1PhaseCorrection;
+
+        public st_calib_ac_adc_data2 VAC2OffsetFactor;
+        public st_calib_ac_adc_data2 VAC2GainFactor;
+        public st_calib_ac_adc_data2 IAC2OffsetFactor;
+        public st_calib_ac_adc_data2 IAC2GainFactor;
         public float VI2PhaseCorrection;
+
+        public st_calib_ac_adc_data2 VAC3OffsetFactor;
+        public st_calib_ac_adc_data2 VAC3GainFactor;
+        public st_calib_ac_adc_data2 IAC3OffsetFactor;
+        public st_calib_ac_adc_data2 IAC3GainFactor;
         public float VI3PhaseCorrection;
+
+        public st_calib_ac_adc_data2 VAC4OffsetFactor;
+        public st_calib_ac_adc_data2 VAC4GainFactor;
+        public st_calib_ac_adc_data2 IAC4OffsetFactor;
+        public st_calib_ac_adc_data2 IAC4GainFactor;
         public float VI4PhaseCorrection;
 
         public st_calib_ac_adc_data(byte init)
         {
-            VAC1OffsetFactor = new st_calib_ac_adc_data3(0);
-            VAC1GainFactor = new st_calib_ac_adc_data3(0);
-            VAC2OffsetFactor = new st_calib_ac_adc_data3(0);
-            VAC2GainFactor = new st_calib_ac_adc_data3(0);
-            VAC3OffsetFactor = new st_calib_ac_adc_data3(0);
-            VAC3GainFactor = new st_calib_ac_adc_data3(0);
-            VAC4OffsetFactor = new st_calib_ac_adc_data3(0);
-            VAC4GainFactor = new st_calib_ac_adc_data3(0);
-            IACOffsetFactor = new st_calib_ac_adc_data3(0);
-            IACGainFactor = new st_calib_ac_adc_data3(0);
-
+            VAC1OffsetFactor = new st_calib_ac_adc_data2(0);
+            VAC1GainFactor = new st_calib_ac_adc_data2(0);
+            IAC1OffsetFactor = new st_calib_ac_adc_data2(0);
+            IAC1GainFactor = new st_calib_ac_adc_data2(0);
             VI1PhaseCorrection = 0;
+
+            VAC2OffsetFactor = new st_calib_ac_adc_data2(0);
+            VAC2GainFactor = new st_calib_ac_adc_data2(0);
+            IAC2OffsetFactor = new st_calib_ac_adc_data2(0);
+            IAC2GainFactor = new st_calib_ac_adc_data2(0);
             VI2PhaseCorrection = 0;
+
+            VAC3OffsetFactor = new st_calib_ac_adc_data2(0);
+            VAC3GainFactor = new st_calib_ac_adc_data2(0);
+            IAC3OffsetFactor = new st_calib_ac_adc_data2(0);
+            IAC3GainFactor = new st_calib_ac_adc_data2(0);
             VI3PhaseCorrection = 0;
+
+            VAC4OffsetFactor = new st_calib_ac_adc_data2(0);
+            VAC4GainFactor = new st_calib_ac_adc_data2(0);
+            IAC4OffsetFactor = new st_calib_ac_adc_data2(0);
+            IAC4GainFactor = new st_calib_ac_adc_data2(0);
             VI4PhaseCorrection = 0;
         }
 
@@ -234,6 +252,7 @@ namespace Mintech.Device.MxZ.Packets
             pinnedArr.Free();
         }
     }
+
     public struct st_calib_eis_data
     {
         st_calib_eis_data2 EisFactor00;

@@ -248,12 +248,16 @@ namespace MZ21_ADCTester
             {
                 list.Add(new KeyValuePair<string, string>("Offset", string.Format(NF, "{0:%.3pV}", this.Magnitude[0])));
                 list.Add(new KeyValuePair<string, string>("Peak", string.Format(NF, "{0:%.3pV}", this.Magnitude[Cycles] * Math.Sqrt(2))));
+                list.Add(new KeyValuePair<string, string>("PeakMax", string.Format(NF, "{0:%.3pV}", this.Samples.Max())));
+                list.Add(new KeyValuePair<string, string>("PeakMin", string.Format(NF, "{0:%.3pV}", this.Samples.Min())));
                 list.Add(new KeyValuePair<string, string>("Magnitude", string.Format(NF, "{0:%.3pVrms}", this.Magnitude[Cycles])));
             }
             else
             {
                 list.Add(new KeyValuePair<string, string>("Offset", string.Format(NF, "{0:%.3pA}", this.Magnitude[0])));
                 list.Add(new KeyValuePair<string, string>("Peak", string.Format(NF, "{0:%.3pA}", this.Magnitude[Cycles] * Math.Sqrt(2))));
+                list.Add(new KeyValuePair<string, string>("PeakMax", string.Format(NF, "{0:%.3pA}", this.Samples.Max())));
+                list.Add(new KeyValuePair<string, string>("PeakMin", string.Format(NF, "{0:%.3pA}", this.Samples.Min())));
                 list.Add(new KeyValuePair<string, string>("Magnitude", string.Format(NF, "{0:%.3pArms}", this.Magnitude[Cycles])));
             }
             list.Add(new KeyValuePair<string, string>("Phase", string.Format(NF, "{0:%.3f°}", this.PhaseInDegree[Cycles])));

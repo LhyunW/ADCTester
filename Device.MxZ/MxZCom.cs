@@ -399,6 +399,45 @@ namespace Mintech.Device.MxZ
             return true;
         }
 
+        public bool WriteData(st_dds_cond data)
+        {
+            if (mComm.WriteToDevice(CommandSet.SET_DDS_COND, 0, data.ToByteArray()) == false)
+            {
+                //Connect();
+                return false;
+            }
+            return true;
+        }
+
+        public bool WriteData(st_adc_cond data)
+        {
+            if (mComm.WriteToDevice(CommandSet.SET_ADC_COND, 0, data.ToByteArray()) == false)
+            {
+                //Connect();
+                return false;
+            }
+            return true;
+        }
+
+        public bool WriteData(st_range_cond data)
+        {
+            if (mComm.WriteToDevice(CommandSet.SET_RANGE_COND, 0, data.ToByteArray()) == false)
+            {
+                //Connect();
+                return false;
+            }
+            return true;
+        }
+
+        public bool WriteData(st_eis_test_procedure_condition data)
+        {
+            if (mComm.WriteToDevice(CommandSet.SET_EIS_TEST_PROCEDURE_CONDITION, 0, data.ToByteArray()) == false)
+            {
+                //Connect();
+                return false;
+            }
+            return true;
+        }
         #endregion Write
 
         #region Read
@@ -815,11 +854,46 @@ namespace Mintech.Device.MxZ
             return true;
         }
 
+        // 0xED : GET_CALIBRATION_EIS
         public bool ReadData(ref st_calib_eis_data data)
         {
             byte[] buf;
 
             buf = mComm.ReadFromDevice(CommandSet.GET_CALIBRATION_EIS);
+
+            if (buf == null)
+            {
+                //Connect();
+                return false;
+            }
+
+            data.ToWritePtr(buf);
+            return true;
+        }
+
+        // 0xD1 GET_ACIA_STATUS
+        public bool ReadData(ref st_acia_status data)
+        {
+            byte[] buf;
+
+            buf = mComm.ReadFromDevice(CommandSet.GET_ACIA_STATUS);
+
+            if (buf == null)
+            {
+                //Connect();
+                return false;
+            }
+
+            data.ToWritePtr(buf);
+            return true;
+        }
+
+        // 0xD4 GET_EIS_TEST_PROCEDURE_RESULT
+        public bool ReadData(ref st_eis_test_procedure_result data)
+        {
+            byte[] buf;
+
+            buf = mComm.ReadFromDevice(CommandSet.GET_EIS_TEST_PROCEDURE_RESULT);
 
             if (buf == null)
             {

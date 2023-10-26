@@ -89,6 +89,8 @@ namespace MZ21_ADCTester
                 ACADCCalibItems = new ObservableCollection<CalibItem>();
                 ACADCCalibItems.Add(new CalibItem("VAC Offset", (double)_stCalibAcAdcData.VAC1OffsetFactor.Factor));
                 ACADCCalibItems.Add(new CalibItem("VAC Gain", (double)_stCalibAcAdcData.VAC1GainFactor.Factor));
+                ACADCCalibItems.Add(new CalibItem("IAC Offset", (double)_stCalibAcAdcData.IAC1OffsetFactor.Factor));
+                ACADCCalibItems.Add(new CalibItem("IAC Gain", (double)_stCalibAcAdcData.IAC1GainFactor.Factor));
                 ACADCCalibItems.Add(new CalibItem("Phase Correction", (double)_stCalibAcAdcData.VI1PhaseCorrection));
                 DgAcAdc.ItemsSource = ACADCCalibItems;
             }
@@ -97,6 +99,8 @@ namespace MZ21_ADCTester
                 ACADCCalibItems = new ObservableCollection<CalibItem>();
                 ACADCCalibItems.Add(new CalibItem("VAC Offset", (double)_stCalibAcAdcData.VAC2OffsetFactor.Factor));
                 ACADCCalibItems.Add(new CalibItem("VAC Gain", (double)_stCalibAcAdcData.VAC2GainFactor.Factor));
+                ACADCCalibItems.Add(new CalibItem("IAC Offset", (double)_stCalibAcAdcData.IAC2OffsetFactor.Factor));
+                ACADCCalibItems.Add(new CalibItem("IAC Gain", (double)_stCalibAcAdcData.IAC2GainFactor.Factor));
                 ACADCCalibItems.Add(new CalibItem("Phase Correction", (double)_stCalibAcAdcData.VI2PhaseCorrection));
                 DgAcAdc.ItemsSource = ACADCCalibItems;
             }
@@ -105,6 +109,8 @@ namespace MZ21_ADCTester
                 ACADCCalibItems = new ObservableCollection<CalibItem>();
                 ACADCCalibItems.Add(new CalibItem("VAC Offset", (double)_stCalibAcAdcData.VAC3OffsetFactor.Factor));
                 ACADCCalibItems.Add(new CalibItem("VAC Gain", (double)_stCalibAcAdcData.VAC3GainFactor.Factor));
+                ACADCCalibItems.Add(new CalibItem("IAC Offset", (double)_stCalibAcAdcData.IAC3OffsetFactor.Factor));
+                ACADCCalibItems.Add(new CalibItem("IAC Gain", (double)_stCalibAcAdcData.IAC3GainFactor.Factor));
                 ACADCCalibItems.Add(new CalibItem("Phase Correction", (double)_stCalibAcAdcData.VI3PhaseCorrection));
                 DgAcAdc.ItemsSource = ACADCCalibItems;
             }
@@ -113,14 +119,9 @@ namespace MZ21_ADCTester
                 ACADCCalibItems = new ObservableCollection<CalibItem>();
                 ACADCCalibItems.Add(new CalibItem("VAC Offset", (double)_stCalibAcAdcData.VAC4OffsetFactor.Factor));
                 ACADCCalibItems.Add(new CalibItem("VAC Gain", (double)_stCalibAcAdcData.VAC4GainFactor.Factor));
+                ACADCCalibItems.Add(new CalibItem("IAC Offset", (double)_stCalibAcAdcData.IAC4OffsetFactor.Factor));
+                ACADCCalibItems.Add(new CalibItem("IAC Gain", (double)_stCalibAcAdcData.IAC4GainFactor.Factor));
                 ACADCCalibItems.Add(new CalibItem("Phase Correction", (double)_stCalibAcAdcData.VI4PhaseCorrection));
-                DgAcAdc.ItemsSource = ACADCCalibItems;
-            }
-            if (CbACADCCurrent.SelectedIndex == 4)
-            {
-                ACADCCalibItems = new ObservableCollection<CalibItem>();
-                ACADCCalibItems.Add(new CalibItem("Offset", (double)_stCalibAcAdcData.IACOffsetFactor.Factor));
-                ACADCCalibItems.Add(new CalibItem("Gain", (double)_stCalibAcAdcData.IACGainFactor.Factor));
                 DgAcAdc.ItemsSource = ACADCCalibItems;
             }
         }
@@ -172,6 +173,12 @@ namespace MZ21_ADCTester
                                 _stCalibAcAdcData.VAC1GainFactor.Factor = (float)calibItem.Value;
                                 break;
                             case 2:
+                                _stCalibAcAdcData.IAC1OffsetFactor.Factor = (float)calibItem.Value;
+                                break;
+                            case 3:
+                                _stCalibAcAdcData.IAC1GainFactor.Factor = (float)calibItem.Value;
+                                break;
+                            case 4:
                                 _stCalibAcAdcData.VI1PhaseCorrection = (float)calibItem.Value;
                                 break;
                         }
@@ -187,6 +194,12 @@ namespace MZ21_ADCTester
                                 _stCalibAcAdcData.VAC2GainFactor.Factor = (float)calibItem.Value;
                                 break;
                             case 2:
+                                _stCalibAcAdcData.IAC2OffsetFactor.Factor = (float)calibItem.Value;
+                                break;
+                            case 3:
+                                _stCalibAcAdcData.IAC2GainFactor.Factor = (float)calibItem.Value;
+                                break;
+                            case 4:
                                 _stCalibAcAdcData.VI2PhaseCorrection = (float)calibItem.Value;
                                 break;
                         }
@@ -202,6 +215,12 @@ namespace MZ21_ADCTester
                                 _stCalibAcAdcData.VAC3GainFactor.Factor = (float)calibItem.Value;
                                 break;
                             case 2:
+                                _stCalibAcAdcData.IAC3OffsetFactor.Factor = (float)calibItem.Value;
+                                break;
+                            case 3:
+                                _stCalibAcAdcData.IAC3GainFactor.Factor = (float)calibItem.Value;
+                                break;
+                            case 4:
                                 _stCalibAcAdcData.VI3PhaseCorrection = (float)calibItem.Value;
                                 break;
                         }
@@ -217,19 +236,13 @@ namespace MZ21_ADCTester
                                 _stCalibAcAdcData.VAC4GainFactor.Factor = (float)calibItem.Value;
                                 break;
                             case 2:
+                                _stCalibAcAdcData.IAC4OffsetFactor.Factor = (float)calibItem.Value;
+                                break;
+                            case 3:
+                                _stCalibAcAdcData.IAC4GainFactor.Factor = (float)calibItem.Value;
+                                break;
+                            case 4:
                                 _stCalibAcAdcData.VI4PhaseCorrection = (float)calibItem.Value;
-                                break;
-                        }
-                    }
-                    else if (CbACADCCurrent.SelectedIndex == 4)
-                    {
-                        switch (rowIndex)
-                        {
-                            case 0:
-                                _stCalibAcAdcData.IACOffsetFactor.Factor = (float)calibItem.Value;
-                                break;
-                            case 1:
-                                _stCalibAcAdcData.IACGainFactor.Factor = (float)calibItem.Value;
                                 break;
                         }
                     }

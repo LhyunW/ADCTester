@@ -93,10 +93,15 @@
     <Compile Include="CalibrationWindow.xaml.cs">
       <DependentUpon>CalibrationWindow.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Devices\IMCZComm.cs" />
-    <Compile Include="Devices\MCZCommTcp.cs" />
-    <Compile Include="PageADCCalib.xaml.cs">
+    <Compile Include="ViewModel\ListItemTestResult.cs" />
+    <Compile Include="Common\TestResult.cs" />
+    <Compile Include="Device\IMCZComm.cs" />
+    <Compile Include="Device\MCZCommTcp.cs" />
+    <Compile Include="Page\PageADCCalib.xaml.cs">
       <DependentUpon>PageADCCalib.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Page\PageTestImpedance.xaml.cs">
+      <DependentUpon>PageTestImpedance.xaml</DependentUpon>
     </Compile>
     <Compile Include="Panels\LissajousChart.xaml.cs">
       <DependentUpon>LissajousChart.xaml</DependentUpon>
@@ -111,9 +116,15 @@
     <Compile Include="Primer\ComparisonExtension.cs" />
     <Compile Include="Primer\NumericFormatter.cs" />
     <Compile Include="Primer\StringExtension.cs" />
-    <Compile Include="SignalInfo.cs" />
-    <Compile Include="SignalInfo2.cs" />
-    <Compile Include="SampleData.cs" />
+    <Compile Include="Common\SignalInfo.cs" />
+    <Compile Include="Common\SignalInfo2.cs" />
+    <Compile Include="Common\SampleData.cs" />
+    <Compile Include="ADCCalibWindow.xaml.cs">
+      <DependentUpon>ADCCalibWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="TestImpedanceWindow.xaml.cs">
+      <DependentUpon>TestImpedanceWindow.xaml</DependentUpon>
+    </Compile>
     <Page Include="CalibrationWindow.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
@@ -126,17 +137,21 @@
       <DependentUpon>App.xaml</DependentUpon>
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="Devices\EisCals.cs" />
-    <Compile Include="Devices\MCZComm.cs" />
+    <Compile Include="Device\EisCals.cs" />
+    <Compile Include="Device\MCZComm.cs" />
     <Compile Include="MainWindow.xaml.cs">
       <DependentUpon>MainWindow.xaml</DependentUpon>
       <SubType>Code</SubType>
     </Compile>
-    <Page Include="PageADCCalib.xaml">
+    <Page Include="Page\PageADCCalib.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="PageTestADC.xaml">
+    <Page Include="Page\PageTestADC.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Page\PageTestImpedance.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
@@ -152,9 +167,17 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
+    <Page Include="ADCCalibWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="TestImpedanceWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="PageTestADC.xaml.cs">
+    <Compile Include="Page\PageTestADC.xaml.cs">
       <DependentUpon>PageTestADC.xaml</DependentUpon>
     </Compile>
     <Compile Include="Properties\AssemblyInfo.cs">
