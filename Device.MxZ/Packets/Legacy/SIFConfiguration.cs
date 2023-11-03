@@ -8,7 +8,7 @@ namespace Mintech.Device.MxZ.Packets
         [MarshalAs(UnmanagedType.ByValArray, SizeConst = 4)]
         public byte[] IpAddress;
         public int Port;
- 
+
         public stConnTargetCfg(byte init)
         {
             IpAddress = new byte[4];

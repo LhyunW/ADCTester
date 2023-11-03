@@ -22,7 +22,6 @@ namespace Mintech.Device
         private DateTime _startTime;
         private DateTime _endTime;
 
-        public MeasureParam MeasureParam;
         public List<VDCItem> VDCDataList
         {
             get;
@@ -37,13 +36,6 @@ namespace Mintech.Device
         public DateTime EndTime => _endTime;
         public long TestTimeTicks => ((_isMeasuring ? DateTime.Now : _endTime) - StartTime).Ticks;
 
-        public int TotalTestFreqLen
-        {
-            get => MeasureParam.IsSingle == UseSingle.YES ? 1
-                : MeasureParam.Freq == Freqeuncy.F23
-                ? MeasureParam.Decade == Decade.D3 ? 12 : 23 //Freqeuncy.F23, Decade.D6
-                : MeasureParam.Decade == Decade.D3 ? 15 : 29; //Freqeuncy.F29, Decade.D6
-        }
         #endregion Properties
 
         // ------------------------------------

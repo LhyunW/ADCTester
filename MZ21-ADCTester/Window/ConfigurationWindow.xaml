@@ -1,0 +1,27 @@
+﻿<Window x:Class="MZ21_ADCTester.ConfigurationWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:MZ21_ADCTester"
+        mc:Ignorable="d"
+        Title="Configuration" Height="400" Width="500">
+    <Grid>
+        <TabControl Margin="10,10,10,10">
+            <TabItem Header="Manufac">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <DataGrid Name="DgManufacInfo" AutoGenerateColumns="True" CanUserSortColumns="False" CellEditEnding="DgManufacInfo_CellEditEnding" />
+                    <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,10,0,0" HorizontalAlignment="Right">
+                        <Button x:Name="BtnApplyManufacInfo" Content="Apply" HorizontalAlignment="Left" VerticalAlignment="Top" Width="75" Click="BtnApplyManufacInfo_Click" IsEnabled="False"/>
+                        <Button x:Name="BtnResetManufacInfo" Content="Reset" HorizontalAlignment="Left" VerticalAlignment="Top" Width="75" Margin="5,0,0,0" Click="BtnResetManufacInfo_Click" IsEnabled="False" />
+                    </StackPanel>
+                </Grid>
+            </TabItem>
+        </TabControl>
+    </Grid>
+</Window>

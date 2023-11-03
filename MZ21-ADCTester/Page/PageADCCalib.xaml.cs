@@ -99,6 +99,7 @@ namespace MZ21_ADCTester
 
                     DisableConUI(true);
                     _isPossibleRefresh = true;
+                    _mxzComm.WriteData(st_rtc_t.Now);
                 }
             }
             else
@@ -117,6 +118,7 @@ namespace MZ21_ADCTester
                 TBTcpPort.IsEnabled = false;
                 BtnStartTest.IsEnabled = true;
                 BtnCalibration.IsEnabled = true;
+                BtnConfiguration.IsEnabled = true;
             }
             else
             {
@@ -125,6 +127,7 @@ namespace MZ21_ADCTester
                 TBTcpPort.IsEnabled = true;
                 BtnStartTest.IsEnabled = false;
                 BtnCalibration.IsEnabled = false;
+                BtnConfiguration.IsEnabled = false;
             }
         }
 
@@ -182,10 +185,8 @@ namespace MZ21_ADCTester
 
             if (_isChkErrStarted)
             {
-                double vPer = 0.01;
-                double iPer = 0.01;
-                var vp = (_errChkLimitVMax - _errChkLimitVMin) * (vPer);
-                var ip = (_errChkLimitIMax - _errChkLimitIMin) * (iPer);
+                var vp = (_errChkLimitVMax - _errChkLimitVMin) * (_errChkThresholdVPer / 100.0);
+                var ip = (_errChkLimitIMax - _errChkLimitIMin) * (_errChkThresholdIPer / 100.0);
                 var outterVMax = _errChkLimitVMax + vp;
                 var innerVMax = _errChkLimitVMax - vp;
                 var outterVMin = _errChkLimitVMin - vp;
@@ -524,13 +525,23 @@ namespace MZ21_ADCTester
             }
         }
 
-        CalibrationWindow _cbWindow;
+        CalibrationFactorWindow _cbWindow;
         private void BtnCalibration_Click(object sender, RoutedEventArgs e)
         {
             if(_mxzComm != null && _mxzComm.IsConnected)
             {
-                _cbWindow = new CalibrationWindow(_mxzComm);
+                _cbWindow = new CalibrationFactorWindow(_mxzComm);
                 _cbWindow.Show();
+            }
+        }
+
+        ConfigurationWindow _cfgWindow;
+        private void BtnConfiguration_Click(object sender, RoutedEventArgs e)
+        {
+            if (_mxzComm != null && _mxzComm.IsConnected)
+            {
+                _cfgWindow = new ConfigurationWindow(_mxzComm);
+                _cfgWindow.Show();
             }
         }
 
@@ -563,65 +574,25 @@ namespace MZ21_ADCTester
             }
         }
 
-        private void TbChkErrLimit_LostFocus(object sender, RoutedEventArgs e)
-        {
-            if (sender is TextBox)
-            {
-                var tbox = (TextBox)sender;
-                var tbName = ((TextBox)sender).Name;
-                double limit;
-                if (!double.TryParse(tbox.Text, out limit))
-                {
-                    RefrashLimitValues();
-                    return;
-                }
-                switch (tbName)
-                {
-                    case "TbChkErrLimitVMax":
-                        if (limit > ChartVdc.AxisLimitXMin)
-                        {
-                            ChartVdc.AxisLimitXMax = limit;
-                        }
-                        break;
-                    case "TbChkErrLimitVMin":
-                        if (ChartVdc.AxisLimitXMax > limit)
-                        {
-                            ChartVdc.AxisLimitXMin = limit;
-                        }
-                        break;
-                    case "TbChkErrLimitIMax":
-                        if (limit > ChartVdc.AxisLimitYMin)
-                        {
-                            ChartVdc.AxisLimitYMax = limit;
-                        }
-                        break;
-                    case "TbChkErrLimitIMin":
-                        if (ChartVdc.AxisLimitYMax > limit)
-                        {
-                            ChartVdc.AxisLimitYMin = limit;
-                        }
-                        break;
-                    default:
-                        return;
-                }
-            }
-        }
-
         double _errChkLimitVMax;
         double _errChkLimitVMin;
         double _errChkLimitIMax;
         double _errChkLimitIMin;
+        double _errChkThresholdVPer;
+        double _errChkThresholdIPer;
         string _chkErrDirName;
         private void BtnStartLogErr_Click(object sender, RoutedEventArgs e)
         {
             if (_isChkErrStarted)
             {
                 _isChkErrStarted = false;
-                BtnStartLogErr.Content = "START";
+                BtnStartLogErr.Content = "Logging\nSTART";
                 TbChkErrLimitVMax.IsEnabled = true;
                 TbChkErrLimitVMin.IsEnabled = true;
                 TbChkErrLimitIMax.IsEnabled = true;
                 TbChkErrLimitIMin.IsEnabled = true;
+                TbChkErrThresholdVolt.IsEnabled = true;
+                TbChkErrThresholdCurr.IsEnabled = true;
             }
             else
             {
@@ -661,19 +632,133 @@ namespace MZ21_ADCTester
                     return;
                 }
 
+                if (!double.TryParse(TbChkErrThresholdVolt.Text, out limit)
+                    || limit > 100.0 || limit < 0.0)
+                {
+                    MessageBox.Show("올바른 전압범위(0~100)를 입력하세요.");
+                    return;
+                }
+                _errChkThresholdVPer = limit;
+
+                if (!double.TryParse(TbChkErrThresholdCurr.Text, out limit)
+                    || limit > 100.0 || limit < 0.0)
+                {
+                    MessageBox.Show("올바른 전류범위(0 ~ 100)를 입력하세요.");
+                    return;
+                }
+                _errChkThresholdIPer = limit;
+
                 _chkErrDirName = "CheckErrerLog_" + DateTime.Now.ToString("yyyyMMdd_HHmmss");
                 _isChkErrStarted = true;
-                BtnStartLogErr.Content = "STOP";
+                BtnStartLogErr.Content = "Logging\nSTOP";
                 TbChkErrLimitVMax.IsEnabled = false;
                 TbChkErrLimitVMin.IsEnabled = false;
                 TbChkErrLimitIMax.IsEnabled = false;
                 TbChkErrLimitIMin.IsEnabled = false;
+                TbChkErrThresholdVolt.IsEnabled = false;
+                TbChkErrThresholdCurr.IsEnabled = false;
             }
         }
 
         private void UserControl_Unloaded(object sender, RoutedEventArgs e)
         {
             _mxzComm?.Disconnect();
+        }
+
+        double _ddsFrequency;
+        double _ddsPhase;
+        double _adcFrequency;
+        private void TbDDSFreq_LostFocus(object sender, RoutedEventArgs e)
+        {
+            if(_mxzComm != null || !_mxzComm.IsConnected)
+            {
+                return;
+            }
+
+            float res;
+            if(!float.TryParse(TbDDSFreq.Text, out res)
+                || res < DeviceConstants.DDS_FREQ_MIN || res > DeviceConstants.DDS_FREQ_MAX)
+            {
+                TbDDSFreq.Text = _ddsFrequency.ToString("F4");
+                return;
+            }
+
+            _ddsFrequency = res;
+
+            var ddsCond = new st_dds_cond(0);
+            ddsCond.DDSMode = 2;
+            ddsCond.DDSFrequency = (float)_ddsFrequency;
+            ddsCond.DDSPhase = (float)_ddsPhase;
+            _mxzComm.WriteData(ddsCond);
+
+            TbDDSFreq.Text = _ddsFrequency.ToString("F4");
+        }
+
+        private void TbDDSPhase_LostFocus(object sender, RoutedEventArgs e)
+        {
+            if (_mxzComm != null || !_mxzComm.IsConnected)
+            {
+                return;
+            }
+
+            float res;
+            if (!float.TryParse(TbDDSPhase.Text, out res)
+                || res < DeviceConstants.DDS_PHASE_MIN || res > DeviceConstants.DDS_PHASE_MAX)
+            {
+                TbDDSPhase.Text = _ddsPhase.ToString("F4");
+                return;
+            }
+
+            _ddsPhase = res;
+
+            var ddsCond = new st_dds_cond(0);
+            ddsCond.DDSMode = 2;
+            ddsCond.DDSFrequency = (float)_ddsFrequency;
+            ddsCond.DDSPhase = (float)_ddsPhase;
+            _mxzComm.WriteData(ddsCond);
+
+            TbDDSPhase.Text = _ddsPhase.ToString("F4");
+        }
+
+        private void TbADCFreq_LostFocus(object sender, RoutedEventArgs e)
+        {
+            if (_mxzComm != null || !_mxzComm.IsConnected)
+            {
+                return;
+            }
+
+            float res;
+            if (!float.TryParse(TbADCFreq.Text, out res)
+                || res < DeviceConstants.ADC_FREQ_MIN || res > DeviceConstants.ADC_FREQ_MAX)
+            {
+                TbADCFreq.Text = _adcFrequency.ToString("F4");
+                return;
+            }
+
+            _adcFrequency = res;
+
+            var adcCond = new st_adc_cond(0);
+            adcCond.ADCFrequency = (float)_adcFrequency;
+            _mxzComm.WriteData(adcCond);
+
+            TbADCFreq.Text = _adcFrequency.ToString("F4");
+        }
+
+        private void RBTestRange_Checked(object sender, RoutedEventArgs e)
+        {
+            if (_mxzComm != null || !_mxzComm.IsConnected)
+            {
+                return;
+            }
+
+            var rdBtn = (RadioButton)sender;
+            var rangeNum = (byte)(rdBtn.Name == "RBTestRange4A" ? 1
+                : rdBtn.Name == "RBTestRange2A" ? 2
+                : rdBtn.Name == "RBTestRange04A" ? 3 : 4);
+
+            var rangeCond = new st_range_cond(0);
+            rangeCond.Range = rangeNum;
+            _mxzComm.WriteData(rangeCond);
         }
     }
 }

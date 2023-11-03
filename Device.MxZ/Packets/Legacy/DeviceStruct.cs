@@ -142,124 +142,6 @@ namespace Mintech.Device.MxZ.Packets
 
     [Serializable]
     [StructLayout(LayoutKind.Sequential, Pack = 1)]
-    public struct st_mbt_temp
-    {
-        public double temp;
-
-        public st_mbt_temp(byte init)
-        {            
-            temp = 0.0;
-        }
-
-        public byte[] ToByteArray()
-        {
-            int Size = Marshal.SizeOf(this);
-            byte[] arr;
-            arr = new byte[Size];
-            IntPtr Ptr = Marshal.AllocHGlobal(Size);
-            Marshal.StructureToPtr(this, Ptr, false);
-            Marshal.Copy(Ptr, arr, 0, Size);
-            Marshal.FreeHGlobal(Ptr);
-            return arr;
-        }
-
-        public void ToWritePtr(byte[] Arr)
-        {
-            GCHandle pinnedArr = GCHandle.Alloc(Arr, GCHandleType.Pinned);
-            this = (st_mbt_temp)Marshal.PtrToStructure(pinnedArr.AddrOfPinnedObject(), typeof(st_mbt_temp));
-            pinnedArr.Free();
-        }
-
-        public double ToTemp()
-        {
-            return temp;
-        }
-    }
-
-    [Serializable]
-    [StructLayout(LayoutKind.Sequential, Pack = 1)]
-    public struct st_mbt_inst_info
-    {
-        [MarshalAs(UnmanagedType.ByValArray, SizeConst = 32)]
-        public byte[] model;
-        [MarshalAs(UnmanagedType.ByValArray, SizeConst = 32)]
-        public byte[] serial_no;
-        [MarshalAs(UnmanagedType.ByValArray, SizeConst = 32)]
-        public byte[] sw_ver;
-        int remote_mode;          // 0: False, 1: True
-        [MarshalAs(UnmanagedType.ByValArray, SizeConst = 16)]
-        public byte[] network_mode;    // static, dhcp
-        [MarshalAs(UnmanagedType.ByValArray, SizeConst = 16)]
-        public byte[] network_ip;      // network_mode가 static일 때
-        [MarshalAs(UnmanagedType.ByValArray, SizeConst = 16)]
-        public byte[] network_netmask; // network_mode가 static일 때
-        [MarshalAs(UnmanagedType.ByValArray, SizeConst = 16)]
-        public byte[] network_gateway; // network_mode가 static일 때
-
-        public st_mbt_inst_info(byte init)
-        {
-            model = new byte[32];
-            serial_no = new byte[32];
-            sw_ver = new byte[32];
-            remote_mode = 0;
-            network_mode = new byte[16];
-            network_ip = new byte[16];
-            network_netmask = new byte[16];
-            network_gateway = new byte[16];
-        }
-
-        public byte[] ToByteArray()
-        {
-            int Size = Marshal.SizeOf(this);
-            byte[] arr;
-            arr = new byte[Size];
-            IntPtr Ptr = Marshal.AllocHGlobal(Size);
-            Marshal.StructureToPtr(this, Ptr, false);
-            Marshal.Copy(Ptr, arr, 0, Size);
-            Marshal.FreeHGlobal(Ptr);
-            return arr;
-        }
-
-        public void ToWritePtr(byte[] Arr)
-        {
-            GCHandle pinnedArr = GCHandle.Alloc(Arr, GCHandleType.Pinned);
-            this = (st_mbt_inst_info)Marshal.PtrToStructure(pinnedArr.AddrOfPinnedObject(), typeof(st_mbt_inst_info));
-            pinnedArr.Free();
-        }
-        public string ToModelStr()
-        {
-            return Encoding.Default.GetString(model);
-        }
-        public string ToSerial_noStr()
-        {
-            return Encoding.Default.GetString(serial_no);
-        }
-        public string ToSw_verStr()
-        {
-            return Encoding.Default.GetString(sw_ver);
-        }
-        public string ToNetwork_modeStr()
-        {
-            return Encoding.Default.GetString(network_mode);
-        }
-        public string ToNetwork_ipStr()
-        {
-            return Encoding.Default.GetString(network_ip);
-        }
-        public string ToNetwork_netmaskStr()
-        {
-            return Encoding.Default.GetString(network_netmask);
-        }
-        public string ToNetwork_gatewayStr()
-        {
-            return Encoding.Default.GetString(network_gateway);
-        }
-    }
-
-
-
-    [Serializable]
-    [StructLayout(LayoutKind.Sequential, Pack = 1)]
     public struct st_zim_adc_vdc
     {
         public int adcval;
@@ -335,7 +217,7 @@ namespace Mintech.Device.MxZ.Packets
             pinnedArr.Free();
         }
 
-        public double ToTemperature() 
+        public double ToTemperature()
         {
             if (fault != 0 || adcval == 0x4000)  // not yet initialized or fault
                 return double.NaN;
@@ -349,7 +231,7 @@ namespace Mintech.Device.MxZ.Packets
     public struct st_zim_rtd_cfg
     {
         // Configuration register
-        // D0 : 50/60Hz filter 
+        // D0 : 50/60Hz filter
         //      1 = 50Hz
         //      0 = 60Hz
         // D1 : Fault status Clear
@@ -371,7 +253,7 @@ namespace Mintech.Device.MxZ.Packets
         // D7 : Vbias
         //      1 = on
         //      0 = off
-        public ushort data; 
+        public ushort data;
         public st_zim_rtd_cfg(byte init)
         {
             data = 0;
@@ -477,7 +359,7 @@ namespace Mintech.Device.MxZ.Packets
         public ushort data;
         public st_zim_do(byte init)
         {
-            data = DeviceConstants.DEVDO_VDC_RNG0;
+            data = LegacyDeviceConstants.DEVDO_VDC_RNG0;
         }
 
         public byte[] ToByteArray()
@@ -499,7 +381,7 @@ namespace Mintech.Device.MxZ.Packets
             pinnedArr.Free();
         }
     }
-    
+
     [Serializable]
     [StructLayout(LayoutKind.Sequential, Pack = 1)]
     public struct st_zim_eisdev

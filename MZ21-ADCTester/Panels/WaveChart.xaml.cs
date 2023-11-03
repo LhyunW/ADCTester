@@ -82,10 +82,12 @@ namespace MZ21_ADCTester.Panels
             InitializeComponent();
 
             ChartWave.Plot.YAxis.Label("V (V)");
+            ChartWave.Plot.YAxis.LabelStyle(null, null, 12);
             ChartWave.Plot.YAxis.Color(System.Drawing.Color.FromArgb(255, 31, 119, 180));
 
             ChartWave.Plot.YAxis2.Ticks(true);
             ChartWave.Plot.YAxis2.Label("I (A)");
+            ChartWave.Plot.YAxis2.LabelStyle(null, null, 12);
             ChartWave.Plot.YAxis2.Color(System.Drawing.Color.FromArgb(255, 255, 127, 14));
         }
 
@@ -139,7 +141,6 @@ namespace MZ21_ADCTester.Panels
             {
                 _axisLimitXMax = value;
                 ChartWave.Plot.SetAxisLimits(new AxisLimits(_axisLimitXMin, _axisLimitXMax, _axisLimitYMin, _axisLimitYMax));
-                //ChartVdc1.Plot.SetAxisLimits(new AxisLimits(_axisLimitXMin, _axisLimitXMax, _axisLimitYMin2, _axisLimitYMax2), 0, 1)
             }
         }
 

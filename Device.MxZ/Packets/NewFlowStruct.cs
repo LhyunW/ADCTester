@@ -1,201 +1,9 @@
 ﻿using System;
 using System.Runtime.InteropServices;
+using System.Diagnostics;
 
 namespace Mintech.Device.MxZ.Packets
 {
-    [Serializable]
-    [StructLayout(LayoutKind.Sequential, Pack = 1)]
-    public struct st_test_status
-    {
-        public byte Type;// 시험 종류
-                         // 0 : None
-                         // 1 : Test Procedure
-                         // 2 : Test Single
-                         // 3 : Test Other(IDLE 조건이 아닌 상태)
-        public byte Test;// 시험 진행 정보
-                         // 0  : None
-                         // 1  : RUN
-                         // 2  : FIN
-                         // 3  : STOP
-                         // 4  : NCRUN
-                         // 5  : OVERT
-                         // 6  : FAIL
-                         // 7  : NOTRDY
-                         // 18 : CONTFAIL
-        public byte Step;// 스텝 상태 정보
-                         // 0  : None
-                         // 1  : BEGIN
-                         // 2  : LOADON
-                         // 3  : DCON
-                         // 4  : ONDELAY
-                         // 5  : EIS_INIT
-                         // 6  : RDY
-                         // 7  : ING
-                         // 8  : FFT
-                         // 9  : EISSTOP
-                         // 10 : LOADOFF
-                         // 11 : FIN
-        public byte Error;// 시험 오류 정보
-                          // 0 : None
-                          // 255: unknown error
-
-        public st_test_status(byte init)
-        {
-            Type = 0;
-            Test = 0;
-            Step = 0;
-            Error = 0;
-        }
-
-        public byte[] ToByteArray()
-        {
-            int Size = Marshal.SizeOf(this);
-            byte[] arr;
-            arr = new byte[Size];
-            IntPtr Ptr = Marshal.AllocHGlobal(Size);
-            Marshal.StructureToPtr(this, Ptr, false);
-            Marshal.Copy(Ptr, arr, 0, Size);
-            Marshal.FreeHGlobal(Ptr);
-            return arr;
-        }
-
-        public void ToWritePtr(byte[] Arr)
-        {
-            GCHandle pinnedArr = GCHandle.Alloc(Arr, GCHandleType.Pinned);
-            this = (st_test_status)Marshal.PtrToStructure(pinnedArr.AddrOfPinnedObject(), typeof(st_test_status));
-            pinnedArr.Free();
-        }
-    }
-
-    [Serializable]
-    [StructLayout(LayoutKind.Sequential, Pack = 1)]
-    public struct st_com_status
-    {
-        public uint Serial_Status; //   uint32_t	4	HEX Serial COM 통신 상태 정보
-                            // Busy BIT0    1	BIT		0 : IDLE
-                            // 1 : Processing TX / RX
-                            // Error   BIT1	1	BIT 이 정보를 읽어가면 자동 클리어
-                            // 0 : OK
-                            // 1 : Parity, Frame, Stop 등 포맷 에러 발생
-        public uint Serial_Baudrate; // uint32_t    4	HEX		115200 ~ 10000000 bps
-        public uint TCP_Port_1_Status; // uint32_t    4	HEX Eternet TCP 통신 상태 정보
-                                       // PHY BIT0    1	BIT		0 : PHY Connect
-                                       // 1 : PHY Disconnected
-                                       // Connect BIT1    1	BIT		0 : IDLE
-                                       // 1 : Connected
-                                       // Error   BIT2	1	BIT		0 : OK
-                                       // 1 : 에러 발생
-        public uint TCP_Port_2_Status; // uint32_t    4	HEX Eternet TCP 통신 상태 정보
-                                // PHY BIT0    1	BIT		0 : PHY Connect
-                                // 1 : PHY Disconnected
-                                // Connect BIT1    1	BIT		0 : IDLE
-                                // 1 : Connected
-                                // Error   BIT2	1	BIT		0 : OK
-                                // 1 : 에러 발생
-        public byte IP; // uint8_t 4	HEX 현재 IP
-        public byte Sub_Netmask; // uint8_t 4	HEX 현재 Sub Netmask
-        public byte Gateway; // uint8_t 4	HEX 현재 Gateway
-        public byte DNS; // uint8_t	4	HEX 현재 DNS
-        public byte Peer_IP_1;//  uint8_t	4	HEX 접속 Peer IP 1
-        public UInt16 Peer_Port_1;// uint16_t	2	HEX 접속 Peer Port 1
-        public UInt16 TCP_Port_1;//   uint16_t	2	HEX 현재 Port 1
-        public byte Peer_IP_2;//  uint8_t	4	HEX 접속 Peer IP 2
-        public UInt16 Peer_Port_2;//  uint16_t	2	HEX 접속 Peer Port 2
-        public UInt16 TCP_Port_2;//   uint16_t	2	HEX 현재 Port 2
-
-        public st_com_status(byte init)
-        {
-            Serial_Status = 0;
-            Serial_Baudrate = 0;
-            TCP_Port_1_Status = 0;
-            TCP_Port_2_Status = 0;
-            IP = 0;
-            Sub_Netmask = 0;
-            Gateway = 0;
-            DNS = 0;
-            Peer_IP_1 = 0;
-            Peer_Port_1 = 0;
-            TCP_Port_1 = 0;
-            Peer_IP_2 = 0;
-            Peer_Port_2 = 0;
-            TCP_Port_2 = 0;
-        }
-
-        public byte[] ToByteArray()
-        {
-            int Size = Marshal.SizeOf(this);
-            byte[] arr;
-            arr = new byte[Size];
-            IntPtr Ptr = Marshal.AllocHGlobal(Size);
-            Marshal.StructureToPtr(this, Ptr, false);
-            Marshal.Copy(Ptr, arr, 0, Size);
-            Marshal.FreeHGlobal(Ptr);
-            return arr;
-        }
-
-        public void ToWritePtr(byte[] Arr)
-        {
-            GCHandle pinnedArr = GCHandle.Alloc(Arr, GCHandleType.Pinned);
-            this = (st_com_status)Marshal.PtrToStructure(pinnedArr.AddrOfPinnedObject(), typeof(st_com_status));
-            pinnedArr.Free();
-        }
-    }
-
-    [Serializable]
-    [StructLayout(LayoutKind.Sequential, Pack = 1)]
-    public struct st_acia_status
-    {
-        public uint DeviceStatus; //   uint32_t	4	HEX Device 상태 정보
-                                   //Power BIT0	1	BIT		0 : Power On
-                                   //1 : Power Off
-                                   //Image Verify    BIT1	1	BIT		0 : OK
-                                   //1 : App F/W Image Check Error
-                                   //Battery BIT2	1	BIT		0 : OK
-                                   //1 : Error(Low Voltage or Missing Battery)
-        public UInt16 TestStepCnt; // 총 스탭 갯수
-        public Int16 TestLastFinStepIdx; // 완료된 스탭 IDX
-        public st_test_status TestStatus; // struct  4	HEX 시험 상태 정보
-        public st_com_status COMStatus; // struct  48	-		통신 정보 - (1) COM Status 구조
-        public uint CommandStatus; // uint32_t	4	HEX 명령 수행 정보
-        public uint Mode; // uint32_t	4	HEX 내부 상태 동작 정보
-        public st_dds_cond DDSCondition; // struct  12	HEX		3.9.1.9. DDS Condition
-        public st_adc_cond ADCCondition; // struct  8	HEX		3.9.1.10. ADC Condition
-        public st_range_cond RangeCondition; // struct  4	HEX		3.9.1.11. Range Condition
-
-        public st_acia_status(byte init)
-        {
-            DeviceStatus = 0;
-            TestStepCnt = 0;
-            TestLastFinStepIdx = 0;
-            TestStatus = new st_test_status(0);
-            COMStatus = new st_com_status(0);
-            CommandStatus = 0;
-            Mode = 0;
-            DDSCondition = new st_dds_cond(0);
-            ADCCondition = new st_adc_cond(0);
-            RangeCondition = new st_range_cond(0);
-        }
-
-        public byte[] ToByteArray()
-        {
-            int Size = Marshal.SizeOf(this);
-            byte[] arr;
-            arr = new byte[Size];
-            IntPtr Ptr = Marshal.AllocHGlobal(Size);
-            Marshal.StructureToPtr(this, Ptr, false);
-            Marshal.Copy(Ptr, arr, 0, Size);
-            Marshal.FreeHGlobal(Ptr);
-            return arr;
-        }
-
-        public void ToWritePtr(byte[] Arr)
-        {
-            GCHandle pinnedArr = GCHandle.Alloc(Arr, GCHandleType.Pinned);
-            this = (st_acia_status)Marshal.PtrToStructure(pinnedArr.AddrOfPinnedObject(), typeof(st_acia_status));
-            pinnedArr.Free();
-        }
-    }
-
     [Serializable]
     [StructLayout(LayoutKind.Sequential, Pack = 1)]
     public struct st_rtc_t
@@ -225,6 +33,39 @@ namespace Mintech.Device.MxZ.Packets
             GCHandle pinnedArr = GCHandle.Alloc(Arr, GCHandleType.Pinned);
             this = (st_rtc_t)Marshal.PtrToStructure(pinnedArr.AddrOfPinnedObject(), typeof(st_rtc_t));
             pinnedArr.Free();
+        }
+
+        public static st_rtc_t Now
+        {
+            get
+            {
+                var dtNow = DateTime.Now;
+                return Convert(dtNow);
+            }
+        }
+
+        //public UnixTime(long secondsSinceEpoch)
+        //{
+        //    SecondsSinceEpoch = secondsSinceEpoch;
+        //}
+
+        public static st_rtc_t Convert(DateTime dateTime)
+        {
+            var res = new st_rtc_t();
+            TimeSpan timeSpan = dateTime - new DateTime(1970, 1, 1, 0, 0, 0, DateTimeKind.Utc);
+            res.RTC = (uint)timeSpan.TotalSeconds;
+            res.RTC_US = (uint)(timeSpan.Milliseconds * 1000);
+            Debug.WriteLine(dateTime.ToString());
+            Debug.WriteLine("RTC : {0}", res.RTC);
+            Debug.WriteLine("RTC_US : {0}", res.RTC_US);
+            return res;
+        }
+
+        public DateTime ToDateTime()
+        {
+            var res = new DateTime(1970, 1, 1, 0, 0, 0, DateTimeKind.Utc).AddSeconds(RTC);
+            res.AddMilliseconds(RTC_US / 1000);
+            return res;
         }
     }
 
@@ -263,8 +104,8 @@ namespace Mintech.Device.MxZ.Packets
 
     [Serializable]
     [StructLayout(LayoutKind.Sequential, Pack = 1)]
-    public struct st_eis_test_procedure_condition
-    {
+    public struct st_eis_test_procedure_condition // 0xD2 Set EIS Test Procedure Condition
+    {                                             // 0xD3 Get EIS Test Procedure Condition
         public byte Type;       // 1 : Use List
                                 // 2 : Make List
         public byte EIS_Method; // 1 : Normal
@@ -326,7 +167,7 @@ namespace Mintech.Device.MxZ.Packets
 
     [Serializable]
     [StructLayout(LayoutKind.Sequential, Pack = 1)]
-    public struct st_eis_test_procedure_result
+    public struct st_eis_test_procedure_result // 0xD4 Get EIS Test Procedure Result
     {
         public st_rtc_t StartTimeStamp; // rtc_t = RTC UNIX Time(4 bytes) + us(4 byte)
         public st_rtc_t EndTimeStamp;   // rtc_t = RTC UNIX Time(4 bytes) + us(4 byte)

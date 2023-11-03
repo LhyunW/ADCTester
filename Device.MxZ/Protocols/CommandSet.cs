@@ -57,9 +57,6 @@
         public const byte GET_RAWVAL_EIS = 0xC3;
         public const byte GET_DATA_EIS = 0xC4;
 
-        public const byte MGET_TEMP = 0xC1; // device ID를 1로 셋팅
-        public const byte MGET_SYSTEM_INFO = 0x01; //device ID를 1로 셋팅
-
         public const byte GET_ACIA_INFORMATION                  = 0xD0;
 	    public const byte GET_ACIA_STATUS                       = 0xD1;
 	    public const byte SET_EIS_TEST_PROCEDURE_CONDITION      = 0xD2;
@@ -68,22 +65,29 @@
 	    public const byte SET_EIS_TEST_SINGLE_STEP_CONDITION    = 0xD5;
 	    public const byte GET_EIS_TEST_SINGLE_STEP_CONDITION    = 0xD6;
 	    public const byte GET_EIS_TEST_SINGLE_STEP_RESULT       = 0xD7;
-
-        public const byte GET_INSTANTANEOUS_DATA    = 0xD8;
-        public const byte GET_ADC_RAW_DATA          = 0xD9;
-        public const byte SET_DDS_COND              = 0xDA;
-        public const byte SET_ADC_COND              = 0xDB;
-        public const byte SET_RANGE_COND            = 0xDC;
-
-        public const byte SET_CALIBRATION_TEMPERATURE   = 0xE4;
-	    public const byte GET_CALIBRATION_TEMPERATURE   = 0xE5;
-	    public const byte SET_CALIBRATION_DDS           = 0xE6;
-	    public const byte GET_CALIBRATION_DDS           = 0xE7;
-	    public const byte SET_CALIBRATION_AC_ADC        = 0xE8;
-	    public const byte GET_CALIBRATION_AC_ADC        = 0xE9;
-	    public const byte SET_CALIBRATION_DC_ADC        = 0xEA;
-	    public const byte GET_CALIBRATION_DC_ADC        = 0xEB;
-	    public const byte SET_CALIBRATION_EIS           = 0xEC;
-        public const byte GET_CALIBRATION_EIS           = 0xED;
+        public const byte GET_INSTANTANEOUS_DATA                = 0xD8;
+        public const byte GET_ADC_RAW_DATA                      = 0xD9;
+        public const byte SET_DDS_COND                          = 0xDA;
+        public const byte SET_ADC_COND                          = 0xDB;
+        public const byte SET_RANGE_COND                        = 0xDC;
+        public const byte SET_RTC                               = 0xDE;
+        public const byte GET_RTC                               = 0xDF;
+        public const byte SET_COM_PORT_SETTING                  = 0xDD;
+        public const byte ACTION_COMMAND                        = 0XE0;
+        public const byte GET_LOG                               = 0XE1;
+        public const byte SET_MANUFACTURING_INFORMATION         = 0xE2;
+        public const byte GET_MANUFACTURING_INFORMATION         = 0xE3;
+        public const byte SET_CALIBRATION_TEMPERATURE           = 0xE4;
+	    public const byte GET_CALIBRATION_TEMPERATURE           = 0xE5;
+	    public const byte SET_CALIBRATION_DDS                   = 0xE6;
+	    public const byte GET_CALIBRATION_DDS                   = 0xE7;
+	    public const byte SET_CALIBRATION_AC_ADC                = 0xE8;
+	    public const byte GET_CALIBRATION_AC_ADC                = 0xE9;
+	    public const byte SET_CALIBRATION_DC_ADC                = 0xEA;
+	    public const byte GET_CALIBRATION_DC_ADC                = 0xEB;
+	    public const byte SET_CALIBRATION_EIS                   = 0xEC;
+        public const byte GET_CALIBRATION_EIS                   = 0xED;
+		public const byte SET_FIRMWARE_UPDATE_IMAGE             = 0xEE;
+		public const byte ACTION_FIRMWARE_UPDATE_METHOD         = 0xEF;
     }
 }

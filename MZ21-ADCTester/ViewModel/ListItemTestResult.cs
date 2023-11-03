@@ -33,4 +33,18 @@ namespace MZ21_ADCTester.ViewModel
 
         }
     }
+
+    public class ListItemFreq
+    {
+        public int No { get; set; }
+        public double Frequency { get; set; }
+        public double Skip { get; set; }
+
+        public ListItemFreq(int no, double freq, double skip)
+        {
+            No = no;
+            Frequency = freq;
+            Skip = skip;
+        }
+    }
 }

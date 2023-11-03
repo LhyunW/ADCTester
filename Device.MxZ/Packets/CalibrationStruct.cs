@@ -79,9 +79,9 @@ namespace Mintech.Device.MxZ.Packets
         public st_calib_ac_adc_data2(byte init)
         {
             Factor = 0;
-            CoeffR = new float[6];
-            CoeffL = new float[6];
-            CoeffC = new float[6];
+            CoeffR = new float[] { 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f };
+            CoeffL = new float[] { 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f };
+            CoeffC = new float[] { 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f };
         }
 
         public byte[] ToByteArray()
@@ -136,26 +136,34 @@ namespace Mintech.Device.MxZ.Packets
         {
             VAC1OffsetFactor = new st_calib_ac_adc_data2(0);
             VAC1GainFactor = new st_calib_ac_adc_data2(0);
+            VAC1GainFactor.Factor = 1.0f;
             IAC1OffsetFactor = new st_calib_ac_adc_data2(0);
             IAC1GainFactor = new st_calib_ac_adc_data2(0);
+            IAC1GainFactor.Factor = 1.0f;
             VI1PhaseCorrection = 0;
 
             VAC2OffsetFactor = new st_calib_ac_adc_data2(0);
             VAC2GainFactor = new st_calib_ac_adc_data2(0);
+            VAC2GainFactor.Factor = 1.0f;
             IAC2OffsetFactor = new st_calib_ac_adc_data2(0);
             IAC2GainFactor = new st_calib_ac_adc_data2(0);
+            IAC2GainFactor.Factor = 1.0f;
             VI2PhaseCorrection = 0;
 
             VAC3OffsetFactor = new st_calib_ac_adc_data2(0);
             VAC3GainFactor = new st_calib_ac_adc_data2(0);
+            VAC3GainFactor.Factor = 1.0f;
             IAC3OffsetFactor = new st_calib_ac_adc_data2(0);
             IAC3GainFactor = new st_calib_ac_adc_data2(0);
+            IAC3GainFactor.Factor = 1.0f;
             VI3PhaseCorrection = 0;
 
             VAC4OffsetFactor = new st_calib_ac_adc_data2(0);
             VAC4GainFactor = new st_calib_ac_adc_data2(0);
+            VAC4GainFactor.Factor = 1.0f;
             IAC4OffsetFactor = new st_calib_ac_adc_data2(0);
             IAC4GainFactor = new st_calib_ac_adc_data2(0);
+            IAC4GainFactor.Factor = 1.0f;
             VI4PhaseCorrection = 0;
         }
 
@@ -190,8 +198,8 @@ namespace Mintech.Device.MxZ.Packets
         public st_calib_dc_adc_data(byte init)
         {
             VDCOffsetFactor = 0;
-            VDCGainFactor = 0;
-            VDCTempFactor = 0;
+            VDCGainFactor = 1.0f;
+            VDCTempFactor = 1.0f;
         }
 
         public byte[] ToByteArray()
@@ -223,14 +231,26 @@ namespace Mintech.Device.MxZ.Packets
         public float ZImaginaryCoeff;
         public float ZMagnitudeCoeff;
         public float ZPhaseCoeff;
+        public float N1;
+        public float N2;
+        public float N3;
+        public float D1;
+        public float D2;
+        public float D3;
 
         public st_calib_eis_data2(byte init)
         {
-            Frequency = 0;
-            ZRealCoeff = 0;
-            ZImaginaryCoeff = 0;
-            ZMagnitudeCoeff = 0;
-            ZPhaseCoeff = 0;
+            Frequency = 1.0f;
+            ZRealCoeff = 1.0f;
+            ZImaginaryCoeff = 1.0f;
+            ZMagnitudeCoeff = 1.0f;
+            ZPhaseCoeff = 1.0f;
+            N1 = 1.0f;
+            N2 = 1.0f;
+            N3 = 1.0f;
+            D1 = 1.0f;
+            D2 = 1.0f;
+            D3 = 1.0f;
         }
 
         public byte[] ToByteArray()
@@ -255,33 +275,16 @@ namespace Mintech.Device.MxZ.Packets
 
     public struct st_calib_eis_data
     {
-        st_calib_eis_data2 EisFactor00;
-        st_calib_eis_data2 EisFactor01;
-        st_calib_eis_data2 EisFactor02;
-        st_calib_eis_data2 EisFactor10;
-        st_calib_eis_data2 EisFactor11;
-        st_calib_eis_data2 EisFactor12;
-        st_calib_eis_data2 EisFactor20;
-        st_calib_eis_data2 EisFactor21;
-        st_calib_eis_data2 EisFactor22;
-        st_calib_eis_data2 EisFactor30;
-        st_calib_eis_data2 EisFactor31;
-        st_calib_eis_data2 EisFactor32;
+        [MarshalAs(UnmanagedType.ByValArray, SizeConst = 12)]
+        public st_calib_eis_data2[] EisFactors;
 
         public st_calib_eis_data(byte init)
         {
-            EisFactor00 = new st_calib_eis_data2(0);
-            EisFactor01 = new st_calib_eis_data2(0);
-            EisFactor02 = new st_calib_eis_data2(0);
-            EisFactor10 = new st_calib_eis_data2(0);
-            EisFactor11 = new st_calib_eis_data2(0);
-            EisFactor12 = new st_calib_eis_data2(0);
-            EisFactor20 = new st_calib_eis_data2(0);
-            EisFactor21 = new st_calib_eis_data2(0);
-            EisFactor22 = new st_calib_eis_data2(0);
-            EisFactor30 = new st_calib_eis_data2(0);
-            EisFactor31 = new st_calib_eis_data2(0);
-            EisFactor32 = new st_calib_eis_data2(0);
+            EisFactors = new st_calib_eis_data2[12];
+            for(int i = 0; i < 12; i++)
+            {
+                EisFactors[i] = new st_calib_eis_data2(0);
+            }
         }
 
         public byte[] ToByteArray()

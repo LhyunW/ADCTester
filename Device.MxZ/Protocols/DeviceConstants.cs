@@ -4,6 +4,21 @@ namespace Mintech.Device.MxZ
 {
     public static class DeviceConstants
     {
+        public const double DDS_FREQ_MAX = 1000000.0; // Hz
+        public const double DDS_FREQ_MIN = 0.0;
+
+        public const double DDS_PHASE_MAX = 360.0; // °
+        public const double DDS_PHASE_MIN = 0.0;
+
+        public const double ADC_FREQ_MAX = 20000.0; // Hz
+        public const double ADC_FREQ_MIN = 0.01;
+
+        public const double IMPEDANCE_FREQ_MAX = 20000.0; // Hz
+        public const double IMPEDANCE_FREQ_MIN = 0.001;
+    }
+
+    public static class LegacyDeviceConstants
+    {
         public const Int64 MIN_MAC_ADDR = 0x1BC5081000;
         public const Int64 MAX_MAC_ADDR = 0x1BC5081FFF;
 

@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:MZ21_ADCTester"
         mc:Ignorable="d"
-        Title="Calibration ADC" Height="800" Width="1200">
+        Title="Calibration ADC" Height="800" Width="1450">
     <Grid>
         <local:PageADCCalib />
     </Grid>

@@ -5,19 +5,20 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:local="clr-namespace:MZ21_ADCTester.Page"
              xmlns:properties="clr-namespace:MZ21_ADCTester.Properties"
-             mc:Ignorable="d" Unloaded="UserControl_Unloaded" d:DesignHeight="800" d:DesignWidth="1000">
-    <Grid Background="White">
+             mc:Ignorable="d" Unloaded="UserControl_Unloaded" d:DesignHeight="800" d:DesignWidth="1000" Background="White">
+    <Grid Margin="10">
         <Grid.RowDefinitions>
-            <RowDefinition Height="120" />
+            <RowDefinition Height="120"/>
             <RowDefinition />
+            <RowDefinition Height="120"/>
         </Grid.RowDefinitions>
         <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="190"/>
+            <ColumnDefinition />
             <ColumnDefinition Width="243"/>
-            <ColumnDefinition Width="1125*" />
-            <ColumnDefinition/>
         </Grid.ColumnDefinitions>
-        <StackPanel Orientation="Horizontal" Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="3">
-            <GroupBox Header="접속" Margin="10,0,0,0" Width="190">
+        <StackPanel Orientation="Horizontal" Grid.ColumnSpan="3">
+            <GroupBox Header="접속" Width="190">
                 <StackPanel>
                     <StackPanel Orientation="Horizontal"/>
                     <StackPanel x:Name="PNTcp" Orientation="Horizontal" Margin="0,0,0,-5">
@@ -25,7 +26,7 @@
                             <Label Content="HostName" VerticalAlignment="Center" Height="25" Margin="0,0,0,5"/>
                             <Label Content="Port" VerticalAlignment="Center" Height="25"/>
                         </StackPanel>
-                        <StackPanel Margin="5,0,0,0" >
+                        <StackPanel Margin="5,0,0,0">
                             <TextBox x:Name="TBHostName" Width="100" Text="{Binding CalibTCPHostName, Source={x:Static properties:Settings.Default}}" Height="25" Margin="0,0,0,5"/>
                             <TextBox x:Name="TBTcpPort" Width="100" Text="{Binding CalibTCPPort, Source={x:Static properties:Settings.Default}}" Height="25"/>
                             <Button x:Name="BtnConnect" Content="Connect" Width="100" VerticalAlignment="Center" Margin="0,5,0,0" Click="BtnConnect_Click"/>
@@ -33,26 +34,7 @@
                     </StackPanel>
                 </StackPanel>
             </GroupBox>
-            <GroupBox Header="측정" Margin="10,0,0,0" >
-                <StackPanel Orientation="Horizontal">
-                    <StackPanel VerticalAlignment="Center">
-                        <RadioButton x:Name="RBTestModeSingle" Content="Single" IsChecked="True" />
-                        <RadioButton x:Name="RBTestModeAuto" Content="Sequence" Margin="0,5,0,0"/>
-                    </StackPanel>
-                    <Button x:Name="BtnStartTest" Content="START" Margin="5,0,0,0" HorizontalAlignment="Center" Width="90" IsEnabled="False" Click="BtnStartTest_Click"/>
-                    <StackPanel Width="50" >
-                        <Label Content="Step"/>
-                        <Label x:Name="LbTestStepNum" Content="199/200"/>
-                    </StackPanel>
-                    <StackPanel>
-                        <Label x:Name="LbTestType" Content="TYPE:"/>
-                        <Label x:Name="LbTestStat" Content="STAT:"/>
-                        <Label x:Name="LbTestStep" Content="STEP:"/>
-                        <Label x:Name="LbError" Content="ERROR:"/>
-                    </StackPanel>
-                </StackPanel>
-            </GroupBox>
-            <GroupBox Header="그래프" Margin="10,0,0,0" >
+            <GroupBox Header="그래프" Margin="10,0,0,0">
                 <StackPanel Orientation="Horizontal">
                     <StackPanel>
                         <CheckBox x:Name="CbAutoScale" Content="AutoScale" VerticalContentAlignment="Center" Click="CbAutoScale_Click"/>
@@ -103,7 +85,7 @@
                 </StackPanel>
             </GroupBox>
         </StackPanel>
-        <Border Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2">
+        <Border Grid.Row="1" Grid.Column="1">
             <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition/>
@@ -111,22 +93,23 @@
                 <Grid.RowDefinitions>
                     <RowDefinition Height="*"/>
                     <RowDefinition Height="Auto"/>
+
                 </Grid.RowDefinitions>
-                <TabControl>
+                <TabControl Margin="10,10,0,0">
                     <TabItem Header="Data">
                         <Grid>
-                            <ListView x:Name="LvZData">
+                            <ListView x:Name="LvZData" SelectionChanged="LvZData_SelectionChanged">
                                 <ListView.View>
                                     <GridView>
                                         <GridViewColumn DisplayMemberBinding="{Binding No}" Header="No." />
-                                        <GridViewColumn DisplayMemberBinding="{Binding DuringTime }" Header="Time(ms)" />
                                         <GridViewColumn DisplayMemberBinding="{Binding Frequency }" Header="Freq(Hz)" />
-                                        <GridViewColumn DisplayMemberBinding="{Binding ZReal }" Header="Z_Re(mΩ)" />
-                                        <GridViewColumn DisplayMemberBinding="{Binding ZImagenary }" Header="Z_Img(mΩ)" />
-                                        <GridViewColumn DisplayMemberBinding="{Binding ZMagnitude }" Header="Z_Mag(mΩ)" />
+                                        <GridViewColumn DisplayMemberBinding="{Binding ZReal }" Header="Z_Re(Ω)" />
+                                        <GridViewColumn DisplayMemberBinding="{Binding ZImagenary }" Header="Z_Img(Ω)" />
+                                        <GridViewColumn DisplayMemberBinding="{Binding ZMagnitude }" Header="Z_Mag(Ω)" />
                                         <GridViewColumn DisplayMemberBinding="{Binding ZPhase }" Header="Z_Phase(°)" />
                                         <GridViewColumn DisplayMemberBinding="{Binding VDC }" Header="VDC(V)" />
                                         <GridViewColumn DisplayMemberBinding="{Binding Temp }" Header="Temp(℃)" />
+                                        <GridViewColumn DisplayMemberBinding="{Binding DuringTime }" Header="Time(ms)" />
                                     </GridView>
                                 </ListView.View>
                             </ListView>
@@ -134,12 +117,17 @@
                     </TabItem>
                     <TabItem Header="Nyquist">
                         <Grid>
-                            <Panels:WaveChart x:Name="ChartNyquist" Grid.Row="0"  Grid.ColumnSpan="3" AxesChanged="ChartVdc1_AxesChanged"/>
+                            <Panels:NyquistPlotPanel x:Name="PnNyquistPlot" IsAutoScale="True"/>
                         </Grid>
                     </TabItem>
                     <TabItem Header="Bode">
                         <Grid>
                             <Panels:WaveChart x:Name="ChartBorde" Grid.Row="0"  Grid.ColumnSpan="3" AxesChanged="ChartVdc1_AxesChanged"/>
+                        </Grid>
+                    </TabItem>
+                    <TabItem Header="V.I">
+                        <Grid>
+                            <Panels:WaveChartWithControl x:Name="ChartVI"/>
                         </Grid>
                     </TabItem>
                 </TabControl>
@@ -163,8 +151,69 @@
                 <WpfPlot Grid.Row="1" x:Name="ChartVdc2" />
             </Grid>
         </Border>
-        <GroupBox Margin="10,10,0,10" Grid.Row="1" Header="파형 정보">
+        <GroupBox Header="측정" Grid.Row="1" Grid.RowSpan="2">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
+                        <Label Content="Range" Width="60"/>
+                        <ComboBox x:Name="CbTestRange" Width="100"/>
+                        <CheckBox x:Name="ChkbTestRangeNext" VerticalAlignment="Center"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
+                        <Label Content="Delay" Width="60"/>
+                        <TextBox x:Name="TbTestStartDelay" Width="100" Height="25" Text="18"/>
+                    </StackPanel>
+                </StackPanel>
+                <ListView x:Name="LvTestFreq" Grid.Row="1" Margin="0,10,0,0">
+                    <ListView.View>
+                        <GridView>
+                            <GridViewColumn DisplayMemberBinding="{Binding No}" Header="No." />
+                            <GridViewColumn DisplayMemberBinding="{Binding Frequency }" Header="Freq(Hz)" />
+                        </GridView>
+                    </ListView.View>
+                </ListView>
+                <StackPanel Grid.Row="2">
+                    <Button x:Name="BtnSettingFreq" Content="Setting Frequency" Margin="0,5,0,0" Height="30" Click="BtnSettingFreq_Click"/>
+                    <Button x:Name="BtnStartTest" Content="START" Margin="0,10,0,0" Height="50" IsEnabled="False" Click="BtnStartTest_Click"/>
+                </StackPanel>
+            </Grid>
+        </GroupBox>
+        <GroupBox Margin="10,10,0,0" Grid.Row="1" Grid.Column="2" Header="파형 정보">
             <Panels:PanelSignalInfo x:Name="PnSignalInfo"/>
+        </GroupBox>
+        <GroupBox Margin="10,10,0,0" Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2" Header="측정 상태">
+            <Grid>
+                <StackPanel Orientation="Horizontal">
+                    <StackPanel>
+                        <Label Content="State:"/>
+                        <TextBox x:Name="TbTestStat" Text="Ready" Width="70" IsReadOnly="True"/>
+                    </StackPanel>
+                    <StackPanel>
+                        <Label Content="Test"/>
+                        <TextBox x:Name="TbTestType" Text="Procedure" Width="70" IsReadOnly="True"/>
+                    </StackPanel>
+                    <StackPanel>
+                        <Label Content="Step:"/>
+                        <TextBox x:Name="TbTestStep" Text="Ready" Width="70" IsReadOnly="True"/>
+                    </StackPanel>
+                    <StackPanel>
+                        <Label Content="Error:"/>
+                        <TextBox x:Name="TbError" Text="None" Width="70" IsReadOnly="True"/>
+                    </StackPanel>
+                    <StackPanel Width="50" >
+                        <Label Content="Step"/>
+                        <Label x:Name="LbTestStepNum" Content="199/200"/>
+                    </StackPanel>
+                </StackPanel>
+            </Grid>
         </GroupBox>
     </Grid>
 </UserControl>

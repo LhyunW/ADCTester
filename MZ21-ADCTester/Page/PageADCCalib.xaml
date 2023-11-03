@@ -6,8 +6,8 @@
              xmlns:local="clr-namespace:MZ21_ADCTester"
              xmlns:properties="clr-namespace:MZ21_ADCTester.Properties"
              xmlns:dx="http://schemas.devexpress.com/winfx/2008/xaml/core" x:Class="MZ21_ADCTester.PageADCCalib"
-             mc:Ignorable="d" d:DesignHeight="800" d:DesignWidth="1362" Unloaded="UserControl_Unloaded">
-    <Grid Background="White">
+             mc:Ignorable="d" d:DesignHeight="800" d:DesignWidth="1362" Background="White" Unloaded="UserControl_Unloaded">
+    <Grid Margin="10,0,10,10 ">
         <Grid.RowDefinitions>
             <RowDefinition Height="120" />
             <RowDefinition />
@@ -18,7 +18,7 @@
             <ColumnDefinition/>
         </Grid.ColumnDefinitions>
         <StackPanel Orientation="Horizontal" Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="3">
-            <GroupBox Header="접속" Margin="10,0,0,0" Width="190">
+            <GroupBox Header="접속" Width="190">
                 <StackPanel>
                     <StackPanel Orientation="Horizontal"/>
                     <StackPanel x:Name="PNTcp" Orientation="Horizontal" Margin="0,0,0,-5">
@@ -42,6 +42,23 @@
                         <CheckBox x:Name="CbWriteFile" Content="Write File" Click="CbWriteFile_Click" VerticalContentAlignment="Center" Margin="0,10,0,0"/>
                     </StackPanel>
                     <Button x:Name="BtnStartTest" Content="START" Margin="5,0,0,0" HorizontalAlignment="Center" Width="90" IsEnabled="False" Click="BtnStartTest_Click"/>
+                    <StackPanel VerticalAlignment="Center" Margin="5,0,0,0">
+                        <Label Content="Range"/>
+                        <RadioButton x:Name="RBTestRange4A" Content="4A" Checked="RBTestRange_Checked"/>
+                        <RadioButton x:Name="RBTestRange2A" Content="2A" Margin="0,5,0,0" Checked="RBTestRange_Checked"/>
+                        <RadioButton x:Name="RBTestRange04A" Content="0.4A" Margin="0,5,0,0" Checked="RBTestRange_Checked"/>
+                        <RadioButton x:Name="RBTestRange02A" Content="0.2A" Margin="0,5,0,0" Checked="RBTestRange_Checked"/>
+                    </StackPanel>
+                    <StackPanel VerticalAlignment="Top" Margin="5,0,0,0">
+                        <Label Content="DDS Freq(Hz)"/>
+                        <TextBox x:Name="TbDDSFreq" Text="0.0" ToolTip="0.0 ~ 1000000.0" LostFocus="TbDDSFreq_LostFocus"/>
+                        <Label Content="DDS Phase(°)"/>
+                        <TextBox x:Name="TbDDSPhase" Text="0.0" ToolTip="0.0 ~ 360.0" LostFocus="TbDDSPhase_LostFocus"/>
+                    </StackPanel>
+                    <StackPanel VerticalAlignment="Top" Margin="5,0,0,0">
+                        <Label Content="ADC Freq(Hz)"/>
+                        <TextBox x:Name="TbADCFreq" Text="0.0" ToolTip="0.01 ~ 20000.0" LostFocus="TbADCFreq_LostFocus"/>
+                    </StackPanel>
                 </StackPanel>
             </GroupBox>
             <GroupBox Header="그래프" Margin="10,0,0,0" >
@@ -104,25 +121,29 @@
                             <StackPanel>
                                 <StackPanel Orientation="Horizontal">
                                     <Label Content="V Max" Width="45"/>
-                                    <TextBox x:Name="TbChkErrLimitVMax" Width="50" Text="1" />
+                                    <TextBox x:Name="TbChkErrLimitVMax" Width="50" Text="1.0" />
                                 </StackPanel>
                                 <StackPanel Orientation="Horizontal">
                                     <Label Content="V Min" Width="45"/>
-                                    <TextBox x:Name="TbChkErrLimitVMin" Width="50" Text="-1"/>
+                                    <TextBox x:Name="TbChkErrLimitVMin" Width="50" Text="-1.0"/>
                                 </StackPanel>
                                 <StackPanel Orientation="Horizontal">
                                     <Label Content="I Max" Width="45"/>
-                                    <TextBox x:Name="TbChkErrLimitIMax" Width="50" Text="1"/>
+                                    <TextBox x:Name="TbChkErrLimitIMax" Width="50" Text="1.0"/>
                                 </StackPanel>
                                 <StackPanel Orientation="Horizontal">
                                     <Label Content="I Min" Width="45"/>
-                                    <TextBox x:Name="TbChkErrLimitIMin" Width="50" Text="-1"/>
+                                    <TextBox x:Name="TbChkErrLimitIMin" Width="50" Text="-1.0"/>
                                 </StackPanel>
                             </StackPanel>
                             <StackPanel Margin="5,0,0,0">
-                                <Label Content="Logging&#10;Err"/>
-                                <Button x:Name="BtnStartLogErr" Content="START" Click="BtnStartLogErr_Click"/>
+                                <Label Content="TH V (%)"/>
+                                <TextBox x:Name="TbChkErrThresholdVolt" Width="50" Text="1.00"/>
+                                <Label Content="TH I (%)"/>
+                                <TextBox x:Name="TbChkErrThresholdCurr" Width="50" Text="1.00"/>
                             </StackPanel>
+
+                            <Button x:Name="BtnStartLogErr" Content="Logging&#10;START" Click="BtnStartLogErr_Click"/>
                         </StackPanel>
                     </Border>
                     <Border BorderThickness="1"  Margin="5,0,0,0" Visibility="Collapsed">
@@ -158,7 +179,8 @@
                             <TextBox x:Name="TBADCDataRate" Width="100"/>
                         </StackPanel>
                     </StackPanel>
-                    <Button x:Name="BtnCalibration" Content="Calibration" Width="100" IsEnabled="False" Click="BtnCalibration_Click" Margin="5,0,0,0" />
+                    <Button x:Name="BtnCalibration" Content="Calibration" Width="100" IsEnabled="False" Click="BtnCalibration_Click" Margin="5,0,0,0"/>
+                    <Button x:Name="BtnConfiguration" Content="Config" Width="100" IsEnabled="False" Click="BtnConfiguration_Click" Margin="5,0,0,0"/>
                     <StackPanel>
                         <Label x:Name="LBCurIdx" Content="" VerticalAlignment="Center"/>
                         <TextBlock x:Name="tbRecv" TextWrapping="Wrap" Text="Recv: " Padding="10,0,0,0" VerticalAlignment="Center"/>
@@ -169,18 +191,7 @@
         </StackPanel>
         <Border Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2">
             <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition/>
-                </Grid.ColumnDefinitions>
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="*"/>
-                    <RowDefinition Height="Auto"/>
-                </Grid.RowDefinitions>
-                <Panels:WaveChart x:Name="ChartVdc" Grid.Row="0"  Grid.ColumnSpan="3" AxesChanged="ChartVdc1_AxesChanged"/>
-                <!--<WpfPlot   AxesChanged="ChartVdc1_AxesChanged"/>-->
-                <Grid Grid.Row="1" Grid.Column="0">
-
-                </Grid>
+                <Panels:WaveChart x:Name="ChartVdc" AxesChanged="ChartVdc1_AxesChanged" Margin="0,0,0,-10"/>
             </Grid>
         </Border>
         <Border Grid.Row="1" Grid.Column="2" Visibility="Collapsed">
@@ -196,7 +207,7 @@
                 <WpfPlot Grid.Row="1" x:Name="ChartVdc2" />
             </Grid>
         </Border>
-        <GroupBox Margin="2,10,0,10" Grid.Row="1" Header="파형 정보">
+        <GroupBox Margin="0,10,0,0" Grid.Row="1" Header="파형 정보">
             <Panels:PanelSignalInfo x:Name="PnSignalInfo"/>
         </GroupBox>
     </Grid>

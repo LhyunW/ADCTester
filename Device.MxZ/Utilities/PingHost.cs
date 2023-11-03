@@ -99,7 +99,7 @@ namespace Mintech.Device.MxZ.Utilities
         {
             long physical = long.Parse(mac.ToString(), NumberStyles.HexNumber);
 
-            if (physical >= DeviceConstants.MIN_MAC_ADDR && physical <= DeviceConstants.MAX_MAC_ADDR)
+            if (physical >= LegacyDeviceConstants.MIN_MAC_ADDR && physical <= LegacyDeviceConstants.MAX_MAC_ADDR)
             {
                 return true;
             }

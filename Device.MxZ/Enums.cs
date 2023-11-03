@@ -2,78 +2,83 @@
 
 namespace Mintech.Device.MxZ
 {
-
-    public enum eDeviceType
+    public enum TestState
     {
-        [Description("Battery Cycler")]
-        NotAssigned,
-        [Description("FuelCellSystem")]
-        SMART,
-        [Description("Impedance Meter")]
-        ZIM,
+        [Description("None")]
+        None = 0,
+        [Description("Ready")]
+        Idle = 1,
+        [Description("Load On")]
+        LoadOn = 2,
+        [Description("DC On")]
+        DCOn = 3,
+        [Description("On Delay")]
+        OnDelay = 4,
+        [Description("Init EIS")]
+        InitEIS = 5,
+        [Description("Step Ready")]
+        StepReady = 6,
+        [Description("Step ING")]
+        StepIng = 7,
+        [Description("FFT")]
+        DoFFT = 8,
+        [Description("EisStop")]
+        EisStop = 9,
+        [Description("Stopping")]
+        Stopping = 9,
+        [Description("Load Off")]
+        LoadOff = 10,
+        [Description("Finished")]
+        Finished = 11,
+        [Description("Stopped")]
+        Stopped = 12,
+        [Description("Error")]
+        Error = 13,
+    }
+
+    public enum TestType
+    {
+        [Description("None")]
+        None = 0,
+        [Description("Procedure")]
+        Procedure = 1,
+        [Description("Single")]
+        Single = 2,
+        [Description("Other")]
+        Other = 3
     }
 
     public enum State
     {
-        [Description("N/A")]
-        NotAssigned,
         [Description("Ready")]
-        Idle,
-        [Description("Measuring impedance")]
-        Running,
-        [Description("Measurement termination")]
-        Finished,
-        [Description("Manually stopped")]
-        Stopped,
-        [Description("Measuring noise level")]
-        RunningNoiseLevel,
-        [Description("Over Temp")]
-        DetectedOverTemperatue,
+        None = 0,
+        [Description("Testing")]
+        Procedure = 1,
+        [Description("Finishing")]
+        Finishing = 2,
+        [Description("Stopping")]
+        Stopping = 3,
+        [Description("NoiseChecking")]
+        NCRun = 4,
+        [Description("OverTemp")]
+        OverTemp = 5,
         [Description("Fail")]
-        DetectedFaild,
-        [Description("Not Rdy")]
-        DetectedNotYetReady,
-        [Description("Err 8")]
-        DetecteNoZIM,
-        [Description("Err 9")]
-        DetecteRefreshVAC,
-        [Description("Err 16")]
-        DetecteNotYetCalibrated,
-        [Description("Err 17")]
-        DetecteErrorCommZIM,
-        [Description("Fail Ctrl")]
-        DetecteFailedControl,
-    }
-
-    public enum VoltageRange
-    {
-        [Description("Auto")]
-        NotAssigned = -1,
-        [Description("1000 V")]
-        V1000 = 0,
-        [Description("100 V")]
-        V100 = 1,
+        Faile = 6,
+        [Description("NotReady")]
+        NotReady = 7,
+        [Description("ControlFail")]
+        ContFail = 18,
     }
 
     public enum CurrentRange
     {
-        [Description("Auto")]
-        NotAssigned = -1,
+        [Description("4 A")]
+        I4A = 1,
         [Description("2 A")]
-        I2A = 0,
+        I2A = 2,
         [Description("400 ㎃")]
-        I400mA = 1,
+        I400mA = 3,
         [Description("200 ㎃")]
-        I200mA = 2,
-        [Description("40 ㎃")]
-        I40mA = 3,
-        [Description("20 ㎃")]
-        I20mA = 4,
-        [Description("4 ㎃")]
-        I4mA = 5,
-        [Description("2 ㎃")]
-        I2mA = 6,
-        [Description("400 ㎂")]
-        I400uA = 7,
+        I200mA = 4
     }
 }

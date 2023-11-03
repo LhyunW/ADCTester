@@ -87,10 +87,10 @@ namespace Mintech.Device.MxZ.Packets
             iacrng = 0;
             vdcrng = 0;
             freq = 0.0;
-            cycpoint = DeviceConstants.DEFAULT_EIS_CYC_POINT;
-            cycle = DeviceConstants.DEFAULT_EIS_CYCLES;
-            Ns = DeviceConstants.MAX_EIS_RAWVAL_POINT;
-            TotalPoint = DeviceConstants.MAX_EIS_RAWADC_POINT;
+            cycpoint = LegacyDeviceConstants.DEFAULT_EIS_CYC_POINT;
+            cycle = LegacyDeviceConstants.DEFAULT_EIS_CYCLES;
+            Ns = LegacyDeviceConstants.MAX_EIS_RAWVAL_POINT;
+            TotalPoint = LegacyDeviceConstants.MAX_EIS_RAWADC_POINT;
 
             vdc = new st_zim_eis_aux_val(0);
             rtd = new st_zim_eis_aux_val(0);
@@ -236,7 +236,7 @@ namespace Mintech.Device.MxZ.Packets
         public double ondelay; // maximum initial delay time in seconds.
         public double skipcycle; // number of cycles to be skipped in each frequency
         public double expected_Z; // reserved
-        [MarshalAs(UnmanagedType.ByValArray, SizeConst = DeviceConstants.MAX_EIS_FREQ_CNT)]
+        [MarshalAs(UnmanagedType.ByValArray, SizeConst = LegacyDeviceConstants.MAX_EIS_FREQ_CNT)]
         public st_zim_eis_cond_item[] item;
 
         public st_zim_eis_cond(byte init)
@@ -250,8 +250,8 @@ namespace Mintech.Device.MxZ.Packets
             ondelay = 12.0;
             skipcycle = 1.0;
             expected_Z = 1.0;
-            item = new st_zim_eis_cond_item[DeviceConstants.MAX_EIS_FREQ_CNT];
-            for (int i = 0; i < DeviceConstants.MAX_EIS_FREQ_CNT; i++)
+            item = new st_zim_eis_cond_item[LegacyDeviceConstants.MAX_EIS_FREQ_CNT];
+            for (int i = 0; i < LegacyDeviceConstants.MAX_EIS_FREQ_CNT; i++)
             {
                 item[i] = new st_zim_eis_cond_item(0);
             }
@@ -263,7 +263,7 @@ namespace Mintech.Device.MxZ.Packets
             iacrng = 0;
             expected_Z = 1.0;
 
-            for (int i = 0; i < DeviceConstants.MAX_EIS_FREQ_CNT; i++)
+            for (int i = 0; i < LegacyDeviceConstants.MAX_EIS_FREQ_CNT; i++)
             {
                 item[i].initialize();
             }
@@ -276,7 +276,7 @@ namespace Mintech.Device.MxZ.Packets
             iacrng = irng;
             expected_Z = 1.0;
 
-            for (i = 0; i < DeviceConstants.MAX_EIS_FREQ_CNT; i++)
+            for (i = 0; i < LegacyDeviceConstants.MAX_EIS_FREQ_CNT; i++)
             {
                 item[i].initialize();
             }
@@ -378,13 +378,13 @@ namespace Mintech.Device.MxZ.Packets
     [StructLayout(LayoutKind.Sequential, Pack = 1)]
     public struct st_zim_eis_raw_ADCdata
     {
-        [MarshalAs(UnmanagedType.ByValArray, SizeConst = DeviceConstants.MAX_EIS_RAWADC_POINT)]
+        [MarshalAs(UnmanagedType.ByValArray, SizeConst = LegacyDeviceConstants.MAX_EIS_RAWADC_POINT)]
         public st_zim_eis_raw_adc[] item;
 
         public st_zim_eis_raw_ADCdata(byte init)
         {
-            item = new st_zim_eis_raw_adc[DeviceConstants.MAX_EIS_RAWADC_POINT];
-            for (int i = 0; i < DeviceConstants.MAX_EIS_RAWADC_POINT; i++)
+            item = new st_zim_eis_raw_adc[LegacyDeviceConstants.MAX_EIS_RAWADC_POINT];
+            for (int i = 0; i < LegacyDeviceConstants.MAX_EIS_RAWADC_POINT; i++)
             {
                 item[i] = new st_zim_eis_raw_adc(0);
             }
@@ -414,13 +414,13 @@ namespace Mintech.Device.MxZ.Packets
     [StructLayout(LayoutKind.Sequential, Pack = 1)]
     public struct st_zim_eis_raw_data
     {
-        [MarshalAs(UnmanagedType.ByValArray, SizeConst = DeviceConstants.MAX_EIS_RAWVAL_POINT)]
+        [MarshalAs(UnmanagedType.ByValArray, SizeConst = LegacyDeviceConstants.MAX_EIS_RAWVAL_POINT)]
         public st_zim_eis_raw_val[] item;
 
         public st_zim_eis_raw_data(byte init)
         {
-            item = new st_zim_eis_raw_val[DeviceConstants.MAX_EIS_RAWVAL_POINT];
-            for (int i = 0; i < DeviceConstants.MAX_EIS_RAWVAL_POINT; i++)
+            item = new st_zim_eis_raw_val[LegacyDeviceConstants.MAX_EIS_RAWVAL_POINT];
+            for (int i = 0; i < LegacyDeviceConstants.MAX_EIS_RAWVAL_POINT; i++)
             {
                 item[i] = new st_zim_eis_raw_val(0);
             }
@@ -450,12 +450,12 @@ namespace Mintech.Device.MxZ.Packets
     [StructLayout(LayoutKind.Sequential, Pack = 1)]
     public struct st_zim_eis_fft_data
     {
-        [MarshalAs(UnmanagedType.ByValArray, SizeConst = DeviceConstants.MAX_EIS_FFT_POINT)]
+        [MarshalAs(UnmanagedType.ByValArray, SizeConst = LegacyDeviceConstants.MAX_EIS_FFT_POINT)]
         public st_zim_eis_raw_val[] item;
         public st_zim_eis_fft_data(byte init)
         {
-            item = new st_zim_eis_raw_val[DeviceConstants.MAX_EIS_FFT_POINT];
-            for (int i = 0; i < DeviceConstants.MAX_EIS_FFT_POINT; i++)
+            item = new st_zim_eis_raw_val[LegacyDeviceConstants.MAX_EIS_FFT_POINT];
+            for (int i = 0; i < LegacyDeviceConstants.MAX_EIS_FFT_POINT; i++)
             {
                 item[i] = new st_zim_eis_raw_val(0);
             }
@@ -463,7 +463,7 @@ namespace Mintech.Device.MxZ.Packets
 
         public void Initialize()
         {
-            for (int i = 0; i < DeviceConstants.MAX_EIS_FFT_POINT; i++)
+            for (int i = 0; i < LegacyDeviceConstants.MAX_EIS_FFT_POINT; i++)
             {
                 item[i].Init();
             }
@@ -602,21 +602,21 @@ namespace Mintech.Device.MxZ.Packets
     public struct st_zim_rmsraw
     {
         public st_zim_eis_rms_Inf info;
-        [MarshalAs(UnmanagedType.ByValArray, SizeConst = DeviceConstants.MAX_EIS_RAWADC_POINT)]
+        [MarshalAs(UnmanagedType.ByValArray, SizeConst = LegacyDeviceConstants.MAX_EIS_RAWADC_POINT)]
         public st_zim_eis_raw_adc[] raw_adc;
-        [MarshalAs(UnmanagedType.ByValArray, SizeConst = DeviceConstants.MAX_EIS_RAWVAL_POINT)]
+        [MarshalAs(UnmanagedType.ByValArray, SizeConst = LegacyDeviceConstants.MAX_EIS_RAWVAL_POINT)]
         public st_zim_eis_raw_val[] raw_val;
 
         public st_zim_rmsraw(byte init)
         {
             info = new st_zim_eis_rms_Inf(0);
-            raw_adc = new st_zim_eis_raw_adc[DeviceConstants.MAX_EIS_RAWVAL_POINT];
-            for (int i = 0; i < DeviceConstants.MAX_EIS_RAWVAL_POINT; i++)
+            raw_adc = new st_zim_eis_raw_adc[LegacyDeviceConstants.MAX_EIS_RAWVAL_POINT];
+            for (int i = 0; i < LegacyDeviceConstants.MAX_EIS_RAWVAL_POINT; i++)
             {
                 raw_adc[i] = new st_zim_eis_raw_adc(0);
             }
-            raw_val = new st_zim_eis_raw_val[DeviceConstants.MAX_EIS_RAWVAL_POINT];
-            for (int i = 0; i < DeviceConstants.MAX_EIS_RAWVAL_POINT; i++)
+            raw_val = new st_zim_eis_raw_val[LegacyDeviceConstants.MAX_EIS_RAWVAL_POINT];
+            for (int i = 0; i < LegacyDeviceConstants.MAX_EIS_RAWVAL_POINT; i++)
             {
                 raw_val[i] = new st_zim_eis_raw_val(0);
             }
@@ -662,20 +662,20 @@ namespace Mintech.Device.MxZ.Packets
         public uint FinTimeStamp; // Not used
         public st_rtc rtc; // 64bit long started DateTime Ticks in milliseconds
         public st_zim_eis_rms_Inf RmsInfo; // info of noise level measurement
-        [MarshalAs(UnmanagedType.ByValArray, SizeConst = DeviceConstants.MAX_EIS_RT_RAW_POINT)]
+        [MarshalAs(UnmanagedType.ByValArray, SizeConst = LegacyDeviceConstants.MAX_EIS_RT_RAW_POINT)]
         public st_zim_eis_raw_val[] Real_val; // real time samples of the running frequency
 
         public st_zim_eis_status(byte init)
         {
-            teststatus = DeviceConstants.EIS_TESTSTATUS_NONE;
-            status = DeviceConstants.EIS_STATUS_NONE;
+            teststatus = LegacyDeviceConstants.EIS_TESTSTATUS_NONE;
+            status = LegacyDeviceConstants.EIS_STATUS_NONE;
             iac_rngno = 0;
             iac_in_rngno = 0;
             vdc_rngno = 0;
             freqcount = 0;
             freqindex = 0;
             freq = 1000.0;
-            totaldatacnt = DeviceConstants.MAX_EIS_RAWADC_POINT;
+            totaldatacnt = LegacyDeviceConstants.MAX_EIS_RAWADC_POINT;
             WorkDatacnt = 0;
             LoadDatacnt = 0;
             runTimeStamp = 0;
@@ -683,8 +683,8 @@ namespace Mintech.Device.MxZ.Packets
             FinTimeStamp = 0;
             rtc = new st_rtc(0);
             RmsInfo = new st_zim_eis_rms_Inf(0);
-            Real_val = new st_zim_eis_raw_val[DeviceConstants.MAX_EIS_RAWVAL_POINT];
-            for (int i = 0; i < DeviceConstants.MAX_EIS_RAWVAL_POINT; i++)
+            Real_val = new st_zim_eis_raw_val[LegacyDeviceConstants.MAX_EIS_RAWVAL_POINT];
+            for (int i = 0; i < LegacyDeviceConstants.MAX_EIS_RAWVAL_POINT; i++)
             {
                 Real_val[i] = new st_zim_eis_raw_val(0);
             }

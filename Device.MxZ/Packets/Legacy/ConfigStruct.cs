@@ -20,6 +20,7 @@ namespace Mintech.Device.MxZ.Packets
             Revision = 0;
             Build = 0;
         }
+
         public byte[] ToByteArray()
         {
             int Size = Marshal.SizeOf(this);
@@ -51,7 +52,7 @@ namespace Mintech.Device.MxZ.Packets
         public  byte[] Serial;
         public stSIFCfg(byte init)
         {
-            Type = (byte)eDeviceType.ZIM;
+            Type = (byte)LagacyDeviceType.ZIM;
             BoardVersion = new stVersion(0);
             FirmwareVersion = new stVersion(0);
 

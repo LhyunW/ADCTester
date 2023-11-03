@@ -89,7 +89,7 @@ namespace Mintech.Device.MxZ.Packets
         public double MaxPower;
         public st_zim_Safety_inf(byte init)
         {
-            MaxPower = DeviceConstants.DEV_MAX_POWER;
+            MaxPower = LegacyDeviceConstants.DEV_MAX_POWER;
         }
 
         public byte[] ToByteArray()
@@ -120,36 +120,36 @@ namespace Mintech.Device.MxZ.Packets
         public byte ID;
         public st_zim_Safety_inf mSafety;
         public st_zim_Eis_Cal_info mEisCalInfo;
-        [MarshalAs(UnmanagedType.ByValArray, SizeConst = DeviceConstants.MAX_IAC_RNGCNT)]
+        [MarshalAs(UnmanagedType.ByValArray, SizeConst = LegacyDeviceConstants.MAX_IAC_RNGCNT)]
         public st_zim_adc_rnginf[] iac_rng;
         public st_zim_adc_rnginf vac_rng;
-        [MarshalAs(UnmanagedType.ByValArray, SizeConst = DeviceConstants.MAX_VDC_RNGCNT)]
+        [MarshalAs(UnmanagedType.ByValArray, SizeConst = LegacyDeviceConstants.MAX_VDC_RNGCNT)]
         public st_zim_adc_rnginf[] vdc_rng;
         public st_zim_adc_rnginf rtd_rng;
-        [MarshalAs(UnmanagedType.ByValArray, SizeConst = DeviceConstants.MAX_IAC_RNGCNT)]
+        [MarshalAs(UnmanagedType.ByValArray, SizeConst = LegacyDeviceConstants.MAX_IAC_RNGCNT)]
         public st_zim_Eis_Cal_info[] mEisIRngCalInfo; // not use
         public st_zim_rnginf(byte init)
         {
-            ID = DeviceConstants.ID_RANGEINFO;
+            ID = LegacyDeviceConstants.ID_RANGEINFO;
             mSafety = new st_zim_Safety_inf(0);
             mEisCalInfo = new st_zim_Eis_Cal_info(0);
 
-            iac_rng = new st_zim_adc_rnginf[DeviceConstants.MAX_IAC_RNGCNT];
-            iac_rng[0] = new st_zim_adc_rnginf(DeviceConstants.ADC_IAC_RNG0_MAX, DeviceConstants.ADC_IAC_RNG0_MIN);
-            iac_rng[1] = new st_zim_adc_rnginf(DeviceConstants.ADC_IAC_RNG1_MAX, DeviceConstants.ADC_IAC_RNG1_MIN);
-            iac_rng[2] = new st_zim_adc_rnginf(DeviceConstants.ADC_IAC_RNG2_MAX, DeviceConstants.ADC_IAC_RNG2_MIN);
-            iac_rng[3] = new st_zim_adc_rnginf(DeviceConstants.ADC_IAC_RNG3_MAX, DeviceConstants.ADC_IAC_RNG3_MIN);
+            iac_rng = new st_zim_adc_rnginf[LegacyDeviceConstants.MAX_IAC_RNGCNT];
+            iac_rng[0] = new st_zim_adc_rnginf(LegacyDeviceConstants.ADC_IAC_RNG0_MAX, LegacyDeviceConstants.ADC_IAC_RNG0_MIN);
+            iac_rng[1] = new st_zim_adc_rnginf(LegacyDeviceConstants.ADC_IAC_RNG1_MAX, LegacyDeviceConstants.ADC_IAC_RNG1_MIN);
+            iac_rng[2] = new st_zim_adc_rnginf(LegacyDeviceConstants.ADC_IAC_RNG2_MAX, LegacyDeviceConstants.ADC_IAC_RNG2_MIN);
+            iac_rng[3] = new st_zim_adc_rnginf(LegacyDeviceConstants.ADC_IAC_RNG3_MAX, LegacyDeviceConstants.ADC_IAC_RNG3_MIN);
 
-            vac_rng = new st_zim_adc_rnginf(DeviceConstants.ADC_VAC_RNG_MAX, DeviceConstants.ADC_VAC_RNG_MIN);
+            vac_rng = new st_zim_adc_rnginf(LegacyDeviceConstants.ADC_VAC_RNG_MAX, LegacyDeviceConstants.ADC_VAC_RNG_MIN);
 
-            vdc_rng = new st_zim_adc_rnginf[DeviceConstants.MAX_VDC_RNGCNT];
-            vdc_rng[0] = new st_zim_adc_rnginf(DeviceConstants.ADC_VDC_RNG0_MAX, DeviceConstants.ADC_VDC_RNG0_MIN);
-            vdc_rng[1] = new st_zim_adc_rnginf(DeviceConstants.ADC_VDC_RNG1_MAX, DeviceConstants.ADC_VDC_RNG1_MIN);
+            vdc_rng = new st_zim_adc_rnginf[LegacyDeviceConstants.MAX_VDC_RNGCNT];
+            vdc_rng[0] = new st_zim_adc_rnginf(LegacyDeviceConstants.ADC_VDC_RNG0_MAX, LegacyDeviceConstants.ADC_VDC_RNG0_MIN);
+            vdc_rng[1] = new st_zim_adc_rnginf(LegacyDeviceConstants.ADC_VDC_RNG1_MAX, LegacyDeviceConstants.ADC_VDC_RNG1_MIN);
 
-            rtd_rng = new st_zim_adc_rnginf(DeviceConstants.ADC_RTD_CONST_MAX, DeviceConstants.ADC_RTD_CONST_MIN);
-            rtd_rng.factor = DeviceConstants.ADC_RTD_CONST_PT1000;
+            rtd_rng = new st_zim_adc_rnginf(LegacyDeviceConstants.ADC_RTD_CONST_MAX, LegacyDeviceConstants.ADC_RTD_CONST_MIN);
+            rtd_rng.factor = LegacyDeviceConstants.ADC_RTD_CONST_PT1000;
 
-            mEisIRngCalInfo = new st_zim_Eis_Cal_info[DeviceConstants.MAX_IAC_RNGCNT];
+            mEisIRngCalInfo = new st_zim_Eis_Cal_info[LegacyDeviceConstants.MAX_IAC_RNGCNT];
             mEisIRngCalInfo[0] = new st_zim_Eis_Cal_info(0);
             mEisIRngCalInfo[1] = new st_zim_Eis_Cal_info(0);
             mEisIRngCalInfo[2] = new st_zim_Eis_Cal_info(0);

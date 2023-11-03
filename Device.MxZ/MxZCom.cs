@@ -50,7 +50,7 @@ namespace Mintech.Device.MxZ
         {
             Int64 physical = Int64.Parse(mac.ToString(), NumberStyles.HexNumber);
 
-            if (physical >= DeviceConstants.MIN_MAC_ADDR && physical <= DeviceConstants.MAX_MAC_ADDR)
+            if (physical >= LegacyDeviceConstants.MIN_MAC_ADDR && physical <= LegacyDeviceConstants.MAX_MAC_ADDR)
             {
                 return true;
             }
@@ -290,7 +290,7 @@ namespace Mintech.Device.MxZ
 
         public bool WriteData(st_zim_rnginf data)
         {
-            data.ID = DeviceConstants.ID_RANGEINFO;
+            data.ID = LegacyDeviceConstants.ID_RANGEINFO;
             if (mComm.WriteToDevice(CommandSet.SET_RNGINFO, 0, data.ToByteArray()) == false)
             {
                 //Connect();
@@ -348,96 +348,6 @@ namespace Mintech.Device.MxZ
             }
             return true;
         }
-
-        public bool WriteData(st_calib_temperature_data data)
-        {
-            if (mComm.WriteToDevice(CommandSet.SET_CALIBRATION_TEMPERATURE, 0, data.ToByteArray()) == false)
-            {
-                //Connect();
-                return false;
-            }
-            return true;
-        }
-
-        public bool WriteData(st_calib_dds_data data)
-        {
-            if (mComm.WriteToDevice(CommandSet.SET_CALIBRATION_DDS, 0, data.ToByteArray()) == false)
-            {
-                //Connect();
-                return false;
-            }
-            return true;
-        }
-
-        public bool WriteData(st_calib_ac_adc_data data)
-        {
-            if (mComm.WriteToDevice(CommandSet.SET_CALIBRATION_AC_ADC, 0, data.ToByteArray()) == false)
-            {
-                //Connect();
-                return false;
-            }
-            return true;
-        }
-
-        public bool WriteData(st_calib_dc_adc_data data)
-        {
-            if (mComm.WriteToDevice(CommandSet.SET_CALIBRATION_DC_ADC, 0, data.ToByteArray()) == false)
-            {
-                //Connect();
-                return false;
-            }
-            return true;
-        }
-
-        public bool WriteData(st_calib_eis_data data)
-        {
-            if (mComm.WriteToDevice(CommandSet.SET_CALIBRATION_EIS, 0, data.ToByteArray()) == false)
-            {
-                //Connect();
-                return false;
-            }
-            return true;
-        }
-
-        public bool WriteData(st_dds_cond data)
-        {
-            if (mComm.WriteToDevice(CommandSet.SET_DDS_COND, 0, data.ToByteArray()) == false)
-            {
-                //Connect();
-                return false;
-            }
-            return true;
-        }
-
-        public bool WriteData(st_adc_cond data)
-        {
-            if (mComm.WriteToDevice(CommandSet.SET_ADC_COND, 0, data.ToByteArray()) == false)
-            {
-                //Connect();
-                return false;
-            }
-            return true;
-        }
-
-        public bool WriteData(st_range_cond data)
-        {
-            if (mComm.WriteToDevice(CommandSet.SET_RANGE_COND, 0, data.ToByteArray()) == false)
-            {
-                //Connect();
-                return false;
-            }
-            return true;
-        }
-
-        public bool WriteData(st_eis_test_procedure_condition data)
-        {
-            if (mComm.WriteToDevice(CommandSet.SET_EIS_TEST_PROCEDURE_CONDITION, 0, data.ToByteArray()) == false)
-            {
-                //Connect();
-                return false;
-            }
-            return true;
-        }
         #endregion Write
 
         #region Read
@@ -479,38 +389,6 @@ namespace Mintech.Device.MxZ
             byte[] buf;
 
             buf = mComm.ReadFromDevice(CommandSet.GET_VDC_ADC_DATA, (int)0);
-
-            if (buf == null)
-            {
-                //Connect();
-                return false;
-            }
-
-            data.ToWritePtr(buf);
-            return true;
-        }
-
-        public bool ReadData(ref st_mbt_temp data)
-        {
-            byte[] buf;
-
-            buf = mComm.ReadFromDevice(CommandSet.MGET_TEMP, (int)1, (int)0);
-
-            if (buf == null)
-            {
-                //Connect();
-                return false;
-            }
-
-            data.ToWritePtr(buf);
-            return true;
-        }
-
-        public bool ReadData(ref st_mbt_inst_info data)
-        {
-            byte[] buf;
-
-            buf = mComm.ReadFromDevice(CommandSet.MGET_SYSTEM_INFO, (int)1, (int)0);
 
             if (buf == null)
             {
@@ -767,18 +645,22 @@ namespace Mintech.Device.MxZ
             }
 
             data.ToWritePtr(buf);
-            if (data.ID != DeviceConstants.ID_RANGEINFO)
+            if (data.ID != LegacyDeviceConstants.ID_RANGEINFO)
             {
                 MessageBox.Show("No match ID of ranges information.");
             }
             return true;
         }
 
-        public bool ReadData(ref st_adc_raw_data data, int idx)
+        #endregion Read
+
+        #region New Protocol
+        // 0xD0 GET_ACIA_INFORMATION
+        public bool ReadData(ref st_acia_info data)
         {
             byte[] buf;
 
-            buf = mComm.ReadFromDevice(CommandSet.GET_ADC_RAW_DATA, idx);
+            buf = mComm.ReadFromDevice(CommandSet.GET_ACIA_INFORMATION);
 
             if (buf == null)
             {
@@ -789,88 +671,6 @@ namespace Mintech.Device.MxZ
             data.ToWritePtr(buf);
             return true;
         }
-
-        public bool ReadData(ref st_calib_temperature_data data)
-        {
-            byte[] buf;
-
-            buf = mComm.ReadFromDevice(CommandSet.GET_CALIBRATION_TEMPERATURE);
-
-            if (buf == null)
-            {
-                //Connect();
-                return false;
-            }
-
-            data.ToWritePtr(buf);
-            return true;
-        }
-
-        public bool ReadData(ref st_calib_dds_data data)
-        {
-            byte[] buf;
-
-            buf = mComm.ReadFromDevice(CommandSet.GET_CALIBRATION_DDS);
-
-            if (buf == null)
-            {
-                //Connect();
-                return false;
-            }
-
-            data.ToWritePtr(buf);
-            return true;
-        }
-
-        public bool ReadData(ref st_calib_ac_adc_data data)
-        {
-            byte[] buf;
-
-            buf = mComm.ReadFromDevice(CommandSet.GET_CALIBRATION_AC_ADC);
-
-            if (buf == null)
-            {
-                //Connect();
-                return false;
-            }
-
-            data.ToWritePtr(buf);
-            return true;
-        }
-
-        public bool ReadData(ref st_calib_dc_adc_data data)
-        {
-            byte[] buf;
-
-            buf = mComm.ReadFromDevice(CommandSet.GET_CALIBRATION_DC_ADC);
-
-            if (buf == null)
-            {
-                //Connect();
-                return false;
-            }
-
-            data.ToWritePtr(buf);
-            return true;
-        }
-
-        // 0xED : GET_CALIBRATION_EIS
-        public bool ReadData(ref st_calib_eis_data data)
-        {
-            byte[] buf;
-
-            buf = mComm.ReadFromDevice(CommandSet.GET_CALIBRATION_EIS);
-
-            if (buf == null)
-            {
-                //Connect();
-                return false;
-            }
-
-            data.ToWritePtr(buf);
-            return true;
-        }
-
         // 0xD1 GET_ACIA_STATUS
         public bool ReadData(ref st_acia_status data)
         {
@@ -887,7 +687,32 @@ namespace Mintech.Device.MxZ
             data.ToWritePtr(buf);
             return true;
         }
+        // 0xD2 SET_EIS_TEST_PROCEDURE_CONDITION
+        public bool WriteData(st_eis_test_procedure_condition data)
+        {
+            if (mComm.WriteToDevice(CommandSet.SET_EIS_TEST_PROCEDURE_CONDITION, 0, data.ToByteArray()) == false)
+            {
+                //Connect();
+                return false;
+            }
+            return true;
+        }
+        // 0xD3 GET_EIS_TEST_PROCEDURE_CONDITION
+        public bool ReadData(ref st_eis_test_procedure_condition data)
+        {
+            byte[] buf;
 
+            buf = mComm.ReadFromDevice(CommandSet.GET_EIS_TEST_PROCEDURE_CONDITION);
+
+            if (buf == null)
+            {
+                //Connect();
+                return false;
+            }
+
+            data.ToWritePtr(buf);
+            return true;
+        }
         // 0xD4 GET_EIS_TEST_PROCEDURE_RESULT
         public bool ReadData(ref st_eis_test_procedure_result data)
         {
@@ -904,11 +729,250 @@ namespace Mintech.Device.MxZ
             data.ToWritePtr(buf);
             return true;
         }
+        // 0xD5 SET_EIS_TEST_SINGLE_STEP_CONDITION
+        // 0xD6 GET_EIS_TEST_SINGLE_STEP_CONDITION
+        // 0xD7 GET_EIS_TEST_SINGLE_STEP_RESULT
+        // 0xD8 GET_INSTANTANEOUS_DATA
+        // 0xD9 GET_ADC_RAW_DATA
+        public bool ReadData(ref st_adc_raw_data data, int idx)
+        {
+            byte[] buf;
+
+            buf = mComm.ReadFromDevice(CommandSet.GET_ADC_RAW_DATA, idx);
+
+            if (buf == null)
+            {
+                //Connect();
+                return false;
+            }
+
+            data.ToWritePtr(buf);
+            return true;
+        }
+        // 0xDA SET_DDS_COND
+        public bool WriteData(st_dds_cond data)
+        {
+            if (mComm.WriteToDevice(CommandSet.SET_DDS_COND, 0, data.ToByteArray()) == false)
+            {
+                //Connect();
+                return false;
+            }
+            return true;
+        }
+        // 0xDB SET_ADC_COND
+        public bool WriteData(st_adc_cond data)
+        {
+            if (mComm.WriteToDevice(CommandSet.SET_ADC_COND, 0, data.ToByteArray()) == false)
+            {
+                //Connect();
+                return false;
+            }
+            return true;
+        }
+        // 0xDC SET_RANGE_COND
+        public bool WriteData(st_range_cond data)
+        {
+            if (mComm.WriteToDevice(CommandSet.SET_RANGE_COND, 0, data.ToByteArray()) == false)
+            {
+                //Connect();
+                return false;
+            }
+            return true;
+        }
+        // 0xDE SET_RTC
+        public bool WriteData(st_rtc_t data)
+        {
+            if (mComm.WriteToDevice(CommandSet.SET_RTC, 0, data.ToByteArray()) == false)
+            {
+                //Connect();
+                return false;
+            }
+            return true;
+        }
+        // 0xDF GET_RTC
+        public bool ReadData(ref st_rtc_t data)
+        {
+            byte[] buf;
+
+            buf = mComm.ReadFromDevice(CommandSet.GET_RTC);
+
+            if (buf == null)
+            {
+                //Connect();
+                return false;
+            }
+
+            data.ToWritePtr(buf);
+            return true;
+        }
+        // 0xDD SET_COM_PORT_SETTING
+        // 0XE0 ACTION_COMMAND
+        // 0XE1 GET_LOG
+        // 0xE2	Set Manufacturing information
+        public bool WriteData(st_manufacturing_info data)
+        {
+            if (mComm.WriteToDevice(CommandSet.SET_MANUFACTURING_INFORMATION, 0, data.ToByteArray()) == false)
+            {
+                //Connect();
+                return false;
+            }
+            return true;
+        }
+        // 0xE3	GET_MANUFACTURING_INFORMATION
+        public bool ReadData(ref st_manufacturing_info data)
+        {
+            byte[] buf;
+
+            buf = mComm.ReadFromDevice(CommandSet.GET_MANUFACTURING_INFORMATION);
+
+            if (buf == null)
+            {
+                //Connect();
+                return false;
+            }
+
+            data.ToWritePtr(buf);
+            return true;
+        }
+        // 0xE4 SET_CALIBRATION_TEMPERATURE
+        public bool WriteData(st_calib_temperature_data data)
+        {
+            if (mComm.WriteToDevice(CommandSet.SET_CALIBRATION_TEMPERATURE, 0, data.ToByteArray()) == false)
+            {
+                //Connect();
+                return false;
+            }
+            return true;
+        }
+        // 0xE5 GET_CALIBRATION_TEMPERATURE
+        public bool ReadData(ref st_calib_temperature_data data)
+        {
+            byte[] buf;
+
+            buf = mComm.ReadFromDevice(CommandSet.GET_CALIBRATION_TEMPERATURE);
+
+            if (buf == null)
+            {
+                //Connect();
+                return false;
+            }
+
+            data.ToWritePtr(buf);
+            return true;
+        }
+        // 0xE6 SET_CALIBRATION_DDS
+        public bool WriteData(st_calib_dds_data data)
+        {
+            if (mComm.WriteToDevice(CommandSet.SET_CALIBRATION_DDS, 0, data.ToByteArray()) == false)
+            {
+                //Connect();
+                return false;
+            }
+            return true;
+        }
+        // 0xE7 GET_CALIBRATION_DDS
+        public bool ReadData(ref st_calib_dds_data data)
+        {
+            byte[] buf;
+
+            buf = mComm.ReadFromDevice(CommandSet.GET_CALIBRATION_DDS);
+
+            if (buf == null)
+            {
+                //Connect();
+                return false;
+            }
+
+            data.ToWritePtr(buf);
+            return true;
+        }
+        // 0xE8 SET_CALIBRATION_AC_ADC
+        public bool WriteData(st_calib_ac_adc_data data)
+        {
+            if (mComm.WriteToDevice(CommandSet.SET_CALIBRATION_AC_ADC, 0, data.ToByteArray()) == false)
+            {
+                //Connect();
+                return false;
+            }
+            return true;
+        }
+        // 0xE9 GET_CALIBRATION_AC_ADC
+        public bool ReadData(ref st_calib_ac_adc_data data)
+        {
+            byte[] buf;
+
+            buf = mComm.ReadFromDevice(CommandSet.GET_CALIBRATION_AC_ADC);
+
+            if (buf == null)
+            {
+                //Connect();
+                return false;
+            }
+
+            data.ToWritePtr(buf);
+            return true;
+        }
+        // 0xEA SET_CALIBRATION_DC_ADC
+        public bool WriteData(st_calib_dc_adc_data data)
+        {
+            if (mComm.WriteToDevice(CommandSet.SET_CALIBRATION_DC_ADC, 0, data.ToByteArray()) == false)
+            {
+                //Connect();
+                return false;
+            }
+            return true;
+        }
+        // 0xEB GET_CALIBRATION_DC_ADC
+        public bool ReadData(ref st_calib_dc_adc_data data)
+        {
+            byte[] buf;
+
+            buf = mComm.ReadFromDevice(CommandSet.GET_CALIBRATION_DC_ADC);
+
+            if (buf == null)
+            {
+                //Connect();
+                return false;
+            }
+
+            data.ToWritePtr(buf);
+            return true;
+        }
+        // 0xEC SET_CALIBRATION_EIS
+        public bool WriteData(st_calib_eis_data data)
+        {
+            if (mComm.WriteToDevice(CommandSet.SET_CALIBRATION_EIS, 0, data.ToByteArray()) == false)
+            {
+                //Connect();
+                return false;
+            }
+            return true;
+        }
+        // 0xED GET_CALIBRATION_EIS
+        public bool ReadData(ref st_calib_eis_data data)
+        {
+            byte[] buf;
+
+            buf = mComm.ReadFromDevice(CommandSet.GET_CALIBRATION_EIS);
+
+            if (buf == null)
+            {
+                //Connect();
+                return false;
+            }
+
+            data.ToWritePtr(buf);
+            return true;
+        }
+        // 0xEE SET_FIRMWARE_UPDATE_IMAGE
+
+        // 0xEF ACTION_FIRMWARE_UPDATE_METHOD
+
+        #endregion New Protocol
 
         private bool disposed;
         public void Dispose()
         {
-
             this.Dispose(true);
         }
 
@@ -922,7 +986,5 @@ namespace Mintech.Device.MxZ
             // .NET Framework에 의하여 관리되지 않는 외부 리소스들을 여기서 정리합니다.
             this.disposed = true;
         }
-
-        #endregion Read
     }
 }

@@ -5,6 +5,8 @@ using System.Net.NetworkInformation;
 using System.Net.Sockets;
 using System.Runtime.InteropServices;
 using System.Threading;
+using System.Diagnostics;
+
 using Mintech.Device.MxZ.Utilities;
 
 namespace Mintech.Device.MxZ.Interface
@@ -67,7 +69,7 @@ namespace Mintech.Device.MxZ.Interface
                 tcpClient = new TcpClient();
 
                 tcpClient.SendTimeout = 2000;
-                tcpClient.ReceiveTimeout = 4000;
+                tcpClient.ReceiveTimeout = 10000;
                 tcpClient.NoDelay = true;
 
                 IAsyncResult ar = tcpClient.BeginConnect(HostName, Port, null, null);
@@ -88,6 +90,9 @@ namespace Mintech.Device.MxZ.Interface
             }
             catch (Exception ex)
             {
+                Debug.WriteLine(ex.StackTrace);
+                Debug.WriteLine(ex.Message);
+
                 ErrorMessage = ex.Message;
 
                 isConnected = false;
@@ -124,12 +129,16 @@ namespace Mintech.Device.MxZ.Interface
                 if (reply.Status == IPStatus.Success)
                     return true;
             }
-            catch (PingException)
+            catch (PingException ex)
             {
+                Debug.WriteLine(ex.StackTrace);
+                Debug.WriteLine(ex.Message);
                 return false;
             }
-            catch (Exception)
+            catch (Exception ex)
             {
+                Debug.WriteLine(ex.StackTrace);
+                Debug.WriteLine(ex.Message);
                 return false;
             }
 
@@ -215,8 +224,10 @@ namespace Mintech.Device.MxZ.Interface
                         temp[i] = dataList[i];
                 }
             }
-            catch (Exception)
+            catch (Exception ex)
             {
+                Debug.WriteLine(ex.StackTrace);
+                Debug.WriteLine(ex.Message);
                 return null;
             }
 
@@ -283,8 +294,10 @@ namespace Mintech.Device.MxZ.Interface
                         temp[i] = dataList[i];
                 }
             }
-            catch (Exception)
+            catch (Exception ex)
             {
+                Debug.WriteLine(ex.StackTrace);
+                Debug.WriteLine(ex.Message);
                 return null;
             }
 
@@ -303,8 +316,10 @@ namespace Mintech.Device.MxZ.Interface
 
                 result = true;
             }
-            catch (Exception)
+            catch (Exception ex)
             {
+                Debug.WriteLine(ex.StackTrace);
+                Debug.WriteLine(ex.Message);
                 return false;
             }
 
@@ -337,8 +352,10 @@ namespace Mintech.Device.MxZ.Interface
 
                 result = true;
             }
-            catch (Exception)
+            catch (Exception ex)
             {
+                Debug.WriteLine(ex.StackTrace);
+                Debug.WriteLine(ex.Message);
                 return false;
             }
 
@@ -371,8 +388,10 @@ namespace Mintech.Device.MxZ.Interface
 
                 result = true;
             }
-            catch (Exception)
+            catch (Exception ex)
             {
+                Debug.WriteLine(ex.StackTrace);
+                Debug.WriteLine(ex.Message);
                 return false;
             }
 
@@ -436,8 +455,10 @@ namespace Mintech.Device.MxZ.Interface
 
                 result = true;
             }
-            catch (Exception)
+            catch (Exception ex)
             {
+                Debug.WriteLine(ex.StackTrace);
+                Debug.WriteLine(ex.Message);
                 return false;
             }
 
@@ -457,6 +478,9 @@ namespace Mintech.Device.MxZ.Interface
             }
             catch (ObjectDisposedException ex)
             {
+                Debug.WriteLine(ex.StackTrace);
+                Debug.WriteLine(ex.Message);
+
                 trialsDisconnection++;
 
                 Console.WriteLine(ex.Message + "_Write");
@@ -474,6 +498,9 @@ namespace Mintech.Device.MxZ.Interface
             }
             catch (IOException ex)
             {
+                Debug.WriteLine(ex.StackTrace);
+                Debug.WriteLine(ex.Message);
+
                 trialsDisconnection++;
 
                 Console.WriteLine(ex.Message + "_Write");
@@ -491,6 +518,8 @@ namespace Mintech.Device.MxZ.Interface
             }
             catch (NullReferenceException ex)
             {
+                Debug.WriteLine(ex.StackTrace);
+                Debug.WriteLine(ex.Message);
                 Console.WriteLine(ex.Message + "_Write");
                 //SServerStatic.Logging.Write(ex.Message + "_Write");
 
@@ -519,6 +548,8 @@ namespace Mintech.Device.MxZ.Interface
             }
             catch (ObjectDisposedException ex)
             {
+                Debug.WriteLine(ex.StackTrace);
+                Debug.WriteLine(ex.Message);
                 trialsDisconnection++;
 
                 Console.WriteLine(ex.Message + "_Read" + tcpClient.Client.Connected.ToString());
@@ -536,24 +567,28 @@ namespace Mintech.Device.MxZ.Interface
             }
             catch (IOException ex)
             {
+                Debug.WriteLine(ex.StackTrace);
+                Debug.WriteLine(ex.Message);
                 trialsDisconnection++;
 
                 Console.WriteLine(ex.Message + "_Read" + tcpClient.Client.Connected.ToString());
                 string message = string.Format("RP : {0} : {1}", ex.Message, trialsDisconnection);
                 //SServerStatic.Logging.Write(message);
 
-                if (trialsDisconnection >= maxTrialsDisconnection)
-                {
-                    isConnected = false;
+                //if (trialsDisconnection >= maxTrialsDisconnection)
+                //{
+                //    isConnected = false;
 
-                    if (DisconnectedDevice != null)
-                        DisconnectedDevice(this, new EventArgs());
-                }
+                //    if (DisconnectedDevice != null)
+                //        DisconnectedDevice(this, new EventArgs());
+                //}
 
                 return -1;
             }
             catch (NullReferenceException ex)
             {
+                Debug.WriteLine(ex.StackTrace);
+                Debug.WriteLine(ex.Message);
                 Console.WriteLine(ex.Message + "_Read" + tcpClient.Client.Connected.ToString());
                 //SServerStatic.Logging.Write(ex.Message + "_Read" + tcpClient.Client.Connected.ToString());
 
@@ -711,8 +746,10 @@ namespace Mintech.Device.MxZ.Interface
                     Thread.Sleep(10);
                 }
             }
-            catch (Exception)
+            catch (Exception ex)
             {
+                Debug.WriteLine(ex.StackTrace);
+                Debug.WriteLine(ex.Message);
                 return false;
             }
 
@@ -858,8 +895,10 @@ namespace Mintech.Device.MxZ.Interface
 
                 result = WriteToDevice((byte)FirmwareCommands.NandBlockErase, block, null);
             }
-            catch (Exception)
+            catch (Exception ex)
             {
+                Debug.WriteLine(ex.StackTrace);
+                Debug.WriteLine(ex.Message);
                 return false;
             }
 
@@ -873,8 +912,10 @@ namespace Mintech.Device.MxZ.Interface
             {
                 result = WriteToDevice((byte)FirmwareCommands.NandBlockErase, block, null);
             }
-            catch (Exception)
+            catch (Exception ex)
             {
+                Debug.WriteLine(ex.StackTrace);
+                Debug.WriteLine(ex.Message);
                 return false;
             }
 
@@ -893,8 +934,10 @@ namespace Mintech.Device.MxZ.Interface
 
                 result = WriteToDevice((byte)FirmwareCommands.NandProgram, page, buffer);
             }
-            catch (Exception)
+            catch (Exception ex)
             {
+                Debug.WriteLine(ex.StackTrace);
+                Debug.WriteLine(ex.Message);
                 return false;
             }
 
@@ -908,8 +951,10 @@ namespace Mintech.Device.MxZ.Interface
             {
                 result = WriteToDevice((byte)FirmwareCommands.NandProgram, block, buffer);
             }
-            catch (Exception)
+            catch (Exception ex)
             {
+                Debug.WriteLine(ex.StackTrace);
+                Debug.WriteLine(ex.Message);
                 return false;
             }
 
@@ -931,8 +976,10 @@ namespace Mintech.Device.MxZ.Interface
 
                 result = WriteToDevice((byte)FirmwareCommands.SetFirmwareInfo, 0, buffer);
             }
-            catch (Exception)
+            catch (Exception ex)
             {
+                Debug.WriteLine(ex.StackTrace);
+                Debug.WriteLine(ex.Message);
                 return false;
             }
 
@@ -948,8 +995,10 @@ namespace Mintech.Device.MxZ.Interface
 
                 result = WriteToDevice((byte)FirmwareCommands.SetFirmwareInfo, 0, buffer);
             }
-            catch (Exception)
+            catch (Exception ex)
             {
+                Debug.WriteLine(ex.StackTrace);
+                Debug.WriteLine(ex.Message);
                 return false;
             }
 

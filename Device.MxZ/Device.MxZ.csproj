@@ -51,15 +51,17 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Enums.cs" />
+    <Compile Include="LagacyEnums.cs" />
     <Compile Include="Interface\Packets\SIFConstants.cs" />
     <Compile Include="Packets\CalibrationStruct.cs" />
     <Compile Include="Packets\CommonStruct.cs" />
-    <Compile Include="Packets\ConfigStruct.cs" />
-    <Compile Include="Packets\DeviceStruct.cs" />
-    <Compile Include="Packets\FlowStruct.cs" />
+    <Compile Include="Packets\Legacy\ConfigStruct.cs" />
+    <Compile Include="Packets\Legacy\DeviceStruct.cs" />
+    <Compile Include="Packets\Legacy\FlowStruct.cs" />
+    <Compile Include="Packets\NewConfigStruct.cs" />
     <Compile Include="Packets\NewFlowStruct.cs" />
-    <Compile Include="Packets\NoiseStruct.cs" />
-    <Compile Include="Packets\RangeStruct.cs" />
+    <Compile Include="Packets\Legacy\NoiseStruct.cs" />
+    <Compile Include="Packets\Legacy\RangeStruct.cs" />
     <Compile Include="Utilities\Extensions.cs" />
     <Compile Include="Utilities\PingHost.cs" />
     <Compile Include="Utilities\RTD.cs" />
@@ -68,12 +70,11 @@
     <Compile Include="Interface\Packets\SIFPackets.cs" />
     <Compile Include="Protocols\CommandSet.cs" />
     <Compile Include="Protocols\DeviceConstants.cs" />
-    <Compile Include="Packets\SIFConfiguration.cs" />
+    <Compile Include="Packets\Legacy\SIFConfiguration.cs" />
     <Compile Include="Utilities\NetUtilities.cs" />
     <Compile Include="Utilities\PacketUtilities.cs" />
     <Compile Include="Interface\MxZComTcp.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="ChannelStatus.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />

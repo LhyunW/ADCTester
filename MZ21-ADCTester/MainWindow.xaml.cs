@@ -44,5 +44,15 @@ namespace MZ21_ADCTester
         {
             new TestImpedanceWindow().ShowDialog();
         }
+
+        private void BtnViewFile_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
+
+        private void BtnCalibration_Click(object sender, RoutedEventArgs e)
+        {
+            new CalibrationWindow().ShowDialog();
+        }
     }
 }
