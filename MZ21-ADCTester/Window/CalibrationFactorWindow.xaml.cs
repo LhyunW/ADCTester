@@ -374,24 +374,43 @@ namespace MZ21_ADCTester
 
                     calibItem.Value = val;
 
-                    var idx = CbCalibEisCurrent.SelectedIndex;
-                    //var idx = rowIndex;
-                    switch (rowIndex)
+                    var factorLen = 11;
+                    var idx = CbCalibEisCurrent.SelectedIndex * 3 + rowIndex / factorLen;
+                    var factorIdx = rowIndex % factorLen;
+                    switch (factorIdx)
                     {
                         case 0:
-                            _stCalibEisData.EisFactors[idx * 3].Frequency = (float)calibItem.Value;
+                            _stCalibEisData.EisFactors[idx].Frequency = (float)calibItem.Value;
                             break;
                         case 1:
-                            _stCalibEisData.EisFactors[idx * 3].ZRealCoeff = (float)calibItem.Value;
+                            _stCalibEisData.EisFactors[idx].ZRealCoeff = (float)calibItem.Value;
                             break;
                         case 2:
-                            _stCalibEisData.EisFactors[idx * 3].ZImaginaryCoeff = (float)calibItem.Value;
+                            _stCalibEisData.EisFactors[idx].ZImaginaryCoeff = (float)calibItem.Value;
                             break;
                         case 3:
-                            _stCalibEisData.EisFactors[idx * 3].ZMagnitudeCoeff = (float)calibItem.Value;
+                            _stCalibEisData.EisFactors[idx].ZMagnitudeCoeff = (float)calibItem.Value;
                             break;
                         case 4:
-                            _stCalibEisData.EisFactors[idx * 3].ZPhaseCoeff = (float)calibItem.Value;
+                            _stCalibEisData.EisFactors[idx].ZPhaseCoeff = (float)calibItem.Value;
+                            break;
+                        case 5:
+                            _stCalibEisData.EisFactors[idx].N1 = (float)calibItem.Value;
+                            break;
+                        case 6:
+                            _stCalibEisData.EisFactors[idx].N2 = (float)calibItem.Value;
+                            break;
+                        case 7:
+                            _stCalibEisData.EisFactors[idx].N3 = (float)calibItem.Value;
+                            break;
+                        case 8:
+                            _stCalibEisData.EisFactors[idx].D1 = (float)calibItem.Value;
+                            break;
+                        case 9:
+                            _stCalibEisData.EisFactors[idx].D2 = (float)calibItem.Value;
+                            break;
+                        case 10:
+                            _stCalibEisData.EisFactors[idx].D3 = (float)calibItem.Value;
                             break;
                     }
                 }
@@ -417,21 +436,21 @@ namespace MZ21_ADCTester
 
         private void RefreshCalibEisData()
         {
-            var idx = CbCalibEisCurrent.SelectedIndex;
             ACADCCalibItems = new ObservableCollection<CalibItem>();
             for (int i = 0; i < 3; i++)
             {
-                ACADCCalibItems.Add(new CalibItem("Freq [" + (idx * 3 + i) + "]", (double)_stCalibEisData.EisFactors[idx * 3 + i].Frequency));
-                ACADCCalibItems.Add(new CalibItem("ZReal Coeff[" + (idx * 3 + i) + "]", (double)_stCalibEisData.EisFactors[idx * 3 + i].ZRealCoeff));
-                ACADCCalibItems.Add(new CalibItem("ZImage Coeff[" + (idx * 3 + i) + "]", (double)_stCalibEisData.EisFactors[idx * 3 + i].ZImaginaryCoeff));
-                ACADCCalibItems.Add(new CalibItem("ZMag Coeff[" + (idx * 3 + i) + "]", (double)_stCalibEisData.EisFactors[idx * 3 + i].ZMagnitudeCoeff));
-                ACADCCalibItems.Add(new CalibItem("ZPhase Coeff[" + (idx * 3 + i) + "]", (double)_stCalibEisData.EisFactors[idx * 3 + i].ZPhaseCoeff));
-                ACADCCalibItems.Add(new CalibItem("N1[" + (idx * 3 + i) + "]", (double)_stCalibEisData.EisFactors[idx * 3 + i].ZPhaseCoeff));
-                ACADCCalibItems.Add(new CalibItem("N2[" + (idx * 3 + i) + "]", (double)_stCalibEisData.EisFactors[idx * 3 + i].ZPhaseCoeff));
-                ACADCCalibItems.Add(new CalibItem("N3[" + (idx * 3 + i) + "]", (double)_stCalibEisData.EisFactors[idx * 3 + i].ZPhaseCoeff));
-                ACADCCalibItems.Add(new CalibItem("D1[" + (idx * 3 + i) + "]", (double)_stCalibEisData.EisFactors[idx * 3 + i].ZPhaseCoeff));
-                ACADCCalibItems.Add(new CalibItem("D2[" + (idx * 3 + i) + "]", (double)_stCalibEisData.EisFactors[idx * 3 + i].ZPhaseCoeff));
-                ACADCCalibItems.Add(new CalibItem("D3[" + (idx * 3 + i) + "]", (double)_stCalibEisData.EisFactors[idx * 3 + i].ZPhaseCoeff));
+                var idx = CbCalibEisCurrent.SelectedIndex * 3 + i;
+                ACADCCalibItems.Add(new CalibItem("Freq [" + idx + "]", (double)_stCalibEisData.EisFactors[idx].Frequency));
+                ACADCCalibItems.Add(new CalibItem("ZReal Coeff[" + idx + "]", (double)_stCalibEisData.EisFactors[idx].ZRealCoeff));
+                ACADCCalibItems.Add(new CalibItem("ZImage Coeff[" + idx + "]", (double)_stCalibEisData.EisFactors[idx].ZImaginaryCoeff));
+                ACADCCalibItems.Add(new CalibItem("ZMag Coeff[" + idx + "]", (double)_stCalibEisData.EisFactors[idx].ZMagnitudeCoeff));
+                ACADCCalibItems.Add(new CalibItem("ZPhase Coeff[" + idx + "]", (double)_stCalibEisData.EisFactors[idx].ZPhaseCoeff));
+                ACADCCalibItems.Add(new CalibItem("N1[" + idx + "]", (double)_stCalibEisData.EisFactors[idx].N1));
+                ACADCCalibItems.Add(new CalibItem("N2[" + idx + "]", (double)_stCalibEisData.EisFactors[idx].N2));
+                ACADCCalibItems.Add(new CalibItem("N3[" + idx + "]", (double)_stCalibEisData.EisFactors[idx].N3));
+                ACADCCalibItems.Add(new CalibItem("D1[" + idx + "]", (double)_stCalibEisData.EisFactors[idx].D1));
+                ACADCCalibItems.Add(new CalibItem("D2[" + idx + "]", (double)_stCalibEisData.EisFactors[idx].D2));
+                ACADCCalibItems.Add(new CalibItem("D3[" + idx + "]", (double)_stCalibEisData.EisFactors[idx].D3));
             }
             DgCalibEis.ItemsSource = ACADCCalibItems;
         }

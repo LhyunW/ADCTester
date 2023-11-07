@@ -194,7 +194,7 @@ namespace Mintech.Device.MxZ.Packets
         // 총 스탭 갯수
         public Int16 StepCount;
         // 완료된 스탭 IDX
-        public Int16 TestLastFinStepIdx;
+        public Int16 FinStepIdx;
         [MarshalAs(UnmanagedType.ByValArray, SizeConst = 200)]
         public st_eis_test_procedure_result2[] StepResult; //Array   Step Count
 
@@ -210,7 +210,7 @@ namespace Mintech.Device.MxZ.Packets
             Range = 0;
             Padding = 0;
             StepCount = 0;
-            TestLastFinStepIdx = 0;
+            FinStepIdx = 0;
             StepResult = new st_eis_test_procedure_result2[200];
         }
 

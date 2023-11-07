@@ -6,11 +6,12 @@
              xmlns:local="clr-namespace:MZ21_ADCTester.Page"
              mc:Ignorable="d"
              xmlns:properties="clr-namespace:MZ21_ADCTester.Properties"
-             d:DesignHeight="450" d:DesignWidth="800" Background="White" Unloaded="UserControl_Unloaded">
+             d:DesignHeight="260.932" d:DesignWidth="800" Background="White" Unloaded="UserControl_Unloaded">
     <Grid Margin="10">
         <Grid.RowDefinitions>
             <RowDefinition Height="120" />
             <RowDefinition />
+            <RowDefinition Height="120" />
         </Grid.RowDefinitions>
         <Grid.ColumnDefinitions>
             <ColumnDefinition/>
@@ -35,12 +36,54 @@
             <GroupBox Header="교정" Margin="10,0,0,0" >
                 <StackPanel Orientation="Horizontal">
                     <StackPanel VerticalAlignment="Top" Margin="5,0,0,0">
-                        <Label Content="Reference R(Ω)"/>
-                        <TextBox x:Name="TbRefResist" Text="3.0"/>
+                        <Label Content="Test R(Ω)" Margin="-5,0,0,0" HorizontalAlignment="Left"/>
+                        <TextBox x:Name="TbRefResist" Text="0.001"/>
+                        <Label Content="Range" Width="50" Margin="-5,0,0,0" HorizontalAlignment="Left"/>
+                        <ComboBox x:Name="CbTestRange" Width="60"/>
                     </StackPanel>
-                    <Button x:Name="BtnStartCalibration" Content="START" Margin="5,0,0,0" HorizontalAlignment="Center" Width="90" IsEnabled="False" Click="BtnStartCalibration_Click"/>
+                    <StackPanel Margin="10,0,0,0">
+                        <Label Content="Reference" HorizontalAlignment="Left"/>
+                        <CheckBox x:Name="ChkbUseFile" Content="Use File" IsChecked="True"/>
+                        <Button x:Name="BtnOpenRef" Content="Open" Margin="0,5,0,0" HorizontalAlignment="Left" Width="90" Click="BtnOpenRef_Click"/>
+                        <Label x:Name="LbIsRefOpened" Content="--"/>
+                    </StackPanel>
+                    <Button x:Name="BtnStartCalibration" Content="START" Margin="5,0,0,0" HorizontalAlignment="Center" Width="90" Click="BtnStartCalibration_Click"/>
                 </StackPanel>
             </GroupBox>
         </StackPanel>
+        <GroupBox Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2" Header="측정 상태">
+            <Grid>
+                <StackPanel Orientation="Horizontal">
+                    <StackPanel>
+                        <Label Content="CalibState:"/>
+                        <TextBox x:Name="TbCalibStat" Text="Ready" Width="70" IsReadOnly="True"/>
+                    </StackPanel>
+                    <StackPanel>
+                        <Label Content="Range:"/>
+                        <TextBox x:Name="TbRange" Text="4A" Width="70" IsReadOnly="True"/>
+                    </StackPanel>
+                    <StackPanel>
+                        <Label Content="State:"/>
+                        <TextBox x:Name="TbTestStat" Text="Ready" Width="70" IsReadOnly="True"/>
+                    </StackPanel>
+                    <StackPanel>
+                        <Label Content="Test"/>
+                        <TextBox x:Name="TbTestType" Text="Procedure" Width="70" IsReadOnly="True"/>
+                    </StackPanel>
+                    <StackPanel>
+                        <Label Content="Step:"/>
+                        <TextBox x:Name="TbTestStep" Text="Ready" Width="70" IsReadOnly="True"/>
+                    </StackPanel>
+                    <StackPanel>
+                        <Label Content="Error:"/>
+                        <TextBox x:Name="TbError" Text="None" Width="70" IsReadOnly="True"/>
+                    </StackPanel>
+                    <StackPanel Width="50" >
+                        <Label Content="Step"/>
+                        <Label x:Name="LbTestStepNum" Content="199/200"/>
+                    </StackPanel>
+                </StackPanel>
+            </Grid>
+        </GroupBox>
     </Grid>
 </UserControl>

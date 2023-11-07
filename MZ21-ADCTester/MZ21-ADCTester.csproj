@@ -82,6 +82,8 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </ApplicationDefinition>
+    <Compile Include="Common\CalibResult.cs" />
+    <Compile Include="Common\Util.cs" />
     <Compile Include="Page\PageCalibration.xaml.cs">
       <DependentUpon>PageCalibration.xaml</DependentUpon>
     </Compile>

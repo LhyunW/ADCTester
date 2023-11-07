@@ -17,8 +17,6 @@ using System.IO;
 using System.Diagnostics;
 using System.Windows.Threading;
 using System.Threading;
-using System.Reflection;
-using System.ComponentModel;
 
 using Mintech.Device;
 using Mintech.Device.MxZ;
@@ -97,20 +95,12 @@ namespace MZ21_ADCTester.Page
             LvTestFreq.ItemsSource = FreqListItems;
         }
 
-        // Enum 멤버의 Description 어트리뷰트 값을 가져오는 함수
-        public static string GetEnumDescription(Enum value)
-        {
-            FieldInfo field = value.GetType().GetField(value.ToString());
-            DescriptionAttribute attribute = (DescriptionAttribute)field.GetCustomAttribute(typeof(DescriptionAttribute));
-            return attribute == null ? value.ToString() : attribute.Description;
-        }
-
         // ComboBox에 enum 멤버를 바인딩하는 함수
         public void BindEnumToComboBox(ComboBox comboBox)
         {
             foreach (CurrentRange currentRange in Enum.GetValues(typeof(CurrentRange)))
             {
-                comboBox.Items.Add(GetEnumDescription(currentRange));
+                comboBox.Items.Add(Util.GetEnumDescription(currentRange));
             }
         }
 
@@ -124,11 +114,11 @@ namespace MZ21_ADCTester.Page
 
                 LbTestStepNum.Content = (status.TestLastFinStepIdx + 1) + "/" + status.TestStepCnt;
 
-                TbTestType.Text = GetEnumDescription((TestType)tStat.Type);
+                TbTestType.Text = Util.GetEnumDescription((TestType)tStat.Type);
 
-                TbTestStat.Text = GetEnumDescription((State)tStat.Test);
+                TbTestStat.Text = Util.GetEnumDescription((State)tStat.Test);
 
-                TbTestStep.Text = GetEnumDescription((TestState)tStat.Step);
+                TbTestStep.Text = Util.GetEnumDescription((TestState)tStat.Step);
 
                 if (_isTesting)
                 {
@@ -319,7 +309,7 @@ namespace MZ21_ADCTester.Page
         public void WriteDataFile(TestResult testResult)
         {
             var targForderPath = string.Format("{0}Data\\", AppDomain.CurrentDomain.BaseDirectory);
-            var filePath = string.Format("{0}ADCData_{1}.csv", targForderPath, DateTime.Now.ToString("yyyyMMddHHmmss"));
+            var filePath = string.Format("{0}ImpedanceData_{1}.csv", targForderPath, DateTime.Now.ToString("yyyyMMddHHmmss"));
 
             var di = new DirectoryInfo(targForderPath);
             if (!di.Exists)
