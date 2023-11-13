@@ -2,6 +2,7 @@
 using System.Runtime.InteropServices;
 using System.Diagnostics;
 
+using Mintech.Device.MxZ.Utilities;
 namespace Mintech.Device.MxZ.Packets
 {
     [Serializable]
@@ -40,32 +41,13 @@ namespace Mintech.Device.MxZ.Packets
             get
             {
                 var dtNow = DateTime.Now;
-                return Convert(dtNow);
+                return Util.DatetimeToUnixTime(dtNow);
             }
-        }
-
-        //public UnixTime(long secondsSinceEpoch)
-        //{
-        //    SecondsSinceEpoch = secondsSinceEpoch;
-        //}
-
-        public static st_rtc_t Convert(DateTime dateTime)
-        {
-            var res = new st_rtc_t();
-            TimeSpan timeSpan = dateTime - new DateTime(1970, 1, 1, 0, 0, 0, DateTimeKind.Utc);
-            res.RTC = (uint)timeSpan.TotalSeconds;
-            res.RTC_US = (uint)(timeSpan.Milliseconds * 1000);
-            Debug.WriteLine(dateTime.ToString());
-            Debug.WriteLine("RTC : {0}", res.RTC);
-            Debug.WriteLine("RTC_US : {0}", res.RTC_US);
-            return res;
         }
 
         public DateTime ToDateTime()
         {
-            var res = new DateTime(1970, 1, 1, 0, 0, 0, DateTimeKind.Utc).AddSeconds(RTC);
-            res.AddMilliseconds(RTC_US / 1000);
-            return res;
+            return Util.UnixTimeToDateTime(this);
         }
     }
 

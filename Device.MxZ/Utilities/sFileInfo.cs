@@ -4,33 +4,30 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Diagnostics;
 
+using Mintech.Device.MxZ.Packets;
 namespace Mintech.Device.MxZ.Utilities
 {
-    public class sFileInfo
+    static class Util
     {
-        private string _rootName;
-        private string _fileName;
-        private int _Size;
-
-        public string FilePath { get { return Path.GetDirectoryName(_fileName); } }
-        public string FileName { get { return _fileName; } }
-        public string Extention { get { return Path.GetExtension(_fileName); } }
-        public int Size { get { return _Size; } }
-        public int StartPageNum { get; set; }
-        public string RootDir { set { _rootName = value; } }
-
-        public sFileInfo(string rootDir, string filename)
+        public static st_rtc_t DatetimeToUnixTime(DateTime dateTime)
         {
-            _rootName = rootDir;
-            _fileName = filename;
-
-            _Size = (int)(new FileInfo(filename).Length);
+            var res = new st_rtc_t();
+            TimeSpan timeSpan = dateTime - new DateTime(1970, 1, 1, 0, 0, 0, DateTimeKind.Utc);
+            res.RTC = (uint)timeSpan.TotalSeconds;
+            res.RTC_US = (uint)(timeSpan.Milliseconds * 1000);
+            Debug.WriteLine(dateTime.ToString());
+            Debug.WriteLine("RTC : {0}", res.RTC);
+            Debug.WriteLine("RTC_US : {0}", res.RTC_US);
+            return res;
         }
 
-        public override string ToString()
+        public static DateTime UnixTimeToDateTime(st_rtc_t rtc)
         {
-            return Path.Combine(_rootName, Path.GetFileName(_fileName));
+            var res = new DateTime(1970, 1, 1, 0, 0, 0, DateTimeKind.Utc).AddSeconds(rtc.RTC);
+            res.AddMilliseconds(rtc.RTC_US / 1000);
+            return res;
         }
     }
 }

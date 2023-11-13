@@ -155,6 +155,5 @@ namespace MZ21_ADCTester.Common
                 return null;
             }
         }
-
     }
 }
