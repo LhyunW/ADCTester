@@ -99,9 +99,10 @@ namespace Mintech.Device.MxZ
             return true;
         }
 
-        public bool Disconnect()
+        public void Disconnect()
         {
-            return mComm.Disconnect();
+            mComm.Disconnect();
+            IsConnected = false;
         }
 
         public bool CheckModelOfSif()
@@ -965,9 +966,26 @@ namespace Mintech.Device.MxZ
             return true;
         }
         // 0xEE SET_FIRMWARE_UPDATE_IMAGE
-
+        public bool WriteFWImage(int offset, byte[] data)
+        {
+            if (mComm.WriteToDevice(CommandSet.SET_FIRMWARE_UPDATE_IMAGE, offset, data) == false)
+            {
+                //Connect();
+                return false;
+            }
+            return true;
+        }
         // 0xEF ACTION_FIRMWARE_UPDATE_METHOD
-
+        public bool DoFWUpdateMethod(FWUpdateMethod method)
+        {
+            byte[] data = BitConverter.GetBytes((int)method);
+            if (mComm.WriteToDevice(CommandSet.ACTION_FIRMWARE_UPDATE_METHOD, 0, data) == false)
+            {
+                //Connect();
+                return false;
+            }
+            return true;
+        }
         #endregion New Protocol
 
         private bool disposed;

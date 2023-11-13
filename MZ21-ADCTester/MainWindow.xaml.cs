@@ -17,6 +17,7 @@ using System.ComponentModel;
 using System.Drawing;
 using System.Data;
 using System.IO.Ports;
+using System.Diagnostics;
 
 namespace MZ21_ADCTester
 {
@@ -52,7 +53,20 @@ namespace MZ21_ADCTester
 
         private void BtnCalibration_Click(object sender, RoutedEventArgs e)
         {
-            new CalibrationWindow().ShowDialog();
+            try
+            {
+                new CalibrationWindow().ShowDialog();
+            }
+            catch(Exception ex)
+            {
+                Debug.WriteLine(ex.StackTrace);
+                Debug.WriteLine(ex.Message);
+            }
+        }
+
+        private void BtnFWUpdate_Click(object sender, RoutedEventArgs e)
+        {
+            new FirmwareUpdateWindow().ShowDialog();
         }
     }
 }

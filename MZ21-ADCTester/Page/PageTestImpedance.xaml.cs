@@ -154,14 +154,14 @@ namespace MZ21_ADCTester.Page
                         _lastFinStepIdx = status.TestLastFinStepIdx;
 
                         ZDataListItems?.Clear();
-                        var zDatasList = new List<List<NyquistPlotPanel.ZData>>();
-                        var zDatas = new List<NyquistPlotPanel.ZData>();
+                        var zDatasList = new List<List<ZItem>>();
+                        var zDatas = new List<ZItem>();
                         for (int i = 0; i <= _lastFinStepIdx; i++)
                         {
                             var stepRes = testRes.StepResult[i];
                             var listItem = new ListItemZData(i + 1, testRes.StepResult[i]);
                             ZDataListItems.Add(listItem);
-                            zDatas.Add(new NyquistPlotPanel.ZData(stepRes.Frequency.Frequency, stepRes.ZReal, stepRes.ZImaginary));
+                            zDatas.Add(new ZItem(stepRes.Frequency.Frequency, stepRes.ZReal, stepRes.ZImaginary));
                         }
                         zDatasList.Add(zDatas);
                         LvZData.ItemsSource = ZDataListItems;
@@ -372,6 +372,11 @@ namespace MZ21_ADCTester.Page
             file.Flush();
             file.Close();
             file.Dispose();
+        }
+
+        public void WriteMBTDataFile(TestResult testResult)
+        {
+
         }
 
         private void ChartVdc1_AxesChanged(object sender, EventArgs e)

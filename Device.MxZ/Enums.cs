@@ -67,7 +67,7 @@ namespace Mintech.Device.MxZ
         [Description("NotReady")]
         NotReady = 7,
         [Description("ControlFail")]
-        ContFail = 18,
+        ContFail = 18
     }
 
     public enum CurrentRange
@@ -80,5 +80,17 @@ namespace Mintech.Device.MxZ
         I400mA = 3,
         [Description("200 ㎃")]
         I200mA = 4
+    }
+
+    public enum FWUpdateMethod
+    {
+        [Description("INITIATE")]
+        FOTA_IMAGE_TRANSFER_INITIATE = 1,   // Firmware Update 전송 초기화
+        [Description("IMAGE TRANSFER")]
+        FOTA_IMAGE_BLOCK_TRANSFER = 2,      // Firmware Image 전송
+        [Description("IMAGE VERIFY")]
+        FOTA_IMAGE_VERIFY = 3,              // Firmware Image 검증
+        [Description("IMAGE ACTIVATE")]
+        FOTA_IMAGE_ACTIVATE = 4             // Firmware 실행
     }
 }

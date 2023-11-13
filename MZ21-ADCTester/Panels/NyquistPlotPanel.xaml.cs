@@ -19,6 +19,7 @@ using System.Data;
 using ScottPlot;
 using ScottPlot.Plottable;
 
+using MZ21_ADCTester.Common;
 namespace MZ21_ADCTester.Panels
 {
     /// <summary>
@@ -29,21 +30,7 @@ namespace MZ21_ADCTester.Panels
         [Description("그래프의 데이터 포인트 클릭시 발생합니다."), Category("작업")]
         public event EventHandler PointClick;
 
-        public List<List<ZData>> _zDatas = new List<List<ZData>>();
-
-        public class ZData
-        {
-            public double Freq;
-            public double ZReal;
-            public double ZImg;
-
-            public ZData(double freq, double zReal, double zImg)
-            {
-                this.Freq = freq;
-                this.ZReal = zReal;
-                this.ZImg = zImg;
-            }
-        }
+        public List<List<ZItem>> _zDatas = new List<List<ZItem>>();
 
         public const int MaxPointLen = 10000;
 
@@ -132,18 +119,18 @@ namespace MZ21_ADCTester.Panels
 
         private void SetInitValues()
         {
-            var initZDatas = new List<ZData>();
-            var initZDatas2 = new List<ZData>();
-            var initZDatas3 = new List<ZData>();
+            var initZDatas = new List<ZItem>();
+            var initZDatas2 = new List<ZItem>();
+            var initZDatas3 = new List<ZItem>();
 
             for (int i = 0; i < _initReals.Length; i++)
             {
-                initZDatas.Add(new ZData(_initFreqs[i], _initReals[i], _initImgs[i]));
-                initZDatas2.Add(new ZData(_initFreqs[i], _initReals[i] / 10, _initImgs[i] / 10));
-                initZDatas3.Add(new ZData(_initFreqs[i], _initReals[i] - 3, _initImgs[i] - 3));
+                initZDatas.Add(new ZItem(_initFreqs[i], _initReals[i], _initImgs[i]));
+                initZDatas2.Add(new ZItem(_initFreqs[i], _initReals[i] / 10, _initImgs[i] / 10));
+                initZDatas3.Add(new ZItem(_initFreqs[i], _initReals[i] - 3, _initImgs[i] - 3));
             }
 
-            var zDatas = new List<List<ZData>>();
+            var zDatas = new List<List<ZItem>>();
             zDatas.Add(initZDatas);
             zDatas.Add(initZDatas2);
             zDatas.Add(initZDatas3);
@@ -164,8 +151,8 @@ namespace MZ21_ADCTester.Panels
                     var images = new double[curr.Count];
                     for (int j = 0; j < curr.Count; j++)
                     {
-                        reals[j] = curr[j].ZReal;
-                        images[j] = -curr[j].ZImg;
+                        reals[j] = curr[j].Real;
+                        images[j] = -curr[j].Imaginary;
                     }
 
                     var spltRaw = new ScatterPlot(reals, images);
@@ -199,8 +186,8 @@ namespace MZ21_ADCTester.Panels
             {
                 if (_zDatas[CurrSeriesIndex].Count > CurrPointIndex)
                 {
-                    _highlightedPoint.X = _zDatas[CurrSeriesIndex][CurrPointIndex].ZReal;
-                    _highlightedPoint.Y = -_zDatas[CurrSeriesIndex][CurrPointIndex].ZImg;
+                    _highlightedPoint.X = _zDatas[CurrSeriesIndex][CurrPointIndex].Real;
+                    _highlightedPoint.Y = -_zDatas[CurrSeriesIndex][CurrPointIndex].Imaginary;
                     _highlightedPoint.IsVisible = true;
                 }
             }
@@ -213,7 +200,7 @@ namespace MZ21_ADCTester.Panels
             Plot.Refresh();
         }
 
-        public void SetValues(List<List<ZData>> zDatas)
+        public void SetValues(List<List<ZItem>> zDatas)
         {
             if (zDatas == null || zDatas.Count == 0)
             {

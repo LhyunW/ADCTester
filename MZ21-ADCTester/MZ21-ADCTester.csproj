@@ -87,6 +87,14 @@
     <Compile Include="Page\PageCalibration.xaml.cs">
       <DependentUpon>PageCalibration.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Panels\NyquistPlotPanel2.xaml.cs">
+      <DependentUpon>NyquistPlotPanel2.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\Calibraiont.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+      <DependentUpon>Calibraiont.settings</DependentUpon>
+    </Compile>
     <Compile Include="Window\CalibrationWindow.xaml.cs">
       <DependentUpon>CalibrationWindow.xaml</DependentUpon>
     </Compile>
@@ -105,6 +113,9 @@
     </Compile>
     <Compile Include="Panels\WaveChartWithControl.xaml.cs">
       <DependentUpon>WaveChartWithControl.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Window\FirmwareUpdateWindow.xaml.cs">
+      <DependentUpon>FirmwareUpdateWindow.xaml</DependentUpon>
     </Compile>
     <Compile Include="Window\SetFreqListWindow.xaml.cs">
       <DependentUpon>SetFreqListWindow.xaml</DependentUpon>
@@ -144,6 +155,10 @@
     <Page Include="Page\PageCalibration.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Panels\NyquistPlotPanel2.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
     </Page>
     <Page Include="Window\CalibrationWindow.xaml">
       <SubType>Designer</SubType>
@@ -211,6 +226,10 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
+    <Page Include="Window\FirmwareUpdateWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="Window\SetFreqListWindow.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
@@ -244,6 +263,10 @@
     </EmbeddedResource>
     <None Include="packages.config">
       <SubType>Designer</SubType>
+    </None>
+    <None Include="Properties\Calibraiont.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Calibraiont.Designer.cs</LastGenOutput>
     </None>
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>

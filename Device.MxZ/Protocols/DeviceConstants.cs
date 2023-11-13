@@ -15,6 +15,8 @@ namespace Mintech.Device.MxZ
 
         public const double IMPEDANCE_FREQ_MAX = 20000.0; // Hz
         public const double IMPEDANCE_FREQ_MIN = 0.001;
+
+        public const int MAX_FW_IMAGE_DATA_LEN = 2147483647; // int 최대크기
     }
 
     public static class LegacyDeviceConstants

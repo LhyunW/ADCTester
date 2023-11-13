@@ -535,4 +535,41 @@ namespace Mintech.Device.MxZ.Packets
             pinnedArr.Free();
         }
     }
+
+    //[Serializable]
+    //[StructLayout(LayoutKind.Sequential, Pack = 1)]
+    //public struct st_range_cond // 0xDC
+    //{
+    //    public byte Range;  // 1 : 4A
+    //                        // 2 : 2A
+    //                        // 3 : 400mA
+    //                        // 4 : 200mA
+    //    [MarshalAs(UnmanagedType.ByValArray, SizeConst = 3)]
+    //    public byte[] Padding;
+
+    //    public st_range_cond(byte init)
+    //    {
+    //        Range = 4;
+    //        Padding = new byte[3];
+    //    }
+
+    //    public byte[] ToByteArray()
+    //    {
+    //        int Size = Marshal.SizeOf(this);
+    //        byte[] arr;
+    //        arr = new byte[Size];
+    //        IntPtr Ptr = Marshal.AllocHGlobal(Size);
+    //        Marshal.StructureToPtr(this, Ptr, false);
+    //        Marshal.Copy(Ptr, arr, 0, Size);
+    //        Marshal.FreeHGlobal(Ptr);
+    //        return arr;
+    //    }
+
+    //    public void ToWritePtr(byte[] Arr)
+    //    {
+    //        GCHandle pinnedArr = GCHandle.Alloc(Arr, GCHandleType.Pinned);
+    //        this = (st_range_cond)Marshal.PtrToStructure(pinnedArr.AddrOfPinnedObject(), typeof(st_range_cond));
+    //        pinnedArr.Free();
+    //    }
+    //}
 }

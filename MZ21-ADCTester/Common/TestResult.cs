@@ -10,6 +10,46 @@ using Mintech.Device.MxZ.Packets;
 
 namespace MZ21_ADCTester.Common
 {
+    public class DisplayZItem : ZItem
+    {
+        public int No { get; set; }
+        public double Error { get; set; }
+        public string Result { get; set; }
+        public string Result2 { get; set; }
+
+        public DisplayZItem(int no, double freq, double real, double image, double error, string result)
+        {
+            this.Frequency = freq;
+            this.Impedance = new Complex(real, image);
+
+            this.No = no;
+            this.Error = error;
+            this.Result = result;
+        }
+
+        public DisplayZItem(int no, double freq, double real, double image, string result, string result2)
+        {
+            this.Frequency = freq;
+            this.Impedance = new Complex(real, image);
+
+            this.No = no;
+            this.Result = result;
+            this.Result2 = result2;
+        }
+
+        public DisplayZItem(double freq, double real, double image)
+        {
+            this.Frequency = freq;
+            this.Impedance = new Complex(real, image);
+        }
+
+        public DisplayZItem(double freq, Complex data)
+        {
+            this.Frequency = freq;
+            this.Impedance = data;
+        }
+    }
+
     public class ZItem
     {
         public double Frequency { get; set; }
@@ -26,6 +66,11 @@ namespace MZ21_ADCTester.Common
 
         public double PhaseDegree => Impedance.Phase * 180.0 / Math.PI;
         #endregion
+
+        public ZItem()
+        {
+
+        }
 
         public ZItem(double freq, double real, double image)
         {
