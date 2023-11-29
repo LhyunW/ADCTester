@@ -77,6 +77,11 @@ namespace MZ21_ADCTester.Page
             }
 
             RefreshFreqList();
+
+            timer = new DispatcherTimer();                      //객체생성
+            timer.Interval = TimeSpan.FromMilliseconds(500);    //시간간격 설정
+            timer.Tick += new EventHandler(MainUITimerTick);    //이벤트 추가
+            timer.Start();
         }
 
         public void RefreshFreqList()
@@ -111,6 +116,11 @@ namespace MZ21_ADCTester.Page
                 var status = new st_acia_status(0);
                 _mxzComm.ReadData(ref status);
                 var tStat = status.TestStatus;
+
+                var instData = new st_instantaneous_data(0);
+                _mxzComm.ReadData(ref instData);
+                TbAuxVdc.Text = string.Format("{0:F3}", instData.VDCRMS);
+                TbAuxTemp.Text = string.Format("{0:F2}", instData.Temperature);
 
                 LbTestStepNum.Content = (status.TestLastFinStepIdx + 1) + "/" + status.TestStepCnt;
 
@@ -169,13 +179,13 @@ namespace MZ21_ADCTester.Page
 
                         if (status.TestLastFinStepIdx + 1 == status.TestStepCnt)
                         {
-                            WriteDataFile(_testResult);
-                            WriteMBTDataFile(_testResult);
+                            Util.WriteEisDataFile(_testResult, _mxzComm.HostName);
+                            Util.WriteMBTEisDataFile(_testResult, _mxzComm.HostName);
                             _isTesting = false;
 
                             BtnStartTest.Content = "START";
-                            timer.Stop();
-                            timer = null;
+                            //timer.Stop();
+                            //timer = null;
                             if(ChkbTestRangeNext.IsChecked == true)
                             {
                                 CbTestRange.SelectedIndex = (CbTestRange.SelectedIndex + 1) % 4;
@@ -307,201 +317,6 @@ namespace MZ21_ADCTester.Page
             }
         }
 
-        public void WriteDataFile(TestResult testResult)
-        {
-            var targForderPath = string.Format("{0}Data\\", AppDomain.CurrentDomain.BaseDirectory);
-            var filePath = string.Format("{0}ImpedanceData_{1}.csv", targForderPath, DateTime.Now.ToString("yyyyMMddHHmmss"));
-
-            var di = new DirectoryInfo(targForderPath);
-            if (!di.Exists)
-            {
-                di.Create();
-            }
-
-            StreamWriter file;
-            try
-            {
-                file = new StreamWriter(filePath, false);
-            }
-            catch (Exception e)
-            {
-                Debug.WriteLine(e.StackTrace);
-                return;
-            }
-
-            //var sample = new SampleData(tResItems);
-            //var sigInfo = new SignalInfo(sample.VAC, sample.PointsInCycle, sample.Frequency);
-            //var sigInfo2 = new SignalInfo2(sample);
-            var tRes = testResult.StTestResult;
-
-            var stepResult = tRes.StepResult;
-            var currentRange = tRes.Range == 1 ? 4
-                : tRes.Range == 2 ? 2
-                : tRes.Range == 3 ? 0.4 : 0.2;
-            file.WriteLine("SampleRawData");
-            for (int i = 0; i < tRes.StepCount; i ++)
-            {
-                var stepResItem = stepResult[i];
-                var freq = stepResItem.Frequency.Frequency;
-                var cycles = stepResItem.SamplingNumber / stepResItem.SamplingCount;
-                var samplingRate = freq * stepResItem.SamplingCount;
-
-                file.Write(0.0 + ","); // AuxTemperature
-                file.Write(stepResItem.VDCRms + ","); // AuxVoltage
-                file.Write(currentRange + ","); //CurrentRange
-                file.Write(cycles + ",");
-                file.Write(freq + ",");
-                file.Write(stepResItem.ZReal + ",");
-                file.Write(stepResItem.ZImaginary + ",");
-                file.Write(samplingRate + ",");
-                file.Write(stepResItem.StepDuration + ","); // Time
-
-                var tResItems = testResult.RawData[i];
-                foreach (VDCItem item in tResItems)
-                {
-                    file.Write(item.I + ",");
-                }
-                foreach (VDCItem item in tResItems)
-                {
-                    file.Write(item.V + ",");
-                }
-                file.WriteLine();
-            }
-
-            file.WriteLine();
-
-            file.Flush();
-            file.Close();
-            file.Dispose();
-        }
-
-        private void WriteMBTDataFile(TestResult tRes)
-        {
-            var targForderPath = string.Format("{0}Data\\", AppDomain.CurrentDomain.BaseDirectory);
-            var filePath = string.Format("{0}MBTImpedanceData_{1}.csv", targForderPath, DateTime.Now.ToString("yyyyMMddHHmmss"));
-
-            string fullfilename;
-
-            var di = new DirectoryInfo(targForderPath);
-            if (!di.Exists)
-            {
-                di.Create();
-            }
-
-            StreamWriter file;
-            try
-            {
-                file = new StreamWriter(filePath, false);
-            }
-            catch (Exception e)
-            {
-                Debug.WriteLine(e.StackTrace);
-                return;
-            }
-
-            //meas option str 처리부
-            file.WriteLine("Instrument Information,");
-            file.WriteLine(",Model,Serial No.,");
-            file.WriteLine(",MFZ,S/N,");
-            file.WriteLine("");
-            file.WriteLine("Measuring Time,");
-            file.WriteLine(",Start,End,Duration(s),");
-            //tRes.StTestResult.EndTimeStamp
-            var startDt = tRes.StTestResult.StartTimeStamp.ToDateTime();
-            var endDt = tRes.StTestResult.EndTimeStamp.ToDateTime();
-            TimeSpan duration = endDt - startDt;
-            file.WriteLine(",{0},{1},{2},", startDt.ToString("yyyy-MM-ddTHH:mm:ss.fffZ"),
-                endDt.ToString("yyyy-MM-ddTHH:mm:ss.fffZ"), duration.TotalSeconds.ToString("F3"));
-            file.WriteLine();
-            file.WriteLine("Measuring Condition,");
-            file.WriteLine(",Alternating Current(A),Skip Cycles,Max Delay(s),Cable Type,");
-
-            //Enum.GetName(ChStatus.ZParameters.IRange.GetType(), ChStatus.ZParameters.IRange);
-            //ChStatus.ZParameters.IRange.ToString();
-
-            file.WriteLine(",{0},0,{1},None,", Util.GetRange(tRes.StTestResult.Range), tRes.StTestResult.StartDelay);
-            file.WriteLine("");
-            file.WriteLine("Measurement Result,");
-            file.WriteLine(",No.,Time(s),Freq(Hz),Z_re(mOhm),Z_im(mOhm),Z_mag(mOhm),Z_phase(degree),Vdc(V),Temp(C),");
-
-            //데이터 출력부
-            for (int i = 0; i < tRes.StTestResult.StepCount; i++)
-            {
-                var step = tRes.StTestResult.StepResult[i];
-                file.WriteLine(",{0},{1},{2},{3},{4},{5},{6},{7},{8},",
-                    (i + 1),
-                    0,
-                    step.Frequency.Frequency.ToString("F3"),
-                    step.ZReal * 1000,
-                    step.ZImaginary * 1000,
-                    step.ZMagnitude * 1000,
-                    step.ZPhase,
-                    step.VDCRms,
-                    9999);
-
-                //freq.Add(ChStatus.BindingZData[i].Freq);
-                //re.Add(ChStatus.BindingZData[i].Zreal);
-                //im.Add(ChStatus.BindingZData[i].Zimag);
-                //ChStatus.BindingZData[i].Temp = auxtempList[i];
-            }
-
-            //freq_list = freq.ToArray();
-            //re_list = re.ToArray();
-            //im_list = im.ToArray();
-
-
-
-            file.WriteLine("");
-            file.WriteLine("Values of Circuit Elements,");
-            file.WriteLine(",Rs[mOhm],Rct[mOhm],Cdl[F],Approximation Start,Approximation End,");
-            file.WriteLine(",{0:G6},{1:G6},{2:G6},{3},{4},", 0, 0, 0, 0, 0);
-            //file.WriteLine(",{0:G6},{1:G6},{2:G6},{3},{4},", auto_result[0] * 1000, auto_result[1] * 1000, auto_result[2] / 1000, (start_index + 1), end_index + 1);
-
-            //start_index = approximation_calc_starting(im);
-
-            //if (start_index < 0 || start_index > im.Count)
-            //{
-            //    file.WriteLine(",Out of Range,Out of Range,Out of Range,,,");
-            //    mf.Auto_result_msg = "Out of Range";
-            //}
-            //else if (start_index > im.Count - 3)
-            //{
-            //    file.WriteLine(",Out of Range,Out of Range,Out of Range,,,");
-            //    auto_result[0] = re_list[start_index - 1];
-            //    mf.Auto_result_msg = "Out of Range";
-            //}
-            //else
-            //{
-            //    end_index = approximation_calc_ending(start_index, re, im);
-            //    if (end_index > im_list.Length || end_index <= 0)
-            //    {
-            //        file.WriteLine(",Out of Range,Out of Range,Out of Range,,,");
-            //        mf.Auto_result_msg = "Out of Range";
-            //    }
-            //    else
-            //    {
-            //        Mintech.Devices.MBT1000.EisCals.calc_nyquist(freq_list.Length, start_index, end_index, freq_list, re_list, im_list, auto_result);
-            //        if ((auto_result[0] < 0) || (auto_result[1] < 0) || (auto_result[2] < 0))
-            //        {
-            //            file.WriteLine(",Out of Range,Out of Range,Out of Range,,,");
-            //            mf.Auto_result = auto_result;
-            //            mf.Auto_result_msg = "Out of Range";
-            //        }
-            //        else
-            //        {
-            //            mf.Auto_result = auto_result;
-            //            mf.Auto_result_msg = "OK";
-            //            file.WriteLine("," + string.Format("{0:G6}", auto_result[0] * 1000) + "," + string.Format("{0:G6}", auto_result[1] * 1000) + "," + string.Format("{0:G6}", auto_result[2] / 1000) + "," + (start_index + 1) + "," + (end_index + 1) + ",");
-            //        }
-            //    }
-            //}
-
-            //데이터 출력끝
-
-            file.Flush();
-            file.Close();
-        }
-
         private void ChartVdc1_AxesChanged(object sender, EventArgs e)
         {
             ApplyAxesLimit();
@@ -611,18 +426,10 @@ namespace MZ21_ADCTester.Page
         private void CbViewIAC_Click(object sender, RoutedEventArgs e)
         {
             bool isChecked = (bool)CbViewIAC.IsChecked;
-            //ChartVdc.IsVisibleIAC = isChecked;
         }
 
         private void SetAxixLimitDefault()
         {
-            //ChartVdc.AxisLimitXMax = 1024;
-            //ChartVdc.AxisLimitXMin = 0;
-            //ChartVdc.AxisLimitYMax = 0.004;
-            //ChartVdc.AxisLimitYMin = -0.004;
-            //ChartVdc.AxisLimitYMax2 = 0.4;
-            //ChartVdc.AxisLimitYMin2 = -0.4;
-
             ApplyAxesLimit();
         }
 
@@ -630,8 +437,6 @@ namespace MZ21_ADCTester.Page
         {
             SetAxixLimitDefault();
         }
-
-        ObservableCollection<ListItemFreq> _freqItems;
 
         bool _isTesting;
         int _lastFinStepIdx;
@@ -675,10 +480,6 @@ namespace MZ21_ADCTester.Page
             _isTesting = true;
             _lastFinStepIdx = -1;
             BtnStartTest.Content = "STOP";
-            timer = new DispatcherTimer();                      //객체생성
-            timer.Interval = TimeSpan.FromMilliseconds(500);    //시간간격 설정
-            timer.Tick += new EventHandler(MainUITimerTick);    //이벤트 추가
-            timer.Start();
         }
 
         CalibrationFactorWindow _cbWindow;

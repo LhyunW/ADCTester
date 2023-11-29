@@ -46,6 +46,8 @@ namespace MZ21_ADCTester.Page
         double _calibGainFreqMin;
         double _calibPhaseThreashold;
         double _calibResultThreashold;
+        string _ipAddress;
+
         List<ZItem> _loadedReference;
         st_calib_ac_adc_data _calibGain;
         st_calib_eis_data _calibEis;
@@ -75,6 +77,9 @@ namespace MZ21_ADCTester.Page
             BindEnumToComboBox(CbTestRange, typeof(CurrentRange));
             BindEnumToComboBox(CbCalibMode, typeof(CalibMode));
 
+            LbCalibResPass.Visibility = Visibility.Collapsed;
+            LbCalibResFail.Visibility = Visibility.Collapsed;
+
             LoadSetting();
 
             _calibTimer = new DispatcherTimer();                    //객체생성
@@ -90,7 +95,7 @@ namespace MZ21_ADCTester.Page
             TbPhaseThreashold.Text = "" + setting.GainCalcPhaseThreshold;
 
             TbRefResist.Text = "" + setting.TestResist;
-            TbRefInduct.Text = "" + setting.TestInduct;
+            TbInputL.Text = "" + setting.InputInduct;
 
             if (setting.RangeIdx >= 0
                 && CbTestRange.Items.Count > setting.RangeIdx)
@@ -116,6 +121,9 @@ namespace MZ21_ADCTester.Page
             {
                 CbCalibMode.SelectedIndex = 0;
             }
+
+            ChkbChangeIP.IsChecked = setting.IsChangeIP;
+            TbIPAddress.Text = setting.IPAddress;
         }
 
         private void SaveSetting()
@@ -125,7 +133,7 @@ namespace MZ21_ADCTester.Page
             setting.RangeIdx = CbTestRange.SelectedIndex;
             setting.GainCalcPhaseThreshold = _calibPhaseThreashold;
             setting.TestResist = _resist;
-            setting.TestInduct = _inductance;
+            setting.InputInduct = _inductance;
             setting.IsUseRefFile = (bool)ChkbUseFile.IsChecked;
 
             setting.GainCalcFreqMax = _calibGainFreqMax;
@@ -133,6 +141,8 @@ namespace MZ21_ADCTester.Page
             setting.ResultThreshold = _calibResultThreashold;
             setting.ModeIdx = CbCalibMode.SelectedIndex;
 
+            setting.IsChangeIP = (bool)ChkbChangeIP.IsChecked;
+            setting.IPAddress = _ipAddress;
             setting.Save();
         }
 
@@ -173,12 +183,16 @@ namespace MZ21_ADCTester.Page
                 _calibEis.EisFactors[idx].D1 = 1.0f;
                 _calibEis.EisFactors[idx].D2 = 1.0f;
                 _calibEis.EisFactors[idx].D3 = 1.0f;
+                if (!isEISOnly)
+                {
+                    _calibEis.EisFactors[idx].ZImaginaryCoeff = 0.0f;
+                }
             }
             if (!isEISOnly)
             {
                 _mxzComm.WriteData(_calibGain);
             }
-                _mxzComm.WriteData(_calibEis);
+            _mxzComm.WriteData(_calibEis);
         }
 
         // ComboBox에 enum 멤버를 바인딩하는 함수
@@ -217,6 +231,8 @@ namespace MZ21_ADCTester.Page
 
                     DisableConUI(true);
                     _mxzComm.WriteData(st_rtc_t.Now);
+                    _mxzComm.ReadData(ref _calibGain);
+                    _mxzComm.ReadData(ref _calibEis);
                 }
             }
             else
@@ -247,6 +263,7 @@ namespace MZ21_ADCTester.Page
         private void UserControl_Unloaded(object sender, RoutedEventArgs e)
         {
             _mxzComm?.Disconnect();
+            _calibTimer?.Stop();
         }
 
         private void BtnStartCalibration_Click(object sender, RoutedEventArgs e)
@@ -257,7 +274,7 @@ namespace MZ21_ADCTester.Page
                 return;
             }
 
-            if (!double.TryParse(TbRefInduct.Text, out _inductance))
+            if (!double.TryParse(TbInputL.Text, out _inductance))
             {
                 MessageBox.Show(@"올바른 Test L값을 입력하세요. (Test L > 0)");
                 return;
@@ -320,11 +337,19 @@ namespace MZ21_ADCTester.Page
                 return;
             }
 
-            if (CbCalibMode.SelectedIndex > 1)
+            var ip = new byte[4];
+            if (!Util.IpAddrToByteArray(TbIPAddress.Text, out ip))
             {
-                MessageBox.Show(@"지원하지않는 교정 모드입니다.");
+                MessageBox.Show(@"올바른 IP Address를 입력해야합니다.");
                 return;
             }
+            _ipAddress = TbIPAddress.Text;
+
+            //if (CbCalibMode.SelectedIndex > 1)
+            //{
+            //    MessageBox.Show(@"지원하지않는 교정 모드입니다.");
+            //    return;
+            //}
 
             SaveSetting();
 
@@ -333,7 +358,7 @@ namespace MZ21_ADCTester.Page
             _calibResult.Repeat = _repeat;
 
             _calibResult.TestResist = _resist;
-            _calibResult.TestInduct = _inductance;
+            _calibResult.InputInduct = _inductance;
             _currRange = (CurrentRange)(CbTestRange.SelectedIndex + 1);
             _calibResult.Range = _currRange;
 
@@ -345,16 +370,19 @@ namespace MZ21_ADCTester.Page
             {
                 case CalibMode.All:
                 case CalibMode.GainOnly:
+                case CalibMode.GainOnlyLApply:
                     _calibState = CalibState.Start;
                     break;
                 case CalibMode.EISOnly:
-                    _calibState = CalibState.CalcFactor;
+                    _calibState = CalibState.StartGainApplied;
                     break;
 
             }
             BtnStartCalibration.Content = "STOP";
             PnNyquistPlot.Clear();
             PnNyquistPlotFitted.Clear();
+            LbCalibResPass.Visibility = Visibility.Collapsed;
+            LbCalibResFail.Visibility = Visibility.Collapsed;
         }
 
         private void RefreshNyquist()
@@ -389,13 +417,55 @@ namespace MZ21_ADCTester.Page
                         LvReference.ItemsSource = reference;
                     }
 
-                    if (_calibResult.MeasureResult != null)
+                    if(_calibMode == CalibMode.EISOnly)
+                    {
+                        if (_calibResult.ApplyGainResult != null)
+                        {
+                            var gainAppliedDatas = new List<DisplayZItem>();
+                            for (int i = 0; i < _calibResult.ApplyGainResult.StTestResult.StepCount; i++)
+                            {
+                                var stepRes = _calibResult.ApplyGainResult.StTestResult.StepResult[i];
+                                var errorReal = string.Format("{0:F2}%", (stepRes.ZReal - _calibResult.Referens[i].Real) / _calibResult.Referens[i].Real * 100.0);
+                                var errorImag = string.Format("{0:F2}%", (stepRes.ZImaginary - _calibResult.Referens[i].Imaginary) / _calibResult.Referens[i].Imaginary * 100.0);
+                                gainAppliedDatas.Add(new DisplayZItem(i + 1, stepRes.Frequency.Frequency, stepRes.ZReal, stepRes.ZImaginary, errorReal, errorImag));
+                            }
+                            zDatasListFitted.Add(gainAppliedDatas);
+                            LvGainApplied.ItemsSource = gainAppliedDatas;
+                        }
+
+                        if (_calibResult.CheckResult != null)
+                        {
+                            var checkResult = new List<DisplayZItem>();
+                            for (int i = 0; i < _calibResult.CheckResult.StTestResult.StepCount; i++)
+                            {
+                                var stepRes = _calibResult.CheckResult.StTestResult.StepResult[i];
+                                checkResult.Add(new DisplayZItem(stepRes.Frequency.Frequency, stepRes.ZReal, stepRes.ZImaginary));
+                            }
+                            zDatasListFitted.Add(checkResult);
+                            LvFactorApplied.ItemsSource = checkResult;
+                        }
+
+                        if (_calibResult.ApplyGainResult == null || _calibResult.CheckResult == null)
+                        {
+                            if (_isTesting)
+                            {
+                                var testingResult = new List<DisplayZItem>();
+                                for (int i = 0; i <= _lastFinStepIdx; i++)
+                                {
+                                    var stepRes = _testResult.StTestResult.StepResult[i];
+                                    testingResult.Add(new DisplayZItem(stepRes.Frequency.Frequency, stepRes.ZReal, stepRes.ZImaginary));
+                                }
+                                zDatasListFitted.Add(testingResult);
+                            }
+                        }
+                    }
+                    else if (_calibResult.MeasureResult != null)
                     {
                         var initDatas = new List<DisplayZItem>();
                         for (int i = 0; i < _calibResult.MeasureResult.StTestResult.StepCount; i++)
                         {
                             var stepRes = _calibResult.MeasureResult.StTestResult.StepResult[i];
-                            var phase = ConvertDegreeToRadian(stepRes.ZPhase);
+                            var phase = ConvertDegreeToRadian(stepRes.ZPhaseDegree);
                             var error = phase > _calibPhaseThreashold || phase < -_calibPhaseThreashold ? "Fault" : "";
                             initDatas.Add(new DisplayZItem(i + 1, stepRes.Frequency.Frequency, stepRes.ZReal, stepRes.ZImaginary, 0, error));
                         }
@@ -515,124 +585,143 @@ namespace MZ21_ADCTester.Page
         int _currRepeatIdx = -1;
         private void CalibTimerTick(object sender, EventArgs e)
         {
-            TbCalibStat.Text = Util.GetEnumDescription(_calibState);
-            TbRange.Text = Util.GetEnumDescription(_currRange);
-            RefreshNyquist();
-
-            switch (_calibState)
+            try
             {
-                case CalibState.Start:
-                    ResetListview();
-                    _currRepeatIdx++;
-                    ResetFactors(_currRange, false);
-                    SendStart(_currRange, _calibResult.Referens);
-                    _testResult = new TestResult();
-                    _isTesting = true;
-                    _calibState = CalibState.Measure;
-                    break;
-                case CalibState.Measure:
-                    DoMeasure();
-                    if (!_isTesting)
-                    {
-                        _calibResult.MeasureResult = _testResult;
-                        _calibState = CalibState.CalcGain;
-                    }
-                    break;
-                case CalibState.CalcGain:
-                    CalcGain();
-                    switch (_currRange)
-                    {
-                        case CurrentRange.I4A:
-                            _calibGain.VAC1GainFactor.Factor = (float)_calibResult.GainVac;
-                            _calibGain.IAC1GainFactor.Factor = (float)_calibResult.GainIac;
-                            break;
-                        case CurrentRange.I2A:
-                            _calibGain.VAC2GainFactor.Factor = (float)_calibResult.GainVac;
-                            _calibGain.IAC2GainFactor.Factor = (float)_calibResult.GainIac;
-                            break;
-                        case CurrentRange.I400mA:
-                            _calibGain.VAC3GainFactor.Factor = (float)_calibResult.GainVac;
-                            _calibGain.IAC3GainFactor.Factor = (float)_calibResult.GainIac;
-                            break;
-                        case CurrentRange.I200mA:
-                            _calibGain.VAC4GainFactor.Factor = (float)_calibResult.GainVac;
-                            _calibGain.IAC4GainFactor.Factor = (float)_calibResult.GainIac;
-                            break;
-                    }
-                    _mxzComm.WriteData(_calibGain);
+                TbCalibStat.Text = Util.GetEnumDescription(_calibState);
+                TbRange.Text = Util.GetEnumDescription(_currRange);
+                RefreshNyquist();
 
-                    SendStart(_currRange, _calibResult.Referens);
-                    _testResult = new TestResult();
-                    _isTesting = true;
-                    _calibState = CalibState.ApplyGain;
-                    break;
-                case CalibState.ApplyGain:
-                    DoMeasure();
-                    if (!_isTesting)
-                    {
-                        _calibResult.ApplyGainResult = _testResult;
+                switch (_calibState)
+                {
+                    case CalibState.Start:
+                        ResetListview();
+                        _currRepeatIdx++;
+                        ResetFactors(_currRange, false);
+                        SendStart(_currRange, _calibResult.Referens);
+                        _testResult = new TestResult();
+                        _isTesting = true;
+                        _calibState = CalibState.MeasInitData;
+                        break;
+                    case CalibState.MeasInitData:
+                        DoMeasure();
+                        if (!_isTesting)
+                        {
+                            _calibResult.MeasureResult = _testResult;
+                            _calibState = CalibState.ApplyGain;
+                        }
+                        break;
+                    case CalibState.ApplyGain:
+                        CalcGain();
+                       ApplyGain();
+                        if(_calibMode == CalibMode.GainOnlyLApply)
+                        {
+                            ApplyL(_inductance);
+                        }
+                        _calibState = CalibState.StartGainApplied;
+                        break;
+                    case CalibState.StartGainApplied:
                         ResetFactors(_currRange, true);
-                        var zDatas = new List<st_eis_test_procedure_result2>();
-                        for (int i = 0; i < _testResult.StTestResult.StepCount; i++)
+                        SendStart(_currRange, _calibResult.Referens);
+                        _testResult = new TestResult();
+                        _isTesting = true;
+                        _calibState = CalibState.MeasGainApplied;
+                        break;
+                    case CalibState.MeasGainApplied:
+                        DoMeasure();
+                        if (!_isTesting)
                         {
-                            zDatas.Add(_testResult.StTestResult.StepResult[i]);
+                            _calibResult.ApplyGainResult = _testResult;
+                            var zDatas = new List<st_eis_test_procedure_result2>();
+                            for (int i = 0; i < _testResult.StTestResult.StepCount; i++)
+                            {
+                                zDatas.Add(_testResult.StTestResult.StepResult[i]);
+                            }
+
+                            _calibResult.Factor1 = Util.SolveLinearEquations(zDatas, _calibResult.Referens);
+
+                            var rReal = new List<ZItem>();
+                            var iReal = new List<ZItem>();
+                            for (int i = 0; i < _calibResult.Referens.Count; i++)
+                            {
+                                var refer = _calibResult.Referens[i];
+                                var real = _calibResult.ApplyGainResult.StTestResult.StepResult[i];
+                                var errPer = (real.ZReal - refer.Real) / refer.Real * 100.0;
+                                if (double.IsNaN(real.ZReal) || double.IsNaN(real.ZImaginary)
+                                    || Math.Abs(errPer) > _calibResultThreashold)
+                                {
+                                    _calibResult.IsPass = false;
+                                }
+                                rReal.Add(new ZItem(refer.Frequency, real.ZReal, refer.Imaginary));
+                                iReal.Add(new ZItem(refer.Frequency, refer.Real, real.ZImaginary));
+                            }
+
+                            _calibResult.Factor2 = Util.SolveLinearEquations(rReal, _calibResult.Referens);
+                            _calibResult.Factor3 = Util.SolveLinearEquations(iReal, _calibResult.Referens);
+                            if (_calibMode == CalibMode.GainOnly
+                                || _calibMode == CalibMode.GainOnlyLApply)
+                            {
+                                WriteCalibData(_calibResult);
+                                _calibState = CalibState.Finishing;
+                            }
+                            else
+                            {
+                                _calibState = CalibState.ApplyEISFactor;
+                            }
+                        }
+                        break;
+                    case CalibState.ApplyEISFactor:
+                        WriteEISFactor(_currRange, 0, _calibResult.Factor1);
+                        WriteEISFactor(_currRange, 1, _calibResult.Factor2);
+                        WriteEISFactor(_currRange, 2, _calibResult.Factor3);
+                        _calibState = CalibState.StartFactorApplied;
+                        break;
+                    case CalibState.StartFactorApplied:
+                        SendStart(_currRange, _calibResult.Referens);
+                        _testResult = new TestResult();
+                        _isTesting = true;
+                        _calibState = CalibState.MeasFactorApplied;
+                        break;
+                    case CalibState.MeasFactorApplied:
+                        DoMeasure();
+                        if (!_isTesting)
+                        {
+                            _calibResult.CheckResult = _testResult;
+                            _calibState = CalibState.Checking;
+                        }
+                        break;
+                    case CalibState.Checking:
+                        WriteCalibData(_calibResult);
+                        //if (_repeat > _currRepeatIdx)
+                        //{
+                        //    _currRepeatIdx++;
+                        //    _calibState = CalibState.Start;
+                        //}
+                        _calibState = CalibState.Finishing;
+                        break;
+                    case CalibState.Finishing:
+                        if (ChkbChangeIP.IsChecked == true)
+                        {
+                            ApplyIP(_ipAddress);
                         }
 
-                        _calibResult.Factor1 = Util.SolveLinearEquations(zDatas, _calibResult.Referens);
-
-                        var rReal = new List<ZItem>();
-                        var iReal = new List<ZItem>();
-                        for (int i = 0; i < _calibResult.Referens.Count; i++)
+                        if(_calibResult.IsPass)
                         {
-                            var refer = _calibResult.Referens[i];
-                            var real = _calibResult.ApplyGainResult.StTestResult.StepResult[i];
-                            rReal.Add(new ZItem(refer.Frequency, real.ZReal, refer.Imaginary));
-                            iReal.Add(new ZItem(refer.Frequency, refer.Real, real.ZImaginary));
-                        }
-
-                        _calibResult.Factor2 = Util.SolveLinearEquations(rReal, _calibResult.Referens);
-                        _calibResult.Factor3 = Util.SolveLinearEquations(iReal, _calibResult.Referens);
-                        if (_calibMode == CalibMode.GainOnly)
-                        {
-                            WriteCalibData(_calibResult);
-                            _calibState = CalibState.Finishing;
+                            LbCalibResPass.Visibility = Visibility.Visible;
                         }
                         else
                         {
-                            _calibState = CalibState.CalcFactor;
+                            LbCalibResFail.Visibility = Visibility.Visible;
                         }
-                    }
-                    break;
-                case CalibState.CalcFactor:
-                    WriteEISFactor(_currRange, 0, _calibResult.Factor1);
-                    WriteEISFactor(_currRange, 1, _calibResult.Factor2);
-                    WriteEISFactor(_currRange, 2, _calibResult.Factor3);
-                    SendStart(_currRange, _calibResult.Referens);
-                    _testResult = new TestResult();
-                    _isTesting = true;
-                    _calibState = CalibState.CheckMeasure;
-                    break;
-                case CalibState.CheckMeasure:
-                    DoMeasure();
-                    if (!_isTesting)
-                    {
-                        _calibResult.CheckResult = _testResult;
-                        _calibState = CalibState.Checking;
-                    }
-                    break;
-                case CalibState.Checking:
-                    WriteCalibData(_calibResult);
-                    //if (_repeat > _currRepeatIdx)
-                    //{
-                    //    _currRepeatIdx++;
-                    //    _calibState = CalibState.Start;
-                    //}
-                    _calibState = CalibState.Finishing;
-                    break;
-                case CalibState.Finishing:
-                    BtnStartCalibration.Content = "START";
-                    _calibState = CalibState.None;
-                    break;
+
+                        BtnStartCalibration.Content = "START";
+                        _calibState = CalibState.None;
+                        break;
+                }
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine(ex.StackTrace);
+                Debug.WriteLine(ex.Message);
             }
         }
 
@@ -706,7 +795,7 @@ namespace MZ21_ADCTester.Page
             for (int i = 0; i <= _calibResult.MeasureResult.StTestResult.FinStepIdx; i++)
             {
                 var stepResult = _calibResult.MeasureResult.StTestResult.StepResult[i];
-                var zPhase = ConvertDegreeToRadian(stepResult.ZPhase);
+                var zPhase = ConvertDegreeToRadian(stepResult.ZPhaseDegree);
 
                 if (zPhase <= _calibPhaseThreashold
                     && zPhase >= -_calibPhaseThreashold
@@ -771,6 +860,68 @@ namespace MZ21_ADCTester.Page
             //}
         }
 
+        private void ApplyGain()
+        {
+            switch (_currRange)
+            {
+                case CurrentRange.I4A:
+                    _calibGain.VAC1GainFactor.Factor = (float)_calibResult.GainVac;
+                    _calibGain.IAC1GainFactor.Factor = (float)_calibResult.GainIac;
+                    break;
+                case CurrentRange.I2A:
+                    _calibGain.VAC2GainFactor.Factor = (float)_calibResult.GainVac;
+                    _calibGain.IAC2GainFactor.Factor = (float)_calibResult.GainIac;
+                    break;
+                case CurrentRange.I400mA:
+                    _calibGain.VAC3GainFactor.Factor = (float)_calibResult.GainVac;
+                    _calibGain.IAC3GainFactor.Factor = (float)_calibResult.GainIac;
+                    break;
+                case CurrentRange.I200mA:
+                    _calibGain.VAC4GainFactor.Factor = (float)_calibResult.GainVac;
+                    _calibGain.IAC4GainFactor.Factor = (float)_calibResult.GainIac;
+                    break;
+            }
+            _mxzComm.WriteData(_calibGain);
+        }
+
+        private void ApplyL(double induct)
+        {
+            var idx = (int)(_currRange - 1) * 3;
+            _calibEis.EisFactors[idx + 0].ZImaginaryCoeff = (float)induct;
+            _calibEis.EisFactors[idx + 1].ZImaginaryCoeff = (float)induct;
+            _calibEis.EisFactors[idx + 2].ZImaginaryCoeff = (float)induct;
+            _mxzComm.WriteData(_calibEis);
+        }
+
+        private void ApplyIP(string ip)
+        {
+            var manufac = new st_manufacturing_info(0);
+            _mxzComm.ReadData(ref manufac);
+            var ipByte = new byte[4];
+            Util.IpAddrToByteArray(ip, out ipByte);
+            manufac.IP[0] = ipByte[0];
+            manufac.IP[1] = ipByte[1];
+            manufac.IP[2] = ipByte[2];
+            manufac.IP[3] = ipByte[3];
+
+            manufac.SubNetmask[0] = 255;
+            manufac.SubNetmask[1] = 255;
+            manufac.SubNetmask[2] = 255;
+            manufac.SubNetmask[3] = 0;
+
+            manufac.Gateway[0] = ipByte[0];
+            manufac.Gateway[1] = ipByte[1];
+            manufac.Gateway[2] = ipByte[2];
+            manufac.Gateway[3] = 1;
+
+            manufac.DNS[0] = 8;
+            manufac.DNS[1] = 8;
+            manufac.DNS[2] = 8;
+            manufac.DNS[3] = 8;
+
+            _mxzComm.WriteData(manufac);
+        }
+
         private void SendStart(CurrentRange range, List<ZItem> freqs)
         {
             var f = new List<float>();
@@ -810,7 +961,7 @@ namespace MZ21_ADCTester.Page
         private void WriteCalibData(CalibResult res)
         {
             var targForderPath = string.Format("{0}Data\\", AppDomain.CurrentDomain.BaseDirectory);
-            var filePath = string.Format("{0}Calibration{1}.csv", targForderPath, DateTime.Now.ToString("yyyyMMddHHmmss"));
+            var filePath = string.Format("{0}Calibration_[{1}]_{2}.csv", targForderPath, _mxzComm.HostName.Replace('.', '_'), DateTime.Now.ToString("yyyyMMddHHmmss"));
 
             var di = new DirectoryInfo(targForderPath);
             if (!di.Exists)
@@ -830,8 +981,8 @@ namespace MZ21_ADCTester.Page
             }
 
             var range = Util.GetRange(_calibResult.Range);
-            file.WriteLine("Test Resist(Ohm),Test Range(A),Mode,");
-            file.WriteLine("{0},{1},{2},", _calibResult.TestResist, range, Util.GetEnumDescription(_calibResult.Mode));
+            file.WriteLine("Test R(Ohm),Test Range(A),Input L(H),Mode,");
+            file.WriteLine("{0},{1},{2},", _calibResult.TestResist, range, _calibResult.InputInduct, Util.GetEnumDescription(_calibResult.Mode));
             file.WriteLine();
 
             file.WriteLine("Avg Vac,Gain Vac,Avg Iac,Gain Iac,N1,N2,N3,D1,D2,D3,");
@@ -855,22 +1006,27 @@ namespace MZ21_ADCTester.Page
                 "Frequency(Hz),Zreal,Zimag,Magnitude,Phase,Phase(Dgree),Vac p-p(mV),Iac p-p(mA),");
 
             // 가장 긴 결과 찾기
-            var cnt = res.MeasureResult.StTestResult.StepCount > res.FiltMeasureResult.Count
-                ? res.MeasureResult.StTestResult.StepCount : res.FiltMeasureResult.Count;
-            cnt = res.ApplyGainResult.StTestResult.StepCount > cnt ? res.ApplyGainResult.StTestResult.StepCount : cnt;
+            var cnt = 0;
+            if(res.MeasureResult != null)
+                cnt = res.MeasureResult.StTestResult.StepCount > cnt ? res.MeasureResult.StTestResult.StepCount : cnt;
+            if(res.FiltMeasureResult != null)
+                cnt = res.FiltMeasureResult.Count > cnt ? res.FiltMeasureResult.Count : cnt;
+            if(res.ApplyGainResult != null)
+                cnt = res.ApplyGainResult.StTestResult.StepCount > cnt ? res.ApplyGainResult.StTestResult.StepCount : cnt;
+
             for (int i = 0; i < cnt; i++)
             {
-                if (i < res.MeasureResult.StTestResult.StepCount)
+                if (res.MeasureResult != null && i < res.MeasureResult.StTestResult.StepCount)
                 {
                     var stepRes = res.MeasureResult.StTestResult.StepResult[i];
-                    var zPhase = ConvertDegreeToRadian(stepRes.ZPhase);
+                    var zPhase = ConvertDegreeToRadian(stepRes.ZPhaseDegree);
                     file.Write("{0:F4},{1},{2},{3:F8},{4:F4},{5:F4},{6:F4},{7:F4},",
                         stepRes.Frequency.Frequency,
                         stepRes.ZReal,
                         stepRes.ZImaginary,
                         stepRes.ZMagnitude,
                         zPhase,
-                        stepRes.ZPhase,
+                        stepRes.ZPhaseDegree,
                         (stepRes.VACPlusPeak - stepRes.VACMinusPeak) * 1000,
                         (stepRes.IACPlusPeak - stepRes.IACMinusPeak) * 1000
                         );
@@ -880,7 +1036,7 @@ namespace MZ21_ADCTester.Page
                     file.Write(",,,,,,,,,");
                 }
 
-                if (i < res.FiltMeasureResult.Count)
+                if (res.FiltMeasureResult != null && i < res.FiltMeasureResult.Count)
                 {
                     var fitRes = res.FiltMeasureResult[i];
                     file.Write(",{0:F4},{1:F4},{2:F4},",
@@ -893,7 +1049,7 @@ namespace MZ21_ADCTester.Page
                     file.Write(",,,,");
                 }
 
-                if (i < res.ApplyGainResult.StTestResult.StepCount)
+                if (res.ApplyGainResult != null && i < res.ApplyGainResult.StTestResult.StepCount)
                 {
                     var agRes = res.ApplyGainResult.StTestResult.StepResult[i];
                     file.Write(",{0:F4},{1},{2},{3:F8},{4:F4},{5:F4},{6:F4},{7:F4},",
@@ -901,8 +1057,8 @@ namespace MZ21_ADCTester.Page
                         agRes.ZReal,
                         agRes.ZImaginary,
                         agRes.ZMagnitude,
-                        ConvertDegreeToRadian(agRes.ZPhase),
-                        agRes.ZPhase,
+                        ConvertDegreeToRadian(agRes.ZPhaseDegree),
+                        agRes.ZPhaseDegree,
                         (agRes.VACPlusPeak - agRes.VACMinusPeak) * 1000,
                         (agRes.IACPlusPeak - agRes.IACMinusPeak) * 1000
                     );
@@ -912,7 +1068,7 @@ namespace MZ21_ADCTester.Page
                     file.Write(",,,,,,,,,");
                 }
 
-                if (i < res.Referens.Count)
+                if (res.Referens != null && i < res.Referens.Count)
                 {
                     var chkRes = res.Referens[i];
                     file.Write(",{0:F4},{1},{2},",
@@ -974,7 +1130,6 @@ namespace MZ21_ADCTester.Page
             _calibEis.EisFactors[idx].D1 = (float)factor.D1;
             _calibEis.EisFactors[idx].D2 = (float)factor.D2;
             _calibEis.EisFactors[idx].D3 = (float)factor.D3;
-            _calibEis.EisFactors[idx].ZImaginaryCoeff = (float)factor.L;
             _mxzComm.WriteData(_calibEis);
         }
 
@@ -998,6 +1153,28 @@ namespace MZ21_ADCTester.Page
 
                 LbIsRefOpened.Content = "Opened";
             }
+        }
+
+        private void BtnChangeIP_Click(object sender, RoutedEventArgs e)
+        {
+            var ip = new byte[4];
+            if (!Util.IpAddrToByteArray(TbInputIP.Text, out ip))
+            {
+                MessageBox.Show(@"올바른 IP Address를 입력해야합니다.");
+                return;
+            }
+            ApplyIP(TbInputIP.Text);
+        }
+
+        private void BtnApplyL_Click(object sender, RoutedEventArgs e)
+        {
+            double induct;
+            if (!double.TryParse(TbApplyL.Text, out induct))
+            {
+                MessageBox.Show(@"올바른 L값을 입력하세요. (Test L > 0)");
+                return;
+            }
+            ApplyL(induct);
         }
 
         //public class ZCalibration

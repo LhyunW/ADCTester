@@ -37,21 +37,24 @@ namespace MZ21_ADCTester.Common
         None,
         [Description("Start")]
         Start,
-        [Description("Testing")]
-        Measure,
-        [Description("CalcGain")]
-        CalcGain,
-        [Description("ApplyGain")]
+        [Description("Init")]
+        MeasInitData,
+        [Description("Init")]
         ApplyGain,
-        [Description("CalcFactor")]
-        CalcFactor,
-        [Description("CheckMeasure")]
-        CheckMeasure,
-        [Description("Checking")]
+        [Description("Gain")]
+        StartGainApplied,
+        [Description("Gain")]
+        MeasGainApplied,
+        [Description("Gain")]
+        ApplyEISFactor,
+        [Description("EIS")]
+        StartFactorApplied,
+        [Description("EIS")]
+        MeasFactorApplied,
+        [Description("EIS")]
         Checking,
         [Description("Finishing")]
         Finishing
-
     }
 
     public enum CalibMode
@@ -60,8 +63,10 @@ namespace MZ21_ADCTester.Common
         All = 0,
         [Description("GainOnly")]
         GainOnly = 1,
+        [Description("GainOnly(L Apply)")]
+        GainOnlyLApply = 2,
         [Description("EISOnly")]
-        EISOnly = 2
+        EISOnly = 3
     }
 
     public class CalibResult
@@ -69,7 +74,7 @@ namespace MZ21_ADCTester.Common
         public CalibMode Mode;
         public CurrentRange Range;
         public double TestResist;
-        public double TestInduct;
+        public double InputInduct;
         public double GainFreqMax;
         public double GainFreqMin;
         public double PhaseThreshold;
@@ -88,5 +93,6 @@ namespace MZ21_ADCTester.Common
         public CalibCoefficient Factor2;
         public CalibCoefficient Factor3;
         public TestResult CheckResult;
+        public bool IsPass = true;
     }
 }

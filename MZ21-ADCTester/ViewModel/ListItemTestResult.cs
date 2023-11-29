@@ -27,7 +27,7 @@ namespace MZ21_ADCTester.ViewModel
             ZReal = packet.ZReal;
             ZImagenary = packet.ZImaginary;
             ZMagnitude = packet.ZMagnitude;
-            ZPhase = packet.ZPhase;
+            ZPhase = packet.ZPhaseDegree;
             VDC = packet.VDCRms;
             Temp = 0;
 

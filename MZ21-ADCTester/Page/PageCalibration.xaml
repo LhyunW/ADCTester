@@ -39,8 +39,8 @@
                     <StackPanel VerticalAlignment="Top" Margin="5,0,0,0">
                         <Label Content="Test R(Ω)" Margin="-5,0,0,0" HorizontalAlignment="Left"/>
                         <TextBox x:Name="TbRefResist" Text="0.001" Width="100"/>
-                        <Label Content="Test L(H)" Margin="-5,0,0,0" HorizontalAlignment="Left"/>
-                        <TextBox x:Name="TbRefInduct" Text="0.001" Width="100"/>
+                        <Label Content="Input L(H)" Margin="-5,0,0,0" HorizontalAlignment="Left"/>
+                        <TextBox x:Name="TbInputL" Text="0.001" Width="100"/>
                     </StackPanel>
                     <StackPanel Margin="10,0,0,0">
                         <Label Content="Reference" HorizontalAlignment="Left"/>
@@ -60,17 +60,36 @@
                         <Label Content="Result Th(%)" Margin="-5,0,0,0" HorizontalAlignment="Left"/>
                         <TextBox x:Name="TbResultThreashold" Text="1"/>
                     </StackPanel>
+                    <StackPanel Margin="10,0,0,0" Width="100">
+                        <Label Content="IP Address" HorizontalAlignment="Left"/>
+                        <CheckBox x:Name="ChkbChangeIP" Content="Change IP" IsChecked="True"/>
+                        <TextBox x:Name="TbIPAddress" Text="192.168.1.100"/>
+                    </StackPanel>
                     <StackPanel VerticalAlignment="Top" Margin="5,0,0,0">
                         <Label Content="Repeat" Margin="-5,0,0,0" HorizontalAlignment="Left"/>
                         <TextBox x:Name="TbRepeatCalib" Text="1" IsEnabled="False"/>
                     </StackPanel>
                     <StackPanel VerticalAlignment="Top" Margin="5,0,0,0">
                         <Label Content="Mode" Width="50" Margin="-5,0,0,0" HorizontalAlignment="Left"/>
-                        <ComboBox x:Name="CbCalibMode" Width="80"/>
+                        <ComboBox x:Name="CbCalibMode" Width="130"/>
                         <Label Content="Range" Margin="-5,0,0,0" HorizontalAlignment="Left"/>
                         <ComboBox x:Name="CbTestRange"/>
                     </StackPanel>
                     <Button x:Name="BtnStartCalibration" Content="START" Margin="5,0,0,0" HorizontalAlignment="Center" Width="90" Click="BtnStartCalibration_Click" IsEnabled="False"/>
+                </StackPanel>
+            </GroupBox>
+            <GroupBox Header="입력" Margin="10,0,0,0" >
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal">
+                        <Label Content="IP" HorizontalAlignment="Left" Width="35"/>
+                        <TextBox x:Name="TbInputIP" Text="192.168.1.100" Width="90"/>
+                        <Button x:Name="BtnChangeIP" Content="Change" Width="50" Margin="5,0,0,0" Click="BtnChangeIP_Click"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
+                        <Label Content="L(H)" HorizontalAlignment="Left" Width="35"/>
+                        <TextBox x:Name="TbApplyL" Text="0.001" Width="90"/>
+                        <Button x:Name="BtnApplyL" Content="Apply" Width="50" Margin="5,0,0,0" Click="BtnApplyL_Click"/>
+                    </StackPanel>
                 </StackPanel>
             </GroupBox>
         </StackPanel>
@@ -105,6 +124,20 @@
                                 </ListView.View>
                             </ListView>
                         </Grid>
+                        <Grid Margin="10,0,0,0" Visibility="Collapsed">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <Panels:NyquistPlotPanel2 x:Name="PnNyquistPlotFitting" IsAutoScale="True"/>
+                            <StackPanel Grid.Column="1">
+                                <Label Content="Inductance(H)" Margin="-5,0,0,0"/>
+                                <TextBox x:Name="TbInductance" Text="0.001" Width="120"/>
+                                <Button x:Name="BtnCalibrati" Content="Calculate" Margin="0,5,0,0" Click="BtnStartCalibration_Click" IsEnabled="False"/>
+                                <Button x:Name="BtnCalibratio" Content="Apply L" Margin="0,5,0,0" Click="BtnStartCalibration_Click" IsEnabled="False"/>
+                                <Button x:Name="BtnCalibrat" Content="Apply Eis Factor" Margin="0,5,0,0" Click="BtnStartCalibration_Click" IsEnabled="False"/>
+                            </StackPanel>
+                        </Grid>
                         <Grid Margin="10,0,0,0">
                             <Grid.RowDefinitions>
                                 <RowDefinition Height="Auto"/>
@@ -127,7 +160,7 @@
                                 <RowDefinition Height="Auto"/>
                                 <RowDefinition/>
                             </Grid.RowDefinitions>
-                            <Label Content="Gain Applied"/>
+                            <Label Content="Gain, L Applied"/>
                             <ListView x:Name="LvGainApplied" Grid.Row="1">
                                 <ListView.View>
                                     <GridView>
@@ -136,7 +169,7 @@
                                         <GridViewColumn DisplayMemberBinding="{Binding Real}" Header="Z_Re(Ω)" />
                                         <GridViewColumn DisplayMemberBinding="{Binding Imaginary}" Header="Z_Img(Ω)" />
                                         <GridViewColumn DisplayMemberBinding="{Binding Magnitude}" Header="Z_Mag(Ω)" />
-                                        <GridViewColumn DisplayMemberBinding="{Binding Phase}" Header="Z_Phase(°)" />
+                                        <GridViewColumn DisplayMemberBinding="{Binding PhaseDegree}" Header="Z_Phase(°)" />
                                         <GridViewColumn DisplayMemberBinding="{Binding Result}" Header="Err Real" />
                                         <GridViewColumn DisplayMemberBinding="{Binding Result2}" Header="Err Imag" />
                                     </GridView>
@@ -184,6 +217,10 @@
             </TabItem>
         </TabControl>
         <GroupBox Header="교정결과" Grid.Row="1" Grid.Column="1" Margin="10,0,0,0" Width="200" >
+            <StackPanel>
+                <Label x:Name="LbCalibResPass" Content="PASS" FontSize="36" Foreground="#FF06B806" FontWeight="Bold"/>
+                <Label x:Name="LbCalibResFail" Content="FAIL" FontSize="36" FontWeight="Bold" Foreground="#FFEA0D0D"/>
+            </StackPanel>
         </GroupBox>
         <GroupBox Grid.Row="2" Grid.ColumnSpan="2"  Header="측정 상태">
             <Grid>

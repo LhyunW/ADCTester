@@ -42,7 +42,7 @@ namespace MZ21_ADCTester.Panels
         private const float _gainMarkerSize = 4.0f;
         private const float _gainMarkerLineWidth = 1.5f;
         private MarkerShape _gainMarkerShape = MarkerShape.filledDiamond;
-        private Color _gainSeriesColor = Color.LightGray;
+        private Color _gainSeriesColor = Color.Gray;
 
         private const double _checkLineWidth = 1.5;
         private const float _checkMarkerSize = 4.0f;
@@ -54,7 +54,7 @@ namespace MZ21_ADCTester.Panels
         private const float _refMarkerSize = 4.0f;
         private const float _refMarkerLineWidth = 1.5f;
         private MarkerShape _refMarkerShape = MarkerShape.filledDiamond;
-        private Color _refSeriesColor = Color.SkyBlue;
+        private Color _refSeriesColor = Color.Blue;
 
         private const double _shiftedLineWidth = 1.5;
         private const LineStyle _shiftedLineStyle = LineStyle.Dash;

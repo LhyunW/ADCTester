@@ -84,6 +84,20 @@
                     <Button x:Name="BtnDefaultLimits" Content="Default" Margin="5,0,0,0" Click="BtnAxixLimitsDefault_Click"/>
                 </StackPanel>
             </GroupBox>
+            <GroupBox Header="AUX" Margin="10,0,0,0">
+                <StackPanel Orientation="Horizontal">
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <StackPanel>
+                            <Label Content="VDC(V)"/>
+                            <TextBox x:Name="TbAuxVdc" Width="70" IsReadOnly="True"/>
+                        </StackPanel>
+                        <StackPanel Margin="10,0,0,0">
+                            <Label Content="Temp(℃)"/>
+                            <TextBox x:Name="TbAuxTemp" Width="70" IsReadOnly="True"/>
+                        </StackPanel>
+                    </StackPanel>
+                </StackPanel>
+            </GroupBox>
         </StackPanel>
         <Border Grid.Row="1" Grid.Column="1">
             <Grid>

@@ -134,12 +134,36 @@ namespace MZ21_ADCTester.Properties {
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("0.001")]
-        public double TestInduct {
+        public double InputInduct {
             get {
-                return ((double)(this["TestInduct"]));
+                return ((double)(this["InputInduct"]));
             }
             set {
-                this["TestInduct"] = value;
+                this["InputInduct"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("False")]
+        public bool IsChangeIP {
+            get {
+                return ((bool)(this["IsChangeIP"]));
+            }
+            set {
+                this["IsChangeIP"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("192.168.1.100")]
+        public string IPAddress {
+            get {
+                return ((string)(this["IPAddress"]));
+            }
+            set {
+                this["IPAddress"] = value;
             }
         }
     }

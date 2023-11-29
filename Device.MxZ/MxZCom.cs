@@ -23,6 +23,8 @@ namespace Mintech.Device.MxZ
             this.disposed = false;
         }
 
+        public string HostName => mComm.HostName;
+
         public static byte[] HostNameToIP(string sHost)
         {
             IPAddress ip = IPAddress.Parse(sHost);
@@ -57,7 +59,7 @@ namespace Mintech.Device.MxZ
             return false;
         }
 
-        public byte[] LocalIPAddress()
+        public static byte[] LocalIPAddress()
         {
             IPHostEntry host;
             byte[] localIP = null;
@@ -734,6 +736,21 @@ namespace Mintech.Device.MxZ
         // 0xD6 GET_EIS_TEST_SINGLE_STEP_CONDITION
         // 0xD7 GET_EIS_TEST_SINGLE_STEP_RESULT
         // 0xD8 GET_INSTANTANEOUS_DATA
+        public bool ReadData(ref st_instantaneous_data data)
+        {
+            byte[] buf;
+
+            buf = mComm.ReadFromDevice(CommandSet.GET_INSTANTANEOUS_DATA);
+
+            if (buf == null)
+            {
+                //Connect();
+                return false;
+            }
+
+            data.ToWritePtr(buf);
+            return true;
+        }
         // 0xD9 GET_ADC_RAW_DATA
         public bool ReadData(ref st_adc_raw_data data, int idx)
         {

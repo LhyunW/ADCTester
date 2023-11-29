@@ -266,7 +266,7 @@ namespace MZ21_ADCTester
         public void WriteDataFile2(List<VDCItem> vdcItems)
         {
             var targForderPath = string.Format("{0}Data\\", AppDomain.CurrentDomain.BaseDirectory);
-            var filePath = string.Format("{0}ADCData_{1}.csv", targForderPath, DateTime.Now.ToString("yyyyMMddHHmmss"));
+            var filePath = string.Format("{0}ADCData_[{1}]_{2}.csv",targForderPath, _mxzComm.HostName.Replace('.','_'), DateTime.Now.ToString("yyyyMMddHHmmss"));
 
             var di = new DirectoryInfo(targForderPath);
             if (!di.Exists)
@@ -282,6 +282,7 @@ namespace MZ21_ADCTester
             catch (Exception e)
             {
                 Debug.WriteLine(e.StackTrace);
+                Debug.WriteLine(e.Message);
                 return;
             }
 
@@ -318,7 +319,7 @@ namespace MZ21_ADCTester
         public void WriteDataFile3(List<VDCItem> vdcItems)
         {
             var targForderPath = string.Format("{0}Data\\{1}\\", AppDomain.CurrentDomain.BaseDirectory, _chkErrDirName);
-            var filePath = string.Format("{0}ADCData_{1}.csv", targForderPath, DateTime.Now.ToString("yyyyMMddHHmmss"));
+            var filePath = string.Format("{0}ADCData_[{1}]_{2}.csv", targForderPath, _mxzComm.HostName.Replace('.', '_'), DateTime.Now.ToString("yyyyMMddHHmmss"));
 
             var di = new DirectoryInfo(targForderPath);
             if (!di.Exists)

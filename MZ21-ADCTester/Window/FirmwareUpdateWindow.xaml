@@ -30,7 +30,7 @@
                     <StackPanel>
                         <StackPanel Orientation="Horizontal">
                             <Button x:Name="BtnOpenFW" Content="Open" Width="75" Click="BtnOpenFW_Click"/>
-                            <Label x:Name="LbFilePath" Content="Label"/>
+                            <Label x:Name="LbFilePath" Content="--"/>
                         </StackPanel>
                         <StackPanel Orientation="Horizontal">
                             <Label Content="Size:"/>

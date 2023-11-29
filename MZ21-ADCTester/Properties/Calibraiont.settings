@@ -29,8 +29,14 @@
     <Setting Name="Repeat" Type="System.Int32" Scope="User">
       <Value Profile="(Default)">1</Value>
     </Setting>
-    <Setting Name="TestInduct" Type="System.Double" Scope="User">
+    <Setting Name="InputInduct" Type="System.Double" Scope="User">
       <Value Profile="(Default)">0.001</Value>
+    </Setting>
+    <Setting Name="IsChangeIP" Type="System.Boolean" Scope="User">
+      <Value Profile="(Default)">False</Value>
+    </Setting>
+    <Setting Name="IPAddress" Type="System.String" Scope="User">
+      <Value Profile="(Default)">192.168.1.100</Value>
     </Setting>
   </Settings>
 </SettingsFile>

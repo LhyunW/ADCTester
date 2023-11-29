@@ -93,4 +93,20 @@ namespace Mintech.Device.MxZ
         [Description("IMAGE ACTIVATE")]
         FOTA_IMAGE_ACTIVATE = 4             // Firmware 실행
     }
+
+    public enum FWFileType
+    {
+        [Description("Download Application")]
+        DownloadApplication = 1,    // Download Application
+        [Description("Download Bootloader")]
+        DownloadBootloader = 2,     // Download Bootloader
+        [Description("Download Library")]
+        DownloadLibrary = 3,        // Download Library
+        [Description("Factory Application")]
+        FactoryApplication = 4,     // Factory Application
+        [Description("Factory Bootloader")]
+        FactoryBootloader = 5,      // Factory Bootloader
+        [Description("Factory Library")]
+        FactoryLibrary = 6          // Factory Library
+    }
 }

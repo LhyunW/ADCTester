@@ -236,7 +236,7 @@ namespace Mintech.Device.MxZ.Packets
         public float ZReal;
         public float ZImaginary;
         public float ZMagnitude;
-        public float ZPhase;
+        public float ZPhaseDegree;
         public float VDCBegin;
         public float VDCEnd;
         public float VDCMax;
@@ -261,7 +261,7 @@ namespace Mintech.Device.MxZ.Packets
             ZReal = 0;
             ZImaginary = 0;
             ZMagnitude = 0;
-            ZPhase = 0;
+            ZPhaseDegree = 0;
             VDCBegin = 0;
             VDCEnd = 0;
             VDCMax = 0;
@@ -285,6 +285,136 @@ namespace Mintech.Device.MxZ.Packets
         {
             GCHandle pinnedArr = GCHandle.Alloc(Arr, GCHandleType.Pinned);
             this = (st_eis_test_procedure_result2)Marshal.PtrToStructure(pinnedArr.AddrOfPinnedObject(), typeof(st_eis_test_procedure_result2));
+            pinnedArr.Free();
+        }
+    }
+
+    [Serializable]
+    [StructLayout(LayoutKind.Sequential, Pack = 1)]
+    public struct st_instantaneous_data //(CMD : 0xD8) Get Instantaneous Data
+    {
+        public st_rtc_t TimeStamp;  // rtc_t 8 rtc_t = RTC UNIX Time(4 bytes) + us(4 byte)
+        public uint StepDuration;   // uint32_t 4 HEX ms
+        public uint DDSMode;        // uint32_t 4 HEX
+                                    // 1 : Triangle
+                                    // 2 : Sine
+                                    // 3 : Square
+        public float DDSFrequency;  // float32_t 4 HEX 0 ~ 1000000
+        public float DDSPhase;      // float32_t 4 HEX 0 ~ 360
+        public uint ADCFilter;      // uint32_t 4 HEX
+                                    // 0 : Wideband filter
+                                    // 1 : Wideband filter BW 433khz
+                                    // 2 : Sinc6 filter
+                                    // 3 : Sinc3 filter
+                                    // 4 : Sinc3 filter with 50 Hz and 60 Hz rejection
+        public float ADCFrequency;  // float32_t 4	HEX	0.01~20000	Hz
+        public float ADCDataRate;   // float32_t 4	HEX	0.01~921600
+        public uint SHDN;           // uint32_t 4	HEX
+                                    // 0 : Off(Disconnect)
+                                    // 1 : On(Connect)
+        public uint Temperature;    // uint32_t 4	HEX
+        public byte EISMethod;      // uint8_t 1	HEX
+                                    // 1 : Normal
+                                    // 2 : FFT
+                                    // 3 : LIA
+                                    // 4 : FFT + LIA
+        public byte Range;          // uint8_t1	HEX	1~4
+                                    // 1 : 4A
+                                    // 2 : 2A
+                                    // 3 : 400mA
+                                    // 4 : 200mA
+        public ushort Padding;            // uint8_t	2
+        public ushort SamplingNumber;   // uint16_t	2 HEX 1024 Step 계산을 위한 ADC 샘플링 개수
+        public ushort SamplingCount;    // uint16_t	2 HEX 1 Cycle 샘플링 개수
+        public float VACOffset;         // float32_t 4 HEX mV
+        public float VACRMS;            // float32_t 4 HEX mVrms
+        public float VACTHD;            // float32_t 4 HEX %
+        public float VACPlusPeak;       // float32_t 4 HEX mV
+        public float VACMinusPeak;      // float32_t 4 HEX mV
+        public float IACOffset;         // float32_t 4 HEX mV
+        public float IACRMS;            // float32_t 4 HEX mVrms
+        public float IACTHD;            // float32_t 4 HEX %
+        public float IACPlusPeak;       // float32_t 4 HEX mV
+        public float IACMinusPeak;      // float32_t 4 HEX mV
+        public float ZReal;             // float32_t 4 HEX
+        public float ZImaginary;        // float32_t 4 HEX
+        public float ZMagnitude;        // float32_t 4 HEX mΩ
+        public float ZPhase;            // float32_t 4 HEX
+        public float VDCBegin;          // float32_t 4 HEX
+        public float VDCEnd;            // float32_t 4 HEX
+        public float VDCMax;            // float32_t 4 HEX
+        public float VDCMin;            // float32_t 4 HEX
+        public float VDCRMS;            // float32_t 4 HEX
+        public uint ADCCaptureTime;     // uint32_t 4 HEX us
+        public uint ADCConversionTime;  // uint32_t 4 HEX us
+        public uint ADCCorrectionTime;  // uint32_t 4 HEX us
+        public uint EISStableTime;      // uint32_t 4 HEX us
+        public uint EISTestTime;        // uint32_t 4 HEX ms
+        public uint EISCalcTime;        // uint32_t 4 HEX us
+        public uint EISCorrectionTime;  // uint32_t 4 HEX us
+
+
+        public st_instantaneous_data(byte init)
+        {
+            TimeStamp = new st_rtc_t(0);
+            StepDuration = 0;
+            DDSMode = 0;
+            DDSFrequency = 0;
+            DDSPhase = 0;
+            ADCFilter = 0;
+            ADCFrequency = 0;
+            ADCDataRate = 0;
+            SHDN = 0;
+            Temperature = 0;
+            EISMethod = 0;
+            Range = 0;
+            Padding = 0;
+            SamplingNumber = 0;
+            SamplingCount = 0;
+            VACOffset = 0;
+            VACRMS = 0;
+            VACTHD = 0;
+            VACPlusPeak = 0;
+            VACMinusPeak = 0;
+            IACOffset = 0;
+            IACRMS = 0;
+            IACTHD = 0;
+            IACPlusPeak = 0;
+            IACMinusPeak = 0;
+            ZReal = 0;
+            ZImaginary = 0;
+            ZMagnitude = 0;
+            ZPhase = 0;
+            VDCBegin = 0;
+            VDCEnd = 0;
+            VDCMax = 0;
+            VDCMin = 0;
+            VDCRMS = 0;
+            ADCCaptureTime = 0;
+            ADCConversionTime = 0;
+            ADCCorrectionTime = 0;
+            EISStableTime = 0;
+            EISTestTime = 0;
+            EISCalcTime = 0;
+            EISCorrectionTime = 0;
+        }
+
+        public byte[] ToByteArray()
+        {
+            int Size = Marshal.SizeOf(this);
+            byte[] arr;
+            arr = new byte[Size];
+            IntPtr Ptr = Marshal.AllocHGlobal(Size);
+            Marshal.StructureToPtr(this, Ptr, false);
+            Marshal.Copy(Ptr, arr, 0, Size);
+            Marshal.FreeHGlobal(Ptr);
+            return arr;
+        }
+
+        public void ToWritePtr(byte[] Arr)
+        {
+            GCHandle pinnedArr = GCHandle.Alloc(Arr, GCHandleType.Pinned);
+            this = (st_instantaneous_data)Marshal.PtrToStructure(pinnedArr.AddrOfPinnedObject(), typeof(st_instantaneous_data));
             pinnedArr.Free();
         }
     }

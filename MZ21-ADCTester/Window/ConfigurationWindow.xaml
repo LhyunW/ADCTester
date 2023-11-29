@@ -15,11 +15,44 @@
                         <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
 
-                    <DataGrid Name="DgManufacInfo" AutoGenerateColumns="True" CanUserSortColumns="False" CellEditEnding="DgManufacInfo_CellEditEnding" />
+                    <DataGrid Name="DgManufacInfo" AutoGenerateColumns="False" CanUserSortColumns="False" CellEditEnding="DgManufacInfo_CellEditEnding">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="Auto"/>
+                            <DataGridTextColumn Header="Value" Binding="{Binding Value}" Width="*">
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style>
+                                        <Setter Property="TextBlock.TextWrapping" Value="Wrap"/>
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
                     <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,10,0,0" HorizontalAlignment="Right">
-                        <Button x:Name="BtnApplyManufacInfo" Content="Apply" HorizontalAlignment="Left" VerticalAlignment="Top" Width="75" Click="BtnApplyManufacInfo_Click" IsEnabled="False"/>
-                        <Button x:Name="BtnResetManufacInfo" Content="Reset" HorizontalAlignment="Left" VerticalAlignment="Top" Width="75" Margin="5,0,0,0" Click="BtnResetManufacInfo_Click" IsEnabled="False" />
+                        <Button x:Name="BtnApplyManufacInfo" Content="Apply" HorizontalAlignment="Left" VerticalAlignment="Top" Width="75" Click="BtnApplyManufacInfo_Click"/>
+                        <Button x:Name="BtnResetManufacInfo" Content="Reset" HorizontalAlignment="Left" VerticalAlignment="Top" Width="75" Margin="5,0,0,0" Click="BtnResetManufacInfo_Click"/>
                     </StackPanel>
+                </Grid>
+            </TabItem>
+            <TabItem Header="ACIA">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <DataGrid Name="DgACIAInfo" AutoGenerateColumns="False" CanUserSortColumns="False" IsReadOnly="True">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="Auto"/>
+                            <DataGridTextColumn Header="Value" Binding="{Binding Value}" Width="*">
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style>
+                                        <Setter Property="TextBlock.TextWrapping" Value="Wrap"/>
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                    <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,10,0,0" HorizontalAlignment="Right"/>
                 </Grid>
             </TabItem>
         </TabControl>
