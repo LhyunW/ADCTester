@@ -312,7 +312,7 @@ namespace Mintech.Device.MxZ.Packets
         public uint SHDN;           // uint32_t 4	HEX
                                     // 0 : Off(Disconnect)
                                     // 1 : On(Connect)
-        public uint Temperature;    // uint32_t 4	HEX
+        public float Temperature;    // uint32_t 4	HEX
         public byte EISMethod;      // uint8_t 1	HEX
                                     // 1 : Normal
                                     // 2 : FFT

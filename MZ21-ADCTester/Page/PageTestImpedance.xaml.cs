@@ -119,7 +119,7 @@ namespace MZ21_ADCTester.Page
 
                 var instData = new st_instantaneous_data(0);
                 _mxzComm.ReadData(ref instData);
-                TbAuxVdc.Text = string.Format("{0:F3}", instData.VDCRMS);
+                TbAuxVdc.Text = string.Format("{0:F6}", instData.VDCRMS);
                 TbAuxTemp.Text = string.Format("{0:F2}", instData.Temperature);
 
                 LbTestStepNum.Content = (status.TestLastFinStepIdx + 1) + "/" + status.TestStepCnt;
