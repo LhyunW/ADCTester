@@ -68,5 +68,18 @@ namespace MZ21_ADCTester
         {
             new FirmwareUpdateWindow().ShowDialog();
         }
+
+        private void BtnCalibration2_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                new Calibration2Window().ShowDialog();
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine(ex.StackTrace);
+                Debug.WriteLine(ex.Message);
+            }
+        }
     }
 }

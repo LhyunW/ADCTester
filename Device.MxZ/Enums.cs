@@ -72,13 +72,13 @@ namespace Mintech.Device.MxZ
 
     public enum CurrentRange
     {
-        [Description("4 A")]
+        [Description("4A")]
         I4A = 1,
-        [Description("2 A")]
+        [Description("2A")]
         I2A = 2,
-        [Description("400 ㎃")]
+        [Description("400㎃")]
         I400mA = 3,
-        [Description("200 ㎃")]
+        [Description("200㎃")]
         I200mA = 4
     }
 

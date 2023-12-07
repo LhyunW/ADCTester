@@ -26,7 +26,7 @@ namespace MZ21_ADCTester.Common
             return attribute == null ? value.ToString() : attribute.Description;
         }
 
-        public static List<ZItem> ParseData(string filePath)
+        public static List<ZItem> Parse3LineData(string filePath)
         {
             var res = new List<ZItem>();
 
@@ -411,6 +411,11 @@ namespace MZ21_ADCTester.Common
 
             file.Flush();
             file.Close();
+        }
+
+        public static double GetRadian(double degree)
+        {
+            return (Math.PI / 180) * degree;
         }
     }
 }

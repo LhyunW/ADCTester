@@ -49,9 +49,9 @@
                         <Label x:Name="LbIsRefOpened" Content="--"/>
                     </StackPanel>
                     <StackPanel VerticalAlignment="Top" Margin="5,0,0,0">
-                        <Label Content="Gain Max" Margin="-5,0,0,0" HorizontalAlignment="Left"/>
+                        <Label Content="Gain Freq Max(Hz)" Margin="-5,0,0,0" HorizontalAlignment="Left"/>
                         <TextBox x:Name="TbGainFreqMax" Text="100"/>
-                        <Label Content="Gain Min" Margin="-5,0,0,0" HorizontalAlignment="Left"/>
+                        <Label Content="Gain Freq Min(Hz)" Margin="-5,0,0,0" HorizontalAlignment="Left"/>
                         <TextBox x:Name="TbGainFreqMin" Text="1"/>
                     </StackPanel>
                     <StackPanel VerticalAlignment="Top" Margin="5,0,0,0">

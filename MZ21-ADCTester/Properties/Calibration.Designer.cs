@@ -13,11 +13,11 @@ namespace MZ21_ADCTester.Properties {
     
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.VisualStudio.Editors.SettingsDesigner.SettingsSingleFileGenerator", "15.9.0.0")]
-    internal sealed partial class Calibraiont : global::System.Configuration.ApplicationSettingsBase {
+    internal sealed partial class Calibration : global::System.Configuration.ApplicationSettingsBase {
         
-        private static Calibraiont defaultInstance = ((Calibraiont)(global::System.Configuration.ApplicationSettingsBase.Synchronized(new Calibraiont())));
+        private static Calibration defaultInstance = ((Calibration)(global::System.Configuration.ApplicationSettingsBase.Synchronized(new Calibration())));
         
-        public static Calibraiont Default {
+        public static Calibration Default {
             get {
                 return defaultInstance;
             }

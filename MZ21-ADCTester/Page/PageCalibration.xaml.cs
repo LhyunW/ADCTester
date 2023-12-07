@@ -90,7 +90,7 @@ namespace MZ21_ADCTester.Page
 
         private void LoadSetting()
         {
-            var setting = Properties.Calibraiont.Default;
+            var setting = Properties.Calibration.Default;
 
             TbPhaseThreashold.Text = "" + setting.GainCalcPhaseThreshold;
 
@@ -128,7 +128,7 @@ namespace MZ21_ADCTester.Page
 
         private void SaveSetting()
         {
-            var setting = Properties.Calibraiont.Default;
+            var setting = Properties.Calibration.Default;
 
             setting.RangeIdx = CbTestRange.SelectedIndex;
             setting.GainCalcPhaseThreshold = _calibPhaseThreashold;
@@ -288,7 +288,7 @@ namespace MZ21_ADCTester.Page
                     MessageBox.Show(@"먼저 레퍼런스 파일을 불러와야합니다.");
                     return;
                 }
-                _calibResult.Referens = _loadedReference;
+                _calibResult.Reference = _loadedReference;
             }
             else
             {
@@ -298,7 +298,7 @@ namespace MZ21_ADCTester.Page
                     reference.Add(new ZItem(_measureFreq[i], _resist, 0));
                 }
 
-                _calibResult.Referens = reference;
+                _calibResult.Reference = reference;
             }
 
             if (!double.TryParse(TbGainFreqMax.Text, out _calibGainFreqMax))
@@ -405,12 +405,12 @@ namespace MZ21_ADCTester.Page
                         LvGainFilt.ItemsSource = filtResult;
                     }
 
-                    if (_calibResult.Referens != null)
+                    if (_calibResult.Reference != null)
                     {
                         var reference = new List<DisplayZItem>();
-                        for (int i = 0; i < _calibResult.Referens.Count; i++)
+                        for (int i = 0; i < _calibResult.Reference.Count; i++)
                         {
-                            var stepRes = _calibResult.Referens[i];
+                            var stepRes = _calibResult.Reference[i];
                             reference.Add(new DisplayZItem(i + 1, stepRes.Frequency, stepRes.Real, stepRes.Imaginary, 0, ""));
                         }
                         zDatasListFitted.Add(reference);
@@ -425,8 +425,8 @@ namespace MZ21_ADCTester.Page
                             for (int i = 0; i < _calibResult.ApplyGainResult.StTestResult.StepCount; i++)
                             {
                                 var stepRes = _calibResult.ApplyGainResult.StTestResult.StepResult[i];
-                                var errorReal = string.Format("{0:F2}%", (stepRes.ZReal - _calibResult.Referens[i].Real) / _calibResult.Referens[i].Real * 100.0);
-                                var errorImag = string.Format("{0:F2}%", (stepRes.ZImaginary - _calibResult.Referens[i].Imaginary) / _calibResult.Referens[i].Imaginary * 100.0);
+                                var errorReal = string.Format("{0:F2}%", (stepRes.ZReal - _calibResult.Reference[i].Real) / _calibResult.Reference[i].Real * 100.0);
+                                var errorImag = string.Format("{0:F2}%", (stepRes.ZImaginary - _calibResult.Reference[i].Imaginary) / _calibResult.Reference[i].Imaginary * 100.0);
                                 gainAppliedDatas.Add(new DisplayZItem(i + 1, stepRes.Frequency.Frequency, stepRes.ZReal, stepRes.ZImaginary, errorReal, errorImag));
                             }
                             zDatasListFitted.Add(gainAppliedDatas);
@@ -478,8 +478,8 @@ namespace MZ21_ADCTester.Page
                             for (int i = 0; i < _calibResult.ApplyGainResult.StTestResult.StepCount; i++)
                             {
                                 var stepRes = _calibResult.ApplyGainResult.StTestResult.StepResult[i];
-                                var errorReal = string.Format("{0:F2}%",(stepRes.ZReal - _calibResult.Referens[i].Real) / _calibResult.Referens[i].Real * 100.0);
-                                var errorImag = string.Format("{0:F2}%", (stepRes.ZImaginary - _calibResult.Referens[i].Imaginary) / _calibResult.Referens[i].Imaginary * 100.0);
+                                var errorReal = string.Format("{0:F2}%",(stepRes.ZReal - _calibResult.Reference[i].Real) / _calibResult.Reference[i].Real * 100.0);
+                                var errorImag = string.Format("{0:F2}%", (stepRes.ZImaginary - _calibResult.Reference[i].Imaginary) / _calibResult.Reference[i].Imaginary * 100.0);
                                 gainAppliedDatas.Add(new DisplayZItem(i + 1, stepRes.Frequency.Frequency, stepRes.ZReal, stepRes.ZImaginary, errorReal, errorImag));
                             }
                             zDatasListFitted.Add(gainAppliedDatas);
@@ -597,7 +597,7 @@ namespace MZ21_ADCTester.Page
                         ResetListview();
                         _currRepeatIdx++;
                         ResetFactors(_currRange, false);
-                        SendStart(_currRange, _calibResult.Referens);
+                        SendStart(_currRange, _calibResult.Reference);
                         _testResult = new TestResult();
                         _isTesting = true;
                         _calibState = CalibState.MeasInitData;
@@ -621,7 +621,7 @@ namespace MZ21_ADCTester.Page
                         break;
                     case CalibState.StartGainApplied:
                         ResetFactors(_currRange, true);
-                        SendStart(_currRange, _calibResult.Referens);
+                        SendStart(_currRange, _calibResult.Reference);
                         _testResult = new TestResult();
                         _isTesting = true;
                         _calibState = CalibState.MeasGainApplied;
@@ -637,13 +637,13 @@ namespace MZ21_ADCTester.Page
                                 zDatas.Add(_testResult.StTestResult.StepResult[i]);
                             }
 
-                            _calibResult.Factor1 = Util.SolveLinearEquations(zDatas, _calibResult.Referens);
+                            _calibResult.Factor1 = Util.SolveLinearEquations(zDatas, _calibResult.Reference);
 
                             var rReal = new List<ZItem>();
                             var iReal = new List<ZItem>();
-                            for (int i = 0; i < _calibResult.Referens.Count; i++)
+                            for (int i = 0; i < _calibResult.Reference.Count; i++)
                             {
-                                var refer = _calibResult.Referens[i];
+                                var refer = _calibResult.Reference[i];
                                 var real = _calibResult.ApplyGainResult.StTestResult.StepResult[i];
                                 var errPer = (real.ZReal - refer.Real) / refer.Real * 100.0;
                                 if (double.IsNaN(real.ZReal) || double.IsNaN(real.ZImaginary)
@@ -655,8 +655,8 @@ namespace MZ21_ADCTester.Page
                                 iReal.Add(new ZItem(refer.Frequency, refer.Real, real.ZImaginary));
                             }
 
-                            _calibResult.Factor2 = Util.SolveLinearEquations(rReal, _calibResult.Referens);
-                            _calibResult.Factor3 = Util.SolveLinearEquations(iReal, _calibResult.Referens);
+                            _calibResult.Factor2 = Util.SolveLinearEquations(rReal, _calibResult.Reference);
+                            _calibResult.Factor3 = Util.SolveLinearEquations(iReal, _calibResult.Reference);
                             if (_calibMode == CalibMode.GainOnly
                                 || _calibMode == CalibMode.GainOnlyLApply)
                             {
@@ -676,7 +676,7 @@ namespace MZ21_ADCTester.Page
                         _calibState = CalibState.StartFactorApplied;
                         break;
                     case CalibState.StartFactorApplied:
-                        SendStart(_currRange, _calibResult.Referens);
+                        SendStart(_currRange, _calibResult.Reference);
                         _testResult = new TestResult();
                         _isTesting = true;
                         _calibState = CalibState.MeasFactorApplied;
@@ -1068,9 +1068,9 @@ namespace MZ21_ADCTester.Page
                     file.Write(",,,,,,,,,");
                 }
 
-                if (res.Referens != null && i < res.Referens.Count)
+                if (res.Reference != null && i < res.Reference.Count)
                 {
-                    var chkRes = res.Referens[i];
+                    var chkRes = res.Reference[i];
                     file.Write(",{0:F4},{1},{2},",
                         chkRes.Frequency,
                         chkRes.Real,
@@ -1144,7 +1144,7 @@ namespace MZ21_ADCTester.Page
             if (result == true)
             {
                 string fileName = dlg.FileNames[0];
-                _loadedReference = Util.ParseData(fileName);
+                _loadedReference = Util.Parse3LineData(fileName);
                 if (_loadedReference == null)
                 {
                     MessageBox.Show(@"파일에 문제가있어 불러오지 못했습니다.");

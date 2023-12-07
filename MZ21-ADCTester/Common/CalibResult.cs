@@ -54,7 +54,9 @@ namespace MZ21_ADCTester.Common
         [Description("EIS")]
         Checking,
         [Description("Finishing")]
-        Finishing
+        Finishing,
+        [Description("Stopping")]
+        Stopping
     }
 
     public enum CalibMode
@@ -81,7 +83,7 @@ namespace MZ21_ADCTester.Common
         public double ResultThreshold;
         public int Repeat;
         public int CurrRepeat;
-        public List<ZItem> Referens;
+        public List<ZItem> Reference;
         public TestResult MeasureResult;
         public List<st_eis_test_procedure_result2> FiltMeasureResult;
         public double AvgVac;

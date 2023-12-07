@@ -85,16 +85,28 @@
     <Compile Include="Common\CalibResult.cs" />
     <Compile Include="Common\Util.cs" />
     <Compile Include="Common\ViewModels.cs" />
+    <Compile Include="Page\PageCalibration2.xaml.cs">
+      <DependentUpon>PageCalibration2.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Page\PageCalibration.xaml.cs">
       <DependentUpon>PageCalibration.xaml</DependentUpon>
     </Compile>
     <Compile Include="Panels\NyquistPlotPanel2.xaml.cs">
       <DependentUpon>NyquistPlotPanel2.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Properties\Calibraiont.Designer.cs">
+    <Compile Include="Properties\Calibration.Designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTimeSharedInput>True</DesignTimeSharedInput>
-      <DependentUpon>Calibraiont.settings</DependentUpon>
+      <DependentUpon>Calibration.settings</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\Calibration2.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+      <DependentUpon>Calibration2.settings</DependentUpon>
+    </Compile>
+    <Compile Include="Settings.cs" />
+    <Compile Include="Window\Calibration2Window.xaml.cs">
+      <DependentUpon>Calibration2Window.xaml</DependentUpon>
     </Compile>
     <Compile Include="Window\CalibrationWindow.xaml.cs">
       <DependentUpon>CalibrationWindow.xaml</DependentUpon>
@@ -153,11 +165,19 @@
     <Compile Include="Window\TestImpedanceWindow.xaml.cs">
       <DependentUpon>TestImpedanceWindow.xaml</DependentUpon>
     </Compile>
+    <Page Include="Page\PageCalibration2.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="Page\PageCalibration.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="Panels\NyquistPlotPanel2.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Window\Calibration2Window.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
@@ -265,9 +285,13 @@
     <None Include="packages.config">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Properties\Calibraiont.settings">
+    <None Include="Properties\Calibration.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
-      <LastGenOutput>Calibraiont.Designer.cs</LastGenOutput>
+      <LastGenOutput>Calibration.Designer.cs</LastGenOutput>
+    </None>
+    <None Include="Properties\Calibration2.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Calibration2.Designer.cs</LastGenOutput>
     </None>
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>

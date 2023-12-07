@@ -1,0 +1,48 @@
+﻿<?xml version='1.0' encoding='utf-8'?>
+<SettingsFile xmlns="http://schemas.microsoft.com/VisualStudio/2004/01/settings" CurrentProfile="(Default)" GeneratedClassNamespace="MZ21_ADCTester.Properties" GeneratedClassName="Calibration2">
+  <Profiles />
+  <Settings>
+    <Setting Name="GainCalcPhaseThreshold" Type="System.Double" Scope="User">
+      <Value Profile="(Default)">0.5</Value>
+    </Setting>
+    <Setting Name="GainCalcFreqMax" Type="System.Double" Scope="User">
+      <Value Profile="(Default)">100</Value>
+    </Setting>
+    <Setting Name="GainCalcFreqMin" Type="System.Double" Scope="User">
+      <Value Profile="(Default)">1</Value>
+    </Setting>
+    <Setting Name="ResultThreshold" Type="System.Double" Scope="User">
+      <Value Profile="(Default)">1</Value>
+    </Setting>
+    <Setting Name="Repeat" Type="System.Int32" Scope="User">
+      <Value Profile="(Default)">0</Value>
+    </Setting>
+    <Setting Name="IPAddress" Type="System.String" Scope="User">
+      <Value Profile="(Default)">192.168.1.100</Value>
+    </Setting>
+    <Setting Name="TestResist4A" Type="System.Double" Scope="User">
+      <Value Profile="(Default)">0.001</Value>
+    </Setting>
+    <Setting Name="InputInduct4A" Type="System.Double" Scope="User">
+      <Value Profile="(Default)">6.6E-08</Value>
+    </Setting>
+    <Setting Name="TestResist2A" Type="System.Double" Scope="User">
+      <Value Profile="(Default)">0.001</Value>
+    </Setting>
+    <Setting Name="InputInduct2A" Type="System.Double" Scope="User">
+      <Value Profile="(Default)">6.6E-08</Value>
+    </Setting>
+    <Setting Name="TestResist400mA" Type="System.Double" Scope="User">
+      <Value Profile="(Default)">0.033</Value>
+    </Setting>
+    <Setting Name="InputInduct400mA" Type="System.Double" Scope="User">
+      <Value Profile="(Default)">8.65E-08</Value>
+    </Setting>
+    <Setting Name="TestResist200mA" Type="System.Double" Scope="User">
+      <Value Profile="(Default)">0.1</Value>
+    </Setting>
+    <Setting Name="InputInduct200mA" Type="System.Double" Scope="User">
+      <Value Profile="(Default)">8.65E-08</Value>
+    </Setting>
+  </Settings>
+</SettingsFile>

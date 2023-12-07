@@ -102,11 +102,10 @@ namespace Mintech.Device.MxZ.Interface
             return isConnected;
         }
 
-        public bool Disconnect()
+        public void Disconnect()
         {
-            networkStream?.Close();
+            networkStream?.Close( );
             tcpClient?.Close();
-            return tcpClient == null ? false : tcpClient.Connected;
         }
 
         public void Dispose()
