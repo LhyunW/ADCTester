@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:MZ21_ADCTester"
         mc:Ignorable="d"
-        Title="MZ-21 ADCTester v0.0.9.0" Height="304" Width="359">
+        Title="MZ-21 ADCTester v0.0.9.1" Height="304" Width="359">
     <Grid>
         <StackPanel Grid.ColumnSpan="2">
             <Button x:Name="BtnTestADC" Content="Test ADC" Margin="10,10,10,0" Height="30" Click="BtnTestADC_Click" />

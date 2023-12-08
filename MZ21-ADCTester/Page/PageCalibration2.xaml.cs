@@ -56,22 +56,38 @@ namespace MZ21_ADCTester.Page
         int _currRangeIdx = 0;
         List<CalibCondition> _conditions;
 
-        List<float> _measureFreq = new List<float>
+
+        List<float> _measureFreq = new List<float> // REF 3000
         {
-            4000f, 3200f, 2500f, 2000f, 1600f,1300f,
-            1000f, 790f, 630f, 500f, 400f, 320f, 250f, 200f, 160f, 130f,
-            100f, 79f, 63f, 50f, 40f, 32f, 25f, 20f, 16f, 13f,
-            10f, 7.9f, 6.3f, 5f, 4f, 3.2f, 2.5f, 2f, 1.6f, 1.3f, 1f
+            1000f, 681.292f, 464.159f, 316.228f, 215.443f, 146.78f,
+            100f, 68.1292f, 46.4159f, 31.6228f, 21.5443f, 14.678f,
+            10f, 6.81292f, 4.64159f, 3.16228f, 2.15443f, 1.4678f, 1f
         };
 
-        List<float> _checkFreq = new List<float>
+        List<float> _checkFreq = new List<float> // REF 3000
         {
-            4000f, 3200f, 2500f, 2000f, 1600f,1300f,
-            1000f, 790f, 630f, 500f, 400f, 320f, 250f, 200f, 160f, 130f,
-            100f, 79f, 63f, 50f, 40f, 32f, 25f, 20f, 16f, 13f,
-            10f, 7.9f, 6.3f, 5f, 4f, 3.2f, 2.5f, 2f, 1.6f, 1.3f,
-            1f, 0.79f, 0.63f, 0.5f, 0.4f, 0.32f, 0.25f, 0.2f, 0.16f, 0.13f, 0.1f
+            4000f, 3162.28f, 2154.43f, 1467.8f,
+            1000f, 681.292f, 464.159f, 316.228f, 215.443f, 146.78f,
+            100f, 68.1292f, 46.4159f, 31.6228f, 21.5443f, 14.678f,
+            10f, 6.81292f, 4.64159f, 3.16228f, 2.15443f, 1.4678f,
+            1f, 0.681292f, 0.464159f, 0.316228f, 0.215443f, 0.14678f, 0.1f
         };
+
+        //List<float> _measureFreq = new List<float> // REF 3000
+        //{
+        //    4000f, 3200f, 2500f, 2000f, 1600f,1300f,
+        //    1000f, 790f, 630f, 500f, 400f, 320f, 250f, 200f, 160f, 130f,
+        //    100f, 79f, 63f, 50f, 40f, 32f, 25f, 20f, 16f, 13f,
+        //    10f, 7.9f, 6.3f, 5f, 4f, 3.2f, 2.5f, 2f, 1.6f, 1.3f, 1f
+        //};
+        //List<float> _checkFreq = new List<float> // REF3000
+        //{
+        //    4000f, 3200f, 2500f, 2000f, 1600f,1300f,
+        //    1000f, 790f, 630f, 500f, 400f, 320f, 250f, 200f, 160f, 130f,
+        //    100f, 79f, 63f, 50f, 40f, 32f, 25f, 20f, 16f, 13f,
+        //    10f, 7.9f, 6.3f, 5f, 4f, 3.2f, 2.5f, 2f, 1.6f, 1.3f,
+        //    1f, 0.79f, 0.63f, 0.5f, 0.4f, 0.32f, 0.25f, 0.2f, 0.16f, 0.13f, 0.1f
+        //};
 
         double _resist;
         double _induct;
