@@ -141,7 +141,18 @@
                     </TabItem>
                     <TabItem Header="V.I">
                         <Grid>
-                            <Panels:WaveChartWithControl x:Name="ChartVI"/>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition/>
+                            </Grid.RowDefinitions>
+
+                            <StackPanel Orientation="Horizontal">
+                                <Label x:Name="LbSelectedFreq" Content="1/26"/>
+                                <Button x:Name="BtnPrevZData" Content="&lt;" Width="30" Click="BtnPrevZData_Click"/>
+                                <Button x:Name="BtnNextZData" Content="&gt;" Width="30" Margin="5,0,0,0" Height="26" VerticalAlignment="Bottom" Click="BtnNextZData_Click"/>
+                                <Label x:Name="LbFreqInfo" Content="4000Hz, 100Ω, 100Ω, 100Ω, 38°"/>
+                            </StackPanel>
+                            <Panels:WaveChartWithControl x:Name="ChartVI" Grid.Row="1"/>
                         </Grid>
                     </TabItem>
                 </TabControl>
