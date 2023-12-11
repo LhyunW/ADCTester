@@ -56,7 +56,6 @@ namespace MZ21_ADCTester.Page
         int _currRangeIdx = 0;
         List<CalibCondition> _conditions;
 
-
         List<float> _measureFreq = new List<float> // REF 3000
         {
             1000f, 681.292f, 464.159f, 316.228f, 215.443f, 146.78f,
@@ -66,7 +65,7 @@ namespace MZ21_ADCTester.Page
 
         List<float> _checkFreq = new List<float> // REF 3000
         {
-            4000f, 3162.28f, 2154.43f, 1467.8f,
+            //4000f, 3162.28f, 2154.43f, 1467.8f,
             1000f, 681.292f, 464.159f, 316.228f, 215.443f, 146.78f,
             100f, 68.1292f, 46.4159f, 31.6228f, 21.5443f, 14.678f,
             10f, 6.81292f, 4.64159f, 3.16228f, 2.15443f, 1.4678f,
