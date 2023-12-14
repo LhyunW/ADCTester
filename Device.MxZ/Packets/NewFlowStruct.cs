@@ -192,7 +192,7 @@ namespace Mintech.Device.MxZ.Packets
             Range = 0;
             Padding = 0;
             StepCount = 0;
-            FinStepIdx = 0;
+            FinStepIdx = -1;
             StepResult = new st_eis_test_procedure_result2[200];
         }
 

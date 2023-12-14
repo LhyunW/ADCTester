@@ -15,7 +15,7 @@ using System.Windows.Shapes;
 using ScottPlot;
 using ScottPlot.Plottable;
 
-namespace MZ21_ADCTester.Panels
+namespace MZ21_ADCTester.Panel
 {
     /// <summary>
     /// WaveChart.xaml에 대한 상호 작용 논리

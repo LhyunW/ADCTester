@@ -4,7 +4,7 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:local="clr-namespace:MZ21_ADCTester.Page"
-             xmlns:properties="clr-namespace:MZ21_ADCTester.Properties" xmlns:Panels="clr-namespace:MZ21_ADCTester.Panels" x:Class="MZ21_ADCTester.Page.PageCalibration2"
+             xmlns:properties="clr-namespace:MZ21_ADCTester.Properties" xmlns:Panels="clr-namespace:MZ21_ADCTester.Panel" x:Class="MZ21_ADCTester.Page.PageCalibration2"
              mc:Ignorable="d"
              d:DesignWidth="1200" Background="White" Unloaded="UserControl_Unloaded" d:DesignHeight="800">
     <Grid Margin="10">

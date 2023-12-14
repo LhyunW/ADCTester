@@ -20,12 +20,12 @@ using ScottPlot;
 using ScottPlot.Plottable;
 
 using MZ21_ADCTester.Common;
-namespace MZ21_ADCTester.Panels
+namespace MZ21_ADCTester.Panel
 {
     /// <summary>
-    /// NyquistPlotPanel.xaml에 대한 상호 작용 논리
+    /// NyquistPlotPanel2.xaml에 대한 상호 작용 논리
     /// </summary>
-    public partial class NyquistPlotPanel : UserControl
+    public partial class NyquistPlotPanel2 : UserControl
     {
         [Description("그래프의 데이터 포인트 클릭시 발생합니다."), Category("작업")]
         public event EventHandler PointClick;
@@ -38,17 +38,23 @@ namespace MZ21_ADCTester.Panels
         private double[] _initReals = { 15.51686845, 15.49314648, 15.48688193, 15.50197374, 15.51271932, 15.54387998, 15.57872559, 15.61761801, 15.67133311, 15.72508323, 15.79607979, 15.87351135, 15.96731593, 16.07195257, 16.17907785, 16.29756129, 16.41785768, 16.53854928, 16.65196716, 16.75914852, 16.85775364, 16.93920584, 17.02375995, 17.08233922, 17.12933334, 17.16550143, 17.19423778, 17.21773935, 17.23802596, 17.25176752, 17.27277097 };
         private double[] _initImgs = { 1.722981832, 1.322396172, 0.99406344, 0.727350711, 0.505427961, 0.319734114, 0.159977832, 0.021301464, -0.095687433, -0.200975482, -0.298747451, -0.380014853, -0.451414917, -0.514132119, -0.558254595, -0.589496667, -0.605381771, -0.606048973, -0.592442209, -0.565222319, -0.53333215, -0.483276619, -0.431441875, -0.382629994, -0.332223595, -0.291251983, -0.252509012, -0.221124928, -0.193445543, -0.179490858, -0.15014028 };
 
-        private const double _commonLineWidth = 1.5;
-        private const float _commonMarkerSize = 4.0f;
-        private const float _commonMarkerLineWidth = 1.5f;
-        private MarkerShape _commonMarkerShape = MarkerShape.filledDiamond;
-        private Color _commonSeriesColor = Color.Gray;
+        private const double _gainLineWidth = 1.5;
+        private const float _gainMarkerSize = 4.0f;
+        private const float _gainMarkerLineWidth = 1.5f;
+        private MarkerShape _gainMarkerShape = MarkerShape.filledDiamond;
+        private Color _gainSeriesColor = Color.Gray;
 
-        private const double _selectedLineWidth = 1.5;
-        private const float _selectedMarkerSize = 6.0f;
-        private const float _selectedMarkerLineWidth = 1.5f;
-        private MarkerShape _selectedMarkerShape = MarkerShape.filledDiamond;
-        private Color _selectedSeriesColor = Color.Navy;
+        private const double _checkLineWidth = 1.5;
+        private const float _checkMarkerSize = 4.0f;
+        private const float _checkMarkerLineWidth = 1.5f;
+        private MarkerShape _checkMarkerShape = MarkerShape.filledDiamond;
+        private Color _checkSeriesColor = Color.Red;
+
+        private const double _refLineWidth = 1.5;
+        private const float _refMarkerSize = 4.0f;
+        private const float _refMarkerLineWidth = 1.5f;
+        private MarkerShape _refMarkerShape = MarkerShape.filledDiamond;
+        private Color _refSeriesColor = Color.Blue;
 
         private const double _shiftedLineWidth = 1.5;
         private const LineStyle _shiftedLineStyle = LineStyle.Dash;
@@ -96,7 +102,7 @@ namespace MZ21_ADCTester.Panels
         public int CurrPointIndex { get => _currPointIndex; set => _currPointIndex = value; }
         public int CurrSeriesIndex { get => _currSeriesIndex; set => _currSeriesIndex = value; }
 
-        public NyquistPlotPanel()
+        public NyquistPlotPanel2()
         {
             InitializeComponent();
             InitPlot();
@@ -156,21 +162,30 @@ namespace MZ21_ADCTester.Panels
                     }
 
                     var spltRaw = new ScatterPlot(reals, images);
-                    spltRaw.LineWidth = _isDrawLine ? _commonLineWidth : 0;
-                    if (i != CurrSeriesIndex)
+                    spltRaw.LineWidth = 0;
+                    switch (i)
                     {
-                        spltRaw.Color = _commonSeriesColor;
-                        spltRaw.MarkerSize = _commonMarkerSize;
-                        spltRaw.MarkerLineWidth = _commonMarkerLineWidth;
-                        spltRaw.MarkerShape = _commonMarkerShape;
+                        case 0:
+                            spltRaw.Color =             _refSeriesColor;
+                            spltRaw.MarkerSize =        _refMarkerSize;
+                            spltRaw.MarkerLineWidth =   _refMarkerLineWidth;
+                            spltRaw.MarkerShape =       _refMarkerShape;
+                            break;
+                        case 1:
+                            spltRaw.Color =             _gainSeriesColor;
+                            spltRaw.MarkerSize =        _gainMarkerSize;
+                            spltRaw.MarkerLineWidth =   _gainMarkerLineWidth;
+                            spltRaw.MarkerShape =       _gainMarkerShape;
+                            break;
+                        case 2:
+                            spltRaw.Color =             _checkSeriesColor;
+                            spltRaw.MarkerSize =        _checkMarkerSize;
+                            spltRaw.MarkerLineWidth =   _checkMarkerLineWidth;
+                            spltRaw.MarkerShape =       _checkMarkerShape;
+                            break;
+
                     }
-                    else
-                    {
-                        spltRaw.Color = _selectedSeriesColor;
-                        spltRaw.MarkerSize = _selectedMarkerSize;
-                        spltRaw.MarkerLineWidth = _selectedMarkerLineWidth;
-                        spltRaw.MarkerShape = _selectedMarkerShape;
-                    }
+
                     Plot.Plot.Add(spltRaw);
                     plots.Add(spltRaw);
                 }
@@ -178,13 +193,14 @@ namespace MZ21_ADCTester.Panels
 
             _highlightedPoint = Plot.Plot.AddPoint(0, 0);
             _highlightedPoint.Color = Color.Red;
-            _highlightedPoint.MarkerSize = 10;
+            _highlightedPoint.MarkerSize = 8;
             _highlightedPoint.MarkerShape = MarkerShape.openCircle;
             _highlightedPoint.IsVisible = false;
 
             if (CurrSeriesIndex >= 0 && _zDatas.Count > CurrSeriesIndex)
             {
-                if (_zDatas[CurrSeriesIndex].Count > CurrPointIndex)
+                if (_zDatas[CurrSeriesIndex].Count > CurrPointIndex
+                    && CurrSeriesIndex >= 0 && CurrPointIndex >= 0)
                 {
                     _highlightedPoint.X = _zDatas[CurrSeriesIndex][CurrPointIndex].Real;
                     _highlightedPoint.Y = -_zDatas[CurrSeriesIndex][CurrPointIndex].Imaginary;
@@ -196,7 +212,6 @@ namespace MZ21_ADCTester.Panels
             {
                 AxisAuto();
             }
-
             Plot.Refresh();
         }
 
@@ -332,11 +347,6 @@ namespace MZ21_ADCTester.Panels
             //{
             //    Invoke(PointClick, null);
             //}
-        }
-
-        private void CbAutoScale_Click(object sender, RoutedEventArgs e)
-        {
-            IsAutoScale = (bool)CbAutoScale.IsChecked;
         }
     }
 }

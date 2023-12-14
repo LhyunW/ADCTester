@@ -13,7 +13,7 @@ using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 
-namespace MZ21_ADCTester.Panels
+namespace MZ21_ADCTester.Panel
 {
     /// <summary>
     /// WaveChartWithControl.xaml에 대한 상호 작용 논리
@@ -33,6 +33,7 @@ namespace MZ21_ADCTester.Panels
                 Chart.ADC = _sampleData;
             }
         }
+
         public WaveChartWithControl()
         {
             InitializeComponent();

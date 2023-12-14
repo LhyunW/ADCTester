@@ -1,4 +1,4 @@
-﻿<UserControl xmlns:Panels="clr-namespace:MZ21_ADCTester.Panels" x:Class="MZ21_ADCTester.Page.PageViewFile"
+﻿<UserControl xmlns:Panels="clr-namespace:MZ21_ADCTester.Panel" x:Class="MZ21_ADCTester.Page.PageViewFile"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"

@@ -1,17 +1,12 @@
-﻿<UserControl x:Class="MZ21_ADCTester.Panels.NyquistPlotPanel"
+﻿<UserControl x:Class="MZ21_ADCTester.Panel.SignalErrorChart"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-             xmlns:local="clr-namespace:MZ21_ADCTester.Panels"
+             xmlns:local="clr-namespace:MZ21_ADCTester.Panel"
              mc:Ignorable="d"
              d:DesignHeight="450" d:DesignWidth="800">
     <Grid>
-        <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition/>
-        </Grid.RowDefinitions>
-        <CheckBox x:Name="CbAutoScale" Content="AutoScale" Click="CbAutoScale_Click"/>
-        <WpfPlot x:Name="Plot" Grid.Row="1"/>
+        <WpfPlot x:Name="Chart" SizeChanged="Chart_SizeChanged"/>
     </Grid>
 </UserControl>
