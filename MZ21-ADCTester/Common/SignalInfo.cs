@@ -23,7 +23,10 @@ namespace MZ21_ADCTester
         public double[] Samples { get; private set; } // must be 2^n data
         public double[] BaseSignal { get; private set; }
         public double[] ErrorSignal { get; private set; }
+        public double SampleRMS { get; private set; }
         public double ErrorRMS { get; private set; }
+        public double SNR { get; private set; }
+        public double SNRbyMag { get; private set; }
 
         public double[] Frequencies { get; private set; }
         public Complex[] FFT { get; private set; } // rms
@@ -216,12 +219,18 @@ namespace MZ21_ADCTester
             }
 
             var meanError = ErrorSignal.Average();
-            var sum = 0.0;
+            var sumSample = 0.0;
+            var sumMag = 0.0;
             for (int i = 0; i < ErrorSignal.Length; i++)
             {
-                sum += (ErrorSignal[i] - meanError) * (ErrorSignal[i] - meanError);
+                sumSample += Samples[i] * Samples[i];
+                sumMag += (ErrorSignal[i] - meanError) * (ErrorSignal[i] - meanError);
             }
-            ErrorRMS = Math.Sqrt(sum / ErrorSignal.Length);
+            SampleRMS = Math.Sqrt(sumSample / Samples.Length);
+            ErrorRMS = Math.Sqrt(sumMag / ErrorSignal.Length);
+
+            SNR = 20.0 * Math.Log10(SampleRMS / ErrorRMS);
+            SNRbyMag = 20.0 * Math.Log10(Magnitude[Cycles] / ErrorRMS);
         }
 
         public List<KeyValuePair<string, string>> ToKeyValuePairs(bool isVoltageSamples = false)
@@ -264,10 +273,16 @@ namespace MZ21_ADCTester
             if (isVoltageSamples)
             {
                 list.Add(new KeyValuePair<string, string>("Error", string.Format(NF, "{0:%.3pVrms}", this.ErrorRMS)));
+                list.Add(new KeyValuePair<string, string>("SampleRMS", string.Format(NF, "{0:%.3pVrms}", this.SampleRMS)));
+                list.Add(new KeyValuePair<string, string>("SNR", string.Format(NF, "{0:%.3pDB}", this.SNR)));
+                list.Add(new KeyValuePair<string, string>("SNR.Mag", string.Format(NF, "{0:%.3pDB}", this.SNRbyMag)));
             }
             else
             {
                 list.Add(new KeyValuePair<string, string>("Error", string.Format(NF, "{0:%.3pArms}", this.ErrorRMS)));
+                list.Add(new KeyValuePair<string, string>("SampleRMS", string.Format(NF, "{0:%.3pArms}", this.SampleRMS)));
+                list.Add(new KeyValuePair<string, string>("SNR", string.Format(NF, "{0:%.3pDB}", this.SNR)));
+                list.Add(new KeyValuePair<string, string>("SNR.Mag", string.Format(NF, "{0:%.3pDB}", this.SNRbyMag)));
             }
 
             return list;
