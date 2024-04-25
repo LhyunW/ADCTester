@@ -87,7 +87,7 @@ namespace MZ21_ADCTester.Common
 
     public class TestResult
     {
-        public st_eis_test_procedure_result StTestResult;
+        public st_eis_test_procedure_result StTestResult = new st_eis_test_procedure_result(0);
         public List<List<VDCItem>> RawData;
     }
 }

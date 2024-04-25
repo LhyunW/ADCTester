@@ -91,7 +91,19 @@
     <Compile Include="Page\PageCalibration.xaml.cs">
       <DependentUpon>PageCalibration.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Panels\NyquistPlotPanel2.xaml.cs">
+    <Compile Include="Panel\SignalInfoChart.xaml.cs">
+      <DependentUpon>SignalInfoChart.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Panel\SignalPowerChart.xaml.cs">
+      <DependentUpon>SignalPowerChart.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Panel\SignalErrorChart.xaml.cs">
+      <DependentUpon>SignalErrorChart.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Panel\SignalTimeChart.xaml.cs">
+      <DependentUpon>SignalTimeChart.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Panel\NyquistPlotPanel2.xaml.cs">
       <DependentUpon>NyquistPlotPanel2.xaml</DependentUpon>
     </Compile>
     <Compile Include="Properties\Calibration.Designer.cs">
@@ -121,10 +133,10 @@
     <Compile Include="Page\PageViewFile.xaml.cs">
       <DependentUpon>PageViewFile.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Panels\NyquistPlotPanel.xaml.cs">
+    <Compile Include="Panel\NyquistPlotPanel.xaml.cs">
       <DependentUpon>NyquistPlotPanel.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Panels\WaveChartWithControl.xaml.cs">
+    <Compile Include="Panel\WaveChartWithControl.xaml.cs">
       <DependentUpon>WaveChartWithControl.xaml</DependentUpon>
     </Compile>
     <Compile Include="Window\FirmwareUpdateWindow.xaml.cs">
@@ -143,13 +155,13 @@
     <Compile Include="Page\PageTestImpedance.xaml.cs">
       <DependentUpon>PageTestImpedance.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Panels\LissajousChart.xaml.cs">
+    <Compile Include="Panel\LissajousChart.xaml.cs">
       <DependentUpon>LissajousChart.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Panels\PanelSignalInfo.xaml.cs">
+    <Compile Include="Panel\PanelSignalInfo.xaml.cs">
       <DependentUpon>PanelSignalInfo.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Panels\WaveChart.xaml.cs">
+    <Compile Include="Panel\WaveChart.xaml.cs">
       <DependentUpon>WaveChart.xaml</DependentUpon>
     </Compile>
     <Compile Include="Primer\CollectionHelper.cs" />
@@ -173,7 +185,23 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Panels\NyquistPlotPanel2.xaml">
+    <Page Include="Panel\SignalInfoChart.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Panel\SignalPowerChart.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Panel\SignalErrorChart.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Panel\SignalTimeChart.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Panel\NyquistPlotPanel2.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
@@ -223,19 +251,19 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Panels\LissajousChart.xaml">
+    <Page Include="Panel\LissajousChart.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Panels\NyquistPlotPanel.xaml">
+    <Page Include="Panel\NyquistPlotPanel.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Panels\PanelSignalInfo.xaml">
+    <Page Include="Panel\PanelSignalInfo.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Panels\WaveChart.xaml">
+    <Page Include="Panel\WaveChart.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
@@ -243,7 +271,7 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Panels\WaveChartWithControl.xaml">
+    <Page Include="Panel\WaveChartWithControl.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

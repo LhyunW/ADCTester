@@ -25,7 +25,7 @@ using Mintech.Device.MxZ;
 using Mintech.Device.MxZ.Packets;
 
 using MZ21_ADCTester.Common;
-using MZ21_ADCTester.Panels;
+using MZ21_ADCTester.Panel;
 
 using Complex = System.Numerics.Complex;
 namespace MZ21_ADCTester.Page

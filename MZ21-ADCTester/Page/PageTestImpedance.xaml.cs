@@ -24,7 +24,7 @@ using Mintech.Device.MxZ.Packets;
 
 using MZ21_ADCTester.Common;
 using MZ21_ADCTester.ViewModel;
-using MZ21_ADCTester.Panels;
+using MZ21_ADCTester.Panel;
 namespace MZ21_ADCTester.Page
 {
     /// <summary>
@@ -48,8 +48,8 @@ namespace MZ21_ADCTester.Page
         //           0.5011,    0.3981,    0.3162,    0.2511,    0.1995,
         //           0.1584,    0.1258,    0.1000 };
 
-        public ObservableCollection<ListItemZData> ZDataListItems { get; set; }
-        public ObservableCollection<ListItemFreq> FreqListItems { get; set; }
+        ObservableCollection<ListItemZData> _zDataListItems { get; set; }
+        ObservableCollection<ListItemFreq> _freqListItems { get; set; }
         List<double> _freqList = new List<double>() { 4000.0f, 3162.28f, 2154.43f, 1467.80f, 1000.00f,
                                      681.29f,  464.16f,  316.23f,  215.44f,  146.78f,
                                      100.00f,   68.13f,   46.42f,   31.62f,   21.54f,
@@ -62,6 +62,78 @@ namespace MZ21_ADCTester.Page
         //                             100.00f,   68.13f,   46.42f,   31.62f,   21.54f,
         //                             14.68f,    10.00f,    6.81f,    4.64f,    3.16f,
         //                              2.15f,     1.47f,    1.00f };
+        int _selectedFreqIdx = -1;
+        int SelectedFreqIdx
+        {
+            get => _selectedFreqIdx;
+            set
+            {
+                try
+                {
+                    int finStepIdx = -1;
+                    if (_testResult != null)
+                    {
+                        finStepIdx = _testResult.StTestResult.FinStepIdx;
+                    }
+
+                    if (finStepIdx < 0)
+                    {
+                        _selectedFreqIdx = -1;
+                    }
+                    else if (value < 0)
+                    {
+                        _selectedFreqIdx = 0;
+                    }
+                    else if (value > finStepIdx)
+                    {
+                        _selectedFreqIdx = finStepIdx;
+                    }
+                    else
+                    {
+                        _selectedFreqIdx = value;
+                    }
+
+                    LbSelectedFreq.Content = (_selectedFreqIdx + 1) + "/" + (finStepIdx + 1);
+
+                    if (_selectedFreqIdx < 0)
+                    {
+                        LbSelectedFreqInfo.Content = "";
+                        PnSignalInfo.Values.Clear();
+                    }
+                    else
+                    {
+                        var stepRes = _testResult.StTestResult.StepResult[_selectedFreqIdx];
+                        _sample = new SampleData(_testResult.RawData[_selectedFreqIdx]);
+                        try
+                        {
+                            ChartVI.SampleData = _sample;
+                            ChartLissajous.SampleData = _sample;
+                            ChartSampleTimeI.SampleData = _sample;
+                            ChartSampleTimeV.SampleData = _sample;
+                            ChartSamplePowerI.SampleData = _sample;
+                            ChartSamplePowerV.SampleData = _sample;
+                            ChartSampleErrorI.SampleData = _sample;
+                            ChartSampleErrorV.SampleData = _sample;
+
+                            var sigInfo = new SignalInfo2(_sample);
+                            PnSignalInfo.Values = sigInfo.ToKeyValuePairs();
+                            LbSelectedFreqInfo.Content = string.Format("{0:F3}Hz, {1}Ω, {2}Ω, {3}Ω, {4:F3}°",
+                                stepRes.Frequency.Frequency, stepRes.ZReal, stepRes.ZImaginary, stepRes.ZMagnitude, stepRes.ZPhaseDegree);
+                        }
+                        catch (Exception ex)
+                        {
+                            Debug.WriteLine(ex.Message);
+                            Debug.WriteLine(ex.StackTrace);
+                        }
+                    }
+                }
+                catch (Exception ex)
+                {
+                    Debug.WriteLine(ex.Message);
+                    Debug.WriteLine(ex.StackTrace);
+                }
+            }
+        }
 
         public PageTestImpedance()
         {
@@ -76,28 +148,29 @@ namespace MZ21_ADCTester.Page
                 CbTestRange.SelectedIndex = 3;
             }
 
+            SelectedFreqIdx = -1;
             RefreshFreqList();
 
-            timer = new DispatcherTimer();                      //객체생성
-            timer.Interval = TimeSpan.FromMilliseconds(500);    //시간간격 설정
-            timer.Tick += new EventHandler(MainUITimerTick);    //이벤트 추가
-            timer.Start();
+            _timer = new DispatcherTimer();                      //객체생성
+            _timer.Interval = TimeSpan.FromMilliseconds(500);    //시간간격 설정
+            _timer.Tick += new EventHandler(MainUITimerTick);    //이벤트 추가
+            _timer.Start();
         }
 
         public void RefreshFreqList()
         {
-            if(FreqListItems == null)
+            if(_freqListItems == null)
             {
-                FreqListItems = new ObservableCollection<ListItemFreq>();
+                _freqListItems = new ObservableCollection<ListItemFreq>();
             }
 
-            FreqListItems.Clear();
+            _freqListItems.Clear();
             for (int i = 0; i < _freqList.Count; i++)
             {
-                FreqListItems.Add(new ListItemFreq(i + 1, _freqList[i], 0));
+                _freqListItems.Add(new ListItemFreq(i + 1, _freqList[i], 0));
             }
 
-            LvTestFreq.ItemsSource = FreqListItems;
+            LvTestFreq.ItemsSource = _freqListItems;
         }
 
         // ComboBox에 enum 멤버를 바인딩하는 함수
@@ -137,13 +210,11 @@ namespace MZ21_ADCTester.Page
                     {
                         var testRes = new st_eis_test_procedure_result(0);
                         _mxzComm.ReadData(ref testRes);
-
-                        _testResult.StTestResult = testRes;
-
-                        ZDataListItems = new ObservableCollection<ListItemZData>();
-                        for (int i = _lastFinStepIdx + 1; i <= status.TestLastFinStepIdx; i++)
+                        Debug.WriteLine("Stat:{0}/{1}, TRes:{2}/{3}", status.TestLastFinStepIdx, status.TestStepCnt, testRes.FinStepIdx, testRes.StepCount);
+                        _zDataListItems = new ObservableCollection<ListItemZData>();
+                        for (int i = _lastFinStepIdx + 1; i <= testRes.FinStepIdx; i++)
                         {
-                            Debug.WriteLine("_lastFinStepIdx:{0}, status.TestLastFinStepIdx: {1}, i:{2}", _lastFinStepIdx, status.TestLastFinStepIdx, i);
+                            Debug.WriteLine("_lastFinStepIdx:{0}, status.TestLastFinStepIdx: {1}, i:{2}", _lastFinStepIdx, testRes.FinStepIdx, i);
                             Thread.Sleep(100);
                             st_adc_raw_data adc_raw_data = new st_adc_raw_data(0);
                             if (_mxzComm.ReadData(ref adc_raw_data, 2 + i))
@@ -160,36 +231,46 @@ namespace MZ21_ADCTester.Page
                                 _testResult.RawData.Add(vdcItems);
                             }
                         }
+                        _testResult.StTestResult = testRes;
+                        try
+                        {
+                            SelectedFreqIdx = testRes.FinStepIdx;
+                        }
+                        catch (Exception ex)
+                        {
+                            Debug.WriteLine(ex.StackTrace);
+                            Debug.WriteLine(ex.Message);
+                        }
 
-                        _lastFinStepIdx = status.TestLastFinStepIdx;
+                        _lastFinStepIdx = testRes.FinStepIdx;
 
-                        ZDataListItems?.Clear();
+                        _zDataListItems?.Clear();
                         var zDatasList = new List<List<ZItem>>();
                         var zDatas = new List<ZItem>();
                         for (int i = 0; i <= _lastFinStepIdx; i++)
                         {
                             var stepRes = testRes.StepResult[i];
                             var listItem = new ListItemZData(i + 1, testRes.StepResult[i]);
-                            ZDataListItems.Add(listItem);
+                            _zDataListItems.Add(listItem);
                             zDatas.Add(new ZItem(stepRes.Frequency.Frequency, stepRes.ZReal, stepRes.ZImaginary));
                         }
                         zDatasList.Add(zDatas);
-                        LvZData.ItemsSource = ZDataListItems;
+                        LvZData.ItemsSource = _zDataListItems;
                         PnNyquistPlot.SetValues(zDatasList);
+                    }
 
-                        if (status.TestLastFinStepIdx + 1 == status.TestStepCnt)
+                    if (status.TestLastFinStepIdx + 1 == status.TestStepCnt)
+                    {
+                        Util.WriteEisDataFile(_testResult, _mxzComm.HostName);
+                        Util.WriteMBTEisDataFile(_testResult, _mxzComm.HostName);
+                        _isTesting = false;
+
+                        BtnStartTest.Content = "START";
+                        //timer.Stop();
+                        //timer = null;
+                        if (ChkbTestRangeNext.IsChecked == true)
                         {
-                            Util.WriteEisDataFile(_testResult, _mxzComm.HostName);
-                            Util.WriteMBTEisDataFile(_testResult, _mxzComm.HostName);
-                            _isTesting = false;
-
-                            BtnStartTest.Content = "START";
-                            //timer.Stop();
-                            //timer = null;
-                            if(ChkbTestRangeNext.IsChecked == true)
-                            {
-                                CbTestRange.SelectedIndex = (CbTestRange.SelectedIndex + 1) % 4;
-                            }
+                            CbTestRange.SelectedIndex = (CbTestRange.SelectedIndex + 1) % 4;
                         }
                     }
                 }
@@ -440,7 +521,7 @@ namespace MZ21_ADCTester.Page
 
         bool _isTesting;
         int _lastFinStepIdx;
-        DispatcherTimer timer;
+        DispatcherTimer _timer;
         private void BtnStartTest_Click(object sender, RoutedEventArgs e)
         {
             float startDelay;
@@ -450,7 +531,7 @@ namespace MZ21_ADCTester.Page
                 return;
             }
 
-            ZDataListItems?.Clear();
+            _zDataListItems?.Clear();
             _testResult = new TestResult();
 
             st_eis_test_procedure_condition cond = new st_eis_test_procedure_condition(0);
@@ -536,6 +617,7 @@ namespace MZ21_ADCTester.Page
         private void UserControl_Unloaded(object sender, RoutedEventArgs e)
         {
             _mxzComm?.Disconnect();
+            _timer.Stop();
         }
 
         private void LvZData_SelectionChanged(object sender, SelectionChangedEventArgs e)
@@ -544,20 +626,26 @@ namespace MZ21_ADCTester.Page
             {
                 // 선택된 행의 인덱스를 가져옵니다.
                 int selectedIndex = LvZData.SelectedIndex;
-                _sample = new SampleData(_testResult.RawData[selectedIndex]);
                 try
                 {
-                    ChartVI.SampleData = _sample;
-
-                    var sigInfo = new SignalInfo2(_sample);
-                    PnSignalInfo.Values = sigInfo.ToKeyValuePairs();
+                    SelectedFreqIdx = selectedIndex;
                 }
-                catch (Exception ex)
+                catch(Exception ex)
                 {
-                    Debug.WriteLine(ex.Message);
                     Debug.WriteLine(ex.StackTrace);
+                    Debug.WriteLine(ex.Message);
                 }
             }
+        }
+
+        private void BtnPrevZData_Click(object sender, RoutedEventArgs e)
+        {
+            SelectedFreqIdx--;
+        }
+
+        private void BtnNextZData_Click(object sender, RoutedEventArgs e)
+        {
+            SelectedFreqIdx++;
         }
     }
 }

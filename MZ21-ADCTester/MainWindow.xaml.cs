@@ -43,7 +43,15 @@ namespace MZ21_ADCTester
 
         private void BtnTestImpedance_Click(object sender, RoutedEventArgs e)
         {
-            new TestImpedanceWindow().ShowDialog();
+            try
+            {
+                new TestImpedanceWindow().ShowDialog();
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine(ex.StackTrace);
+                Debug.WriteLine(ex.Message);
+            }
         }
 
         private void BtnViewFile_Click(object sender, RoutedEventArgs e)
