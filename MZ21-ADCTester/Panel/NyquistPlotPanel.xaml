@@ -11,7 +11,10 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition/>
         </Grid.RowDefinitions>
-        <CheckBox x:Name="CbAutoScale" Content="AutoScale" Click="CbAutoScale_Click"/>
+        <StackPanel Orientation="Horizontal">
+            <CheckBox x:Name="CbAutoScale" Content="AutoScale" Click="CbAutoScale_Click" Visibility="Collapsed"/>
+            <CheckBox x:Name="CbLine" Content="Line" Click="CbLine_Click" Margin="5,0,0,0" IsChecked="True"/>
+        </StackPanel>
         <WpfPlot x:Name="Plot" Grid.Row="1"/>
     </Grid>
 </UserControl>

@@ -19,7 +19,7 @@ namespace MZ21_ADCTester.ViewModel
         public double VDC { get; set; }
         public double Temp { get; set; }
 
-        public ListItemZData(int no, st_eis_test_procedure_result2 packet)
+        public ListItemZData(int no, st_eis_test_procedure_result2 packet, double battTemp)
         {
             No = no;
             DuringTime = packet.StepDuration;
@@ -29,7 +29,7 @@ namespace MZ21_ADCTester.ViewModel
             ZMagnitude = packet.ZMagnitude;
             ZPhase = packet.ZPhaseDegree;
             VDC = packet.VDCRms;
-            Temp = 0;
+            Temp = battTemp;
 
         }
     }

@@ -126,7 +126,14 @@ namespace MZ21_ADCTester
 
         private void BtnApply_Click(object sender, RoutedEventArgs e)
         {
-            DialogResult = true;
+            if(freqList.Count > 0)
+            {
+                DialogResult = true;
+            }
+            else
+            {
+                MessageBox.Show("적어도 한개의 주파수를 설정해야합니다.");
+            }
         }
 
         private void BtnCancel_Click(object sender, RoutedEventArgs e)

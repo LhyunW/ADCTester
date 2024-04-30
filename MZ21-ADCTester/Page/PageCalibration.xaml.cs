@@ -39,7 +39,7 @@ namespace MZ21_ADCTester.Page
         double _resist;
         double _inductance;
         CalibResult _calibResult;
-        CurrentRange _currRange = CurrentRange.I4A;
+        CurrentRange _currRange = CurrentRange.I400mA;
         CalibMode _calibMode = CalibMode.All;
         CalibState _calibState = CalibState.None;
         double _calibGainFreqMax;
@@ -156,19 +156,19 @@ namespace MZ21_ADCTester.Page
 
             switch (_currRange)
             {
-                case CurrentRange.I4A:
+                case CurrentRange.I400mA:
                     _calibGain.VAC1GainFactor.Factor = (float)1.0;
                     _calibGain.IAC1GainFactor.Factor = (float)1.0;
                     break;
-                case CurrentRange.I2A:
+                case CurrentRange.I200mA:
                     _calibGain.VAC2GainFactor.Factor = (float)1.0;
                     _calibGain.IAC2GainFactor.Factor = (float)1.0;
                     break;
-                case CurrentRange.I400mA:
+                case CurrentRange.I40mA:
                     _calibGain.VAC3GainFactor.Factor = (float)1.0;
                     _calibGain.IAC3GainFactor.Factor = (float)1.0;
                     break;
-                case CurrentRange.I200mA:
+                case CurrentRange.I20mA:
                     _calibGain.VAC4GainFactor.Factor = (float)1.0;
                     _calibGain.IAC4GainFactor.Factor = (float)1.0;
                     break;
@@ -864,19 +864,19 @@ namespace MZ21_ADCTester.Page
         {
             switch (_currRange)
             {
-                case CurrentRange.I4A:
+                case CurrentRange.I400mA:
                     _calibGain.VAC1GainFactor.Factor = (float)_calibResult.GainVac;
                     _calibGain.IAC1GainFactor.Factor = (float)_calibResult.GainIac;
                     break;
-                case CurrentRange.I2A:
+                case CurrentRange.I200mA:
                     _calibGain.VAC2GainFactor.Factor = (float)_calibResult.GainVac;
                     _calibGain.IAC2GainFactor.Factor = (float)_calibResult.GainIac;
                     break;
-                case CurrentRange.I400mA:
+                case CurrentRange.I40mA:
                     _calibGain.VAC3GainFactor.Factor = (float)_calibResult.GainVac;
                     _calibGain.IAC3GainFactor.Factor = (float)_calibResult.GainIac;
                     break;
-                case CurrentRange.I200mA:
+                case CurrentRange.I20mA:
                     _calibGain.VAC4GainFactor.Factor = (float)_calibResult.GainVac;
                     _calibGain.IAC4GainFactor.Factor = (float)_calibResult.GainIac;
                     break;

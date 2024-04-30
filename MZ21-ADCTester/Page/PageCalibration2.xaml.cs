@@ -90,7 +90,7 @@ namespace MZ21_ADCTester.Page
 
         double _resist;
         double _induct;
-        CurrentRange _currRange = CurrentRange.I4A;
+        CurrentRange _currRange = CurrentRange.I400mA;
         List<ZItem> _reference;
 
         CalibMode _calibMode = CalibMode.GainOnlyLApply;
@@ -126,10 +126,10 @@ namespace MZ21_ADCTester.Page
 
         public void ResetUICalib()
         {
-            SetCalibRes(CurrentRange.I4A, Visibility.Collapsed);
-            SetCalibRes(CurrentRange.I2A, Visibility.Collapsed);
             SetCalibRes(CurrentRange.I400mA, Visibility.Collapsed);
             SetCalibRes(CurrentRange.I200mA, Visibility.Collapsed);
+            SetCalibRes(CurrentRange.I40mA, Visibility.Collapsed);
+            SetCalibRes(CurrentRange.I20mA, Visibility.Collapsed);
 
             PnNyquistPlot.Clear();
             PnNyquistPlotFitted.Clear();
@@ -137,15 +137,15 @@ namespace MZ21_ADCTester.Page
 
         public void SetCalibRes(CurrentRange range, Visibility visibility, bool isPass = true)
         {
-            Border border = range == CurrentRange.I4A ? BdCalibRes4A
-                : range == CurrentRange.I2A ? BdCalibRes2A
-                : range == CurrentRange.I400mA ? BdCalibRes400mA : BdCalibRes200mA;
-            Label lbPass = range == CurrentRange.I4A ? LbCalibResPass4A
-                : range == CurrentRange.I2A ? LbCalibResPass2A
-                : range == CurrentRange.I400mA ? LbCalibResPass400mA : LbCalibResPass200mA;
-            Label lbFail = range == CurrentRange.I4A ? LbCalibResFail4A
-                : range == CurrentRange.I2A ? LbCalibResFail2A
-                : range == CurrentRange.I400mA ? LbCalibResFail400mA : LbCalibResFail200mA;
+            Border border = range == CurrentRange.I400mA ? BdCalibRes4A
+                : range == CurrentRange.I200mA ? BdCalibRes2A
+                : range == CurrentRange.I40mA ? BdCalibRes400mA : BdCalibRes200mA;
+            Label lbPass = range == CurrentRange.I400mA ? LbCalibResPass4A
+                : range == CurrentRange.I200mA ? LbCalibResPass2A
+                : range == CurrentRange.I40mA ? LbCalibResPass400mA : LbCalibResPass200mA;
+            Label lbFail = range == CurrentRange.I400mA ? LbCalibResFail4A
+                : range == CurrentRange.I200mA ? LbCalibResFail2A
+                : range == CurrentRange.I40mA ? LbCalibResFail400mA : LbCalibResFail200mA;
 
             border.Visibility = visibility;
             lbPass.Visibility = isPass ? Visibility.Visible : Visibility.Collapsed;
@@ -204,19 +204,19 @@ namespace MZ21_ADCTester.Page
 
             switch (_currRange)
             {
-                case CurrentRange.I4A:
+                case CurrentRange.I400mA:
                     _calibGain.VAC1GainFactor.Factor = (float)1.0;
                     _calibGain.IAC1GainFactor.Factor = (float)1.0;
                     break;
-                case CurrentRange.I2A:
+                case CurrentRange.I200mA:
                     _calibGain.VAC2GainFactor.Factor = (float)1.0;
                     _calibGain.IAC2GainFactor.Factor = (float)1.0;
                     break;
-                case CurrentRange.I400mA:
+                case CurrentRange.I40mA:
                     _calibGain.VAC3GainFactor.Factor = (float)1.0;
                     _calibGain.IAC3GainFactor.Factor = (float)1.0;
                     break;
-                case CurrentRange.I200mA:
+                case CurrentRange.I20mA:
                     _calibGain.VAC4GainFactor.Factor = (float)1.0;
                     _calibGain.IAC4GainFactor.Factor = (float)1.0;
                     break;
@@ -381,8 +381,8 @@ namespace MZ21_ADCTester.Page
                     || (i == 2 && ChkbRange400mA.IsChecked == true)
                     || (i == 3 && ChkbRange200mA.IsChecked == true))
                 {
-                    var cond = GetCond(i == 0 ? CurrentRange.I4A : i == 1 ? CurrentRange.I2A
-                        : i == 2 ? CurrentRange.I400mA : CurrentRange.I200mA);
+                    var cond = GetCond(i == 0 ? CurrentRange.I400mA : i == 1 ? CurrentRange.I200mA
+                        : i == 2 ? CurrentRange.I40mA : CurrentRange.I20mA);
                     if (cond == null)
                         return;
                     _conditions.Add(cond);
@@ -424,19 +424,19 @@ namespace MZ21_ADCTester.Page
 
             switch (range)
             {
-                case CurrentRange.I4A:
+                case CurrentRange.I400mA:
                     tbRefResist = TbRefResist4A;
                     tbInputL = TbInputL4A;
                     break;
-                case CurrentRange.I2A:
+                case CurrentRange.I200mA:
                     tbRefResist = TbRefResist2A;
                     tbInputL = TbInputL2A;
                     break;
-                case CurrentRange.I400mA:
+                case CurrentRange.I40mA:
                     tbRefResist = TbRefResist400mA;
                     tbInputL = TbInputL400mA;
                     break;
-                case CurrentRange.I200mA:
+                case CurrentRange.I20mA:
                     tbRefResist = TbRefResist200mA;
                     tbInputL = TbInputL200mA;
                     break;
@@ -958,19 +958,19 @@ namespace MZ21_ADCTester.Page
         {
             switch (_currRange)
             {
-                case CurrentRange.I4A:
+                case CurrentRange.I400mA:
                     _calibGain.VAC1GainFactor.Factor = (float)_calibResult.GainVac;
                     _calibGain.IAC1GainFactor.Factor = (float)_calibResult.GainIac;
                     break;
-                case CurrentRange.I2A:
+                case CurrentRange.I200mA:
                     _calibGain.VAC2GainFactor.Factor = (float)_calibResult.GainVac;
                     _calibGain.IAC2GainFactor.Factor = (float)_calibResult.GainIac;
                     break;
-                case CurrentRange.I400mA:
+                case CurrentRange.I40mA:
                     _calibGain.VAC3GainFactor.Factor = (float)_calibResult.GainVac;
                     _calibGain.IAC3GainFactor.Factor = (float)_calibResult.GainIac;
                     break;
-                case CurrentRange.I200mA:
+                case CurrentRange.I20mA:
                     _calibGain.VAC4GainFactor.Factor = (float)_calibResult.GainVac;
                     _calibGain.IAC4GainFactor.Factor = (float)_calibResult.GainIac;
                     break;

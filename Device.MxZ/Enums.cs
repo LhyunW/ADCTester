@@ -72,14 +72,14 @@ namespace Mintech.Device.MxZ
 
     public enum CurrentRange
     {
-        [Description("4A")]
-        I4A = 1,
-        [Description("2A")]
-        I2A = 2,
-        [Description("400㎃")]
-        I400mA = 3,
-        [Description("200㎃")]
-        I200mA = 4
+        [Description("400mA")]
+        I400mA = 1,
+        [Description("200mA")]
+        I200mA = 2,
+        [Description("40㎃")]
+        I40mA = 3,
+        [Description("20㎃")]
+        I20mA = 4
     }
 
     public enum FWUpdateMethod

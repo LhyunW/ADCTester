@@ -50,12 +50,18 @@ namespace MZ21_ADCTester.Page
 
         ObservableCollection<ListItemZData> _zDataListItems { get; set; }
         ObservableCollection<ListItemFreq> _freqListItems { get; set; }
-        List<double> _freqList = new List<double>() { 4000.0f, 3162.28f, 2154.43f, 1467.80f, 1000.00f,
-                                     681.29f,  464.16f,  316.23f,  215.44f,  146.78f,
-                                     100.00f,   68.13f,   46.42f,   31.62f,   21.54f,
-                                     14.68f,    10.00f,    6.81f,    4.64f,    3.16f,
-                                      2.15f,     1.47f,    1.00f,    0.68f,    0.46f,
-                                      0.32f,     0.22f,    0.15f,    0.10f };
+        //List<double> _freqList = new List<double>() { 4000.0f, 3162.28f, 2154.43f, 1467.80f, 1000.00f,
+        //                             681.29f,  464.16f,  316.23f,  215.44f,  146.78f,
+        //                             100.00f,   68.13f,   46.42f,   31.62f,   21.54f,
+        //                             14.68f,    10.00f,    6.81f,    4.64f,    3.16f,
+        //                              2.15f,     1.47f,    1.00f,    0.68f,    0.46f,
+        //                              0.32f,     0.22f,    0.15f,    0.10f };
+
+        List<double> _freqList = new List<double>() { 4000, 3162.2776601683795, 2154.4346900318847,1467.799267622069, 1000,
+            681.2920690579615,464.15888336127773,316.22776601683796,215.44346900318845,146.77992676220691,100,
+            68.12920690579611,46.4158883361278,31.622776601683793,21.544346900318832,14.677992676220699,10,
+            6.8129206905796131,4.6415888336127784,3.1622776601683795,2.1544346900318838,1.4677992676220695,1,
+            0.68129206905796125,0.46415888336127792,0.31622776601683794,0.21544346900318839,0.14677992676220694,0.1 };
 
         //var freqList = new float[] { 4000.0f, 3162.28f, 2154.43f, 1467.80f, 1000.00f,
         //                             681.29f,  464.16f,  316.23f,  215.44f,  146.78f,
@@ -140,15 +146,36 @@ namespace MZ21_ADCTester.Page
             InitializeComponent();
 
             SetAxixLimitDefault();
-            SetTBLimitsEnable(!(bool)CbAutoScale.IsChecked);
             BindEnumToComboBox(CbTestRange);
             var cnt = CbTestRange.Items.Count;
             if(cnt >= 4)
             {
-                CbTestRange.SelectedIndex = 3;
+                CbTestRange.SelectedIndex = Properties.Settings.Default.RangeSelectedIndex;
             }
+            TbBatteryTemp.Text = "" + Properties.Settings.Default.Temp;
+            TbTestStartDelay.Text = "" + Properties.Settings.Default.StartDelay;
 
             SelectedFreqIdx = -1;
+
+            var freqs = new List<double>();
+            try
+            {
+                var strFreqs = Properties.Settings.Default.Freqs.Split(',');
+                foreach(var strFreq in strFreqs)
+                {
+                    freqs.Add(double.Parse(strFreq));
+                }
+            }
+            catch(Exception ex)
+            {
+                Debug.WriteLine(ex.StackTrace);
+                Debug.WriteLine(ex.Message);
+            }
+
+            if(freqs.Count > 0)
+            {
+                _freqList = freqs;
+            }
             RefreshFreqList();
 
             _timer = new DispatcherTimer();                      //객체생성
@@ -195,7 +222,7 @@ namespace MZ21_ADCTester.Page
                 TbAuxVdc.Text = string.Format("{0:F6}", instData.VDCRMS);
                 TbAuxTemp.Text = string.Format("{0:F2}", instData.Temperature);
 
-                LbTestStepNum.Content = (status.TestLastFinStepIdx + 1) + "/" + status.TestStepCnt;
+                TbTestStepNum.Text = (status.TestLastFinStepIdx + 1) + "/" + status.TestStepCnt;
 
                 TbTestType.Text = Util.GetEnumDescription((TestType)tStat.Type);
 
@@ -250,19 +277,20 @@ namespace MZ21_ADCTester.Page
                         for (int i = 0; i <= _lastFinStepIdx; i++)
                         {
                             var stepRes = testRes.StepResult[i];
-                            var listItem = new ListItemZData(i + 1, testRes.StepResult[i]);
+                            var listItem = new ListItemZData(i + 1, testRes.StepResult[i], _battTemp);
                             _zDataListItems.Add(listItem);
                             zDatas.Add(new ZItem(stepRes.Frequency.Frequency, stepRes.ZReal, stepRes.ZImaginary));
                         }
                         zDatasList.Add(zDatas);
                         LvZData.ItemsSource = _zDataListItems;
+                        PnNyquistPlot.CurrPointIndex = _zDataListItems.Count - 1;
                         PnNyquistPlot.SetValues(zDatasList);
                     }
 
                     if (status.TestLastFinStepIdx + 1 == status.TestStepCnt)
                     {
-                        Util.WriteEisDataFile(_testResult, _mxzComm.HostName);
-                        Util.WriteMBTEisDataFile(_testResult, _mxzComm.HostName);
+                        //Util.WriteEisDataFile(_testResult, _mxzComm.HostName);
+                        Util.WriteMBTEisDataFile(_testResult, _mxzComm.HostName, _battTemp);
                         _isTesting = false;
 
                         BtnStartTest.Content = "START";
@@ -481,34 +509,6 @@ namespace MZ21_ADCTester.Page
 
         }
 
-        private void CbAutoScale_Click(object sender, RoutedEventArgs e)
-        {
-            bool isChecked = (bool)CbAutoScale.IsChecked;
-            //ChartVdc.AutoScale = isChecked;
-            SetTBLimitsEnable(!isChecked);
-        }
-
-        private void SetTBLimitsEnable(bool isEnable)
-        {
-            TbAxisLimitXMax.IsEnabled = isEnable;
-            TbAxisLimitXMin.IsEnabled = isEnable;
-            TbAxisLimitYMax.IsEnabled = isEnable;
-            TbAxisLimitYMin.IsEnabled = isEnable;
-            TbAxisLimitYMax2.IsEnabled = isEnable;
-            TbAxisLimitYMin2.IsEnabled = isEnable;
-        }
-
-        private void CbViewVAC_Click(object sender, RoutedEventArgs e)
-        {
-            bool isChecked = (bool)CbViewVAC.IsChecked;
-            //ChartVdc.IsVisibleVAC = isChecked;
-        }
-
-        private void CbViewIAC_Click(object sender, RoutedEventArgs e)
-        {
-            bool isChecked = (bool)CbViewIAC.IsChecked;
-        }
-
         private void SetAxixLimitDefault()
         {
             ApplyAxesLimit();
@@ -522,6 +522,7 @@ namespace MZ21_ADCTester.Page
         bool _isTesting;
         int _lastFinStepIdx;
         DispatcherTimer _timer;
+        double _battTemp;
         private void BtnStartTest_Click(object sender, RoutedEventArgs e)
         {
             float startDelay;
@@ -531,16 +532,30 @@ namespace MZ21_ADCTester.Page
                 return;
             }
 
+            if(startDelay < 0)
+            {
+                MessageBox.Show("Delay 값은 0보다 커야합니다.");
+                return;
+            }
+
+            if (!double.TryParse(TbBatteryTemp.Text, out _battTemp))
+            {
+                MessageBox.Show("올바른 Temp 값을 입력하세요.");
+                return;
+            }
+
             _zDataListItems?.Clear();
+            LvZData.ItemsSource = _zDataListItems;
+            PnNyquistPlot.Clear();
             _testResult = new TestResult();
 
             st_eis_test_procedure_condition cond = new st_eis_test_procedure_condition(0);
             cond.Type = 1;
             cond.EIS_Method = 1;
-            cond.Range = (byte)(CbTestRange.SelectedIndex == 0 ? CurrentRange.I4A
-                : CbTestRange.SelectedIndex == 1 ? CurrentRange.I2A
-                : CbTestRange.SelectedIndex == 2 ? CurrentRange.I400mA
-                : CurrentRange.I200mA);
+            cond.Range = (byte)(CbTestRange.SelectedIndex == 0 ? CurrentRange.I400mA
+                : CbTestRange.SelectedIndex == 1 ? CurrentRange.I200mA
+                : CbTestRange.SelectedIndex == 2 ? CurrentRange.I40mA
+                : CurrentRange.I20mA);
             cond.Test_Repeat = 1;
             cond.Start_Delay = startDelay;
             cond.Start_Freq = (float)_freqList.First();
@@ -557,9 +572,24 @@ namespace MZ21_ADCTester.Page
             }
 
             _mxzComm.WriteData(cond);
-
-            _isTesting = true;
             _lastFinStepIdx = -1;
+            _isTesting = true;
+
+            Properties.Settings.Default.Temp = _battTemp;
+            Properties.Settings.Default.RangeSelectedIndex = CbTestRange.SelectedIndex;
+            Properties.Settings.Default.StartDelay = startDelay;
+            var strFreqs = "";
+            foreach (var freq in _freqList)
+            {
+                if(strFreqs != "")
+                {
+                    strFreqs += ",";
+                }
+                strFreqs += freq;
+            }
+            Properties.Settings.Default.Freqs = strFreqs;
+            Properties.Settings.Default.Save();
+
             BtnStartTest.Content = "STOP";
         }
 

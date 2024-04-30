@@ -174,7 +174,7 @@
     <Compile Include="Window\ADCCalibWindow.xaml.cs">
       <DependentUpon>ADCCalibWindow.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Window\TestImpedanceWindow.xaml.cs">
+    <Compile Include="TestImpedanceWindow.xaml.cs">
       <DependentUpon>TestImpedanceWindow.xaml</DependentUpon>
     </Compile>
     <Page Include="Page\PageCalibration2.xaml">
@@ -283,7 +283,7 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Window\TestImpedanceWindow.xaml">
+    <Page Include="TestImpedanceWindow.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

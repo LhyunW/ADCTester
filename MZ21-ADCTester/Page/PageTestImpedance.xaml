@@ -34,56 +34,6 @@
                     </StackPanel>
                 </StackPanel>
             </GroupBox>
-            <GroupBox Header="그래프" Margin="10,0,0,0">
-                <StackPanel Orientation="Horizontal">
-                    <StackPanel>
-                        <CheckBox x:Name="CbAutoScale" Content="AutoScale" VerticalContentAlignment="Center" Click="CbAutoScale_Click"/>
-                        <CheckBox x:Name="CbViewVAC" Content="VAC" VerticalContentAlignment="Center" IsChecked="True" Click="CbViewVAC_Click"/>
-                        <CheckBox x:Name="CbViewIAC" Content="IAC" VerticalContentAlignment="Center" IsChecked="True" Click="CbViewIAC_Click"/>
-                    </StackPanel>
-                    <StackPanel Orientation="Horizontal" Margin="10,0,0,0" >
-                        <StackPanel>
-                            <StackPanel VerticalAlignment="Center">
-                                <StackPanel Orientation="Horizontal">
-                                    <StackPanel>
-                                        <Label Content="X Max"/>
-                                        <TextBox x:Name="TbAxisLimitXMax" Width="50" LostFocus="TbAxisLimit_LostFocus"/>
-                                    </StackPanel>
-                                </StackPanel>
-                            </StackPanel>
-                            <StackPanel VerticalAlignment="Center" >
-                                <Label Content="X Min"/>
-                                <TextBox x:Name="TbAxisLimitXMin" Width="50" HorizontalAlignment="Left" LostFocus="TbAxisLimit_LostFocus"/>
-                            </StackPanel>
-                        </StackPanel>
-                        <StackPanel Margin="5,0,0,0" VerticalAlignment="Center">
-                            <Button x:Name="BtnXMaxDoubling" Content="x2" Width="40" Click="BtnXMaxDoubling_Click" Margin="0,0,0,5" Height="30"/>
-                            <Button x:Name="BtnXMaxHalving" Content="x.5" Width="40" Click="BtnXMaxHalving_Click" Height="30"/>
-                        </StackPanel>
-                        <StackPanel>
-                            <StackPanel Margin="10,0,0,0" VerticalAlignment="Center">
-                                <Label Content="Y Max"/>
-                                <TextBox x:Name="TbAxisLimitYMax" Width="50" LostFocus="TbAxisLimit_LostFocus"/>
-                            </StackPanel>
-                            <StackPanel Margin="10,0,0,0" VerticalAlignment="Center">
-                                <Label Content="Y Min"/>
-                                <TextBox x:Name="TbAxisLimitYMin" Width="50" LostFocus="TbAxisLimit_LostFocus"/>
-                            </StackPanel>
-                        </StackPanel>
-                        <StackPanel>
-                            <StackPanel Margin="5,0,0,0" VerticalAlignment="Center">
-                                <Label Content="Y2 Max"/>
-                                <TextBox x:Name="TbAxisLimitYMax2" Width="50" LostFocus="TbAxisLimit_LostFocus"/>
-                            </StackPanel>
-                            <StackPanel Margin="5,0,0,0" VerticalAlignment="Center">
-                                <Label Content="Y2 Min"/>
-                                <TextBox x:Name="TbAxisLimitYMin2" Width="50" LostFocus="TbAxisLimit_LostFocus"/>
-                            </StackPanel>
-                        </StackPanel>
-                    </StackPanel>
-                    <Button x:Name="BtnDefaultLimits" Content="Default" Margin="5,0,0,0" Click="BtnAxixLimitsDefault_Click"/>
-                </StackPanel>
-            </GroupBox>
             <GroupBox Header="AUX" Margin="10,0,0,0">
                 <StackPanel Orientation="Horizontal">
                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
@@ -99,7 +49,7 @@
                 </StackPanel>
             </GroupBox>
         </StackPanel>
-        <Border Grid.Row="1" Grid.Column="1">
+        <Border Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2">
             <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition/>
@@ -134,12 +84,12 @@
                             <Panels:NyquistPlotPanel x:Name="PnNyquistPlot" IsAutoScale="True"/>
                         </Grid>
                     </TabItem>
-                    <TabItem Header="Bode">
+                    <TabItem Header="Bode" Visibility="Collapsed">
                         <Grid>
                             <Panels:WaveChart x:Name="ChartBorde" Grid.Row="0"  Grid.ColumnSpan="3" AxesChanged="ChartVdc1_AxesChanged"/>
                         </Grid>
                     </TabItem>
-                    <TabItem Header="Sample">
+                    <TabItem Header="Sample" Visibility="Collapsed">
                         <Grid>
                             <Grid.RowDefinitions>
                                 <RowDefinition Height="Auto"/>
@@ -233,13 +183,18 @@
                 </Grid.RowDefinitions>
                 <StackPanel>
                     <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
-                        <Label Content="Range" Width="60"/>
-                        <ComboBox x:Name="CbTestRange" Width="100"/>
-                        <CheckBox x:Name="ChkbTestRangeNext" VerticalAlignment="Center"/>
+                        <Label Content="Range" Width="70"/>
+                        <ComboBox x:Name="CbTestRange" Width="80"/>
+                        <CheckBox x:Name="ChkbTestRangeNext" VerticalAlignment="Center" Visibility="Collapsed"/>
                     </StackPanel>
                     <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
-                        <Label Content="Delay" Width="60"/>
-                        <TextBox x:Name="TbTestStartDelay" Width="100" Height="25" Text="18"/>
+                        <Label Content="Delay" Width="70"/>
+                        <TextBox x:Name="TbTestStartDelay" Width="80" Height="25" Text="18"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
+                        <Label Content="Batt Temp" Width="70"/>
+                        <TextBox x:Name="TbBatteryTemp" Width="80" Height="25" Text="25.5"/>
+                        <Label Content="℃"/>
                     </StackPanel>
                 </StackPanel>
                 <ListView x:Name="LvTestFreq" Grid.Row="1" Margin="0,10,0,0">
@@ -256,34 +211,32 @@
                 </StackPanel>
             </Grid>
         </GroupBox>
-        <GroupBox Margin="10,10,0,0" Grid.Row="1" Grid.Column="2" Header="파형 정보">
+        <GroupBox Margin="10,10,0,0" Grid.Row="1" Grid.Column="2" Header="파형 정보" Visibility="Collapsed">
             <Panels:PanelSignalInfo x:Name="PnSignalInfo"/>
         </GroupBox>
         <GroupBox Margin="10,10,0,0" Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2" Header="측정 상태">
-            <Grid>
-                <StackPanel Orientation="Horizontal">
-                    <StackPanel>
-                        <Label Content="State:"/>
-                        <TextBox x:Name="TbTestStat" Text="Ready" Width="70" IsReadOnly="True"/>
-                    </StackPanel>
-                    <StackPanel>
-                        <Label Content="Test"/>
-                        <TextBox x:Name="TbTestType" Text="Procedure" Width="70" IsReadOnly="True"/>
-                    </StackPanel>
-                    <StackPanel>
-                        <Label Content="Step:"/>
-                        <TextBox x:Name="TbTestStep" Text="Ready" Width="70" IsReadOnly="True"/>
-                    </StackPanel>
-                    <StackPanel>
-                        <Label Content="Error:"/>
-                        <TextBox x:Name="TbError" Text="None" Width="70" IsReadOnly="True"/>
-                    </StackPanel>
-                    <StackPanel Width="50" >
-                        <Label Content="Step"/>
-                        <Label x:Name="LbTestStepNum" Content="199/200"/>
-                    </StackPanel>
+            <StackPanel Orientation="Horizontal" Margin="5,0,0,0">
+                <StackPanel Margin="5,0,0,0">
+                    <Label Content="State:"/>
+                    <TextBox x:Name="TbTestStat" Text="Ready" Width="70" IsReadOnly="True"/>
                 </StackPanel>
-            </Grid>
+                <StackPanel Margin="5,0,0,0">
+                    <Label Content="Test"/>
+                    <TextBox x:Name="TbTestType" Text="Procedure" Width="70" IsReadOnly="True"/>
+                </StackPanel>
+                <StackPanel Margin="5,0,0,0">
+                    <Label Content="Step:"/>
+                    <TextBox x:Name="TbTestStep" Text="Ready" Width="70" IsReadOnly="True"/>
+                </StackPanel>
+                <StackPanel Margin="5,0,0,0">
+                    <Label Content="Error:"/>
+                    <TextBox x:Name="TbError" Text="None" Width="70" IsReadOnly="True"/>
+                </StackPanel>
+                <StackPanel Width="70" Margin="5,0,0,0" >
+                    <Label Content="Step"/>
+                    <TextBox x:Name="TbTestStepNum" Text="199/200" Width="70" IsReadOnly="True"/>
+                </StackPanel>
+            </StackPanel>
         </GroupBox>
     </Grid>
 </UserControl>

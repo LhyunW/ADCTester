@@ -94,5 +94,53 @@ namespace MZ21_ADCTester.Properties {
                 this["CalibTCPPort"] = value;
             }
         }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("25.5")]
+        public double Temp {
+            get {
+                return ((double)(this["Temp"]));
+            }
+            set {
+                this["Temp"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("0")]
+        public int RangeSelectedIndex {
+            get {
+                return ((int)(this["RangeSelectedIndex"]));
+            }
+            set {
+                this["RangeSelectedIndex"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("18")]
+        public double StartDelay {
+            get {
+                return ((double)(this["StartDelay"]));
+            }
+            set {
+                this["StartDelay"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute(@"4000,3162.2776601683795,2154.4346900318847,1467.799267622069,1000,681.2920690579615,464.15888336127773,316.22776601683796,215.44346900318845,146.77992676220691,100,68.12920690579611,46.4158883361278,31.622776601683793,21.544346900318832,14.677992676220699,10,6.8129206905796131,4.6415888336127784,3.1622776601683795,2.1544346900318838,1.4677992676220695,1,0.68129206905796125,0.46415888336127792,0.31622776601683794,0.21544346900318839,0.14677992676220694,0.1")]
+        public string Freqs {
+            get {
+                return ((string)(this["Freqs"]));
+            }
+            set {
+                this["Freqs"] = value;
+            }
+        }
     }
 }

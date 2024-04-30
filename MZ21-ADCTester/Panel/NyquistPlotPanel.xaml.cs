@@ -62,7 +62,7 @@ namespace MZ21_ADCTester.Panel
         private List<ScatterPlot> plots = new List<ScatterPlot>();
 
         private bool _isAutoScale;
-        private bool _isDrawLine;
+        private bool _isDrawLine = true;
         private int _currPointIndex;
         private int _currSeriesIndex;
         private int _moverSeriesIndex = -1;
@@ -78,8 +78,11 @@ namespace MZ21_ADCTester.Panel
             set
             {
                 _isAutoScale = value;
-                AxisAuto();
-                Plot.Refresh();
+                if (_isAutoScale)
+                {
+                    AxisAuto();
+                    Plot.Refresh();
+                }
             }
         }
 
@@ -115,6 +118,8 @@ namespace MZ21_ADCTester.Panel
             {
                 SetInitValues();
             }
+
+            IsAutoScale = true;
         }
 
         private void SetInitValues()
@@ -337,6 +342,11 @@ namespace MZ21_ADCTester.Panel
         private void CbAutoScale_Click(object sender, RoutedEventArgs e)
         {
             IsAutoScale = (bool)CbAutoScale.IsChecked;
+        }
+
+        private void CbLine_Click(object sender, RoutedEventArgs e)
+        {
+            IsDrawLine = (bool)CbLine.IsChecked;
         }
     }
 }
