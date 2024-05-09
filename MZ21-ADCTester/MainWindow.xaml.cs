@@ -54,9 +54,17 @@ namespace MZ21_ADCTester
             }
         }
 
-        private void BtnViewFile_Click(object sender, RoutedEventArgs e)
+        private void BtnAnalyzeImpedance_Click(object sender, RoutedEventArgs e)
         {
-
+            try
+            {
+                new AnalyzeImpedanceWindow().ShowDialog();
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine(ex.StackTrace);
+                Debug.WriteLine(ex.Message);
+            }
         }
 
         private void BtnCalibration_Click(object sender, RoutedEventArgs e)
@@ -82,6 +90,19 @@ namespace MZ21_ADCTester
             try
             {
                 new Calibration2Window().ShowDialog();
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine(ex.StackTrace);
+                Debug.WriteLine(ex.Message);
+            }
+        }
+
+        private void BtnAnalyzeError_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                //new AnalyzeErrorWindow().ShowDialog();
             }
             catch (Exception ex)
             {

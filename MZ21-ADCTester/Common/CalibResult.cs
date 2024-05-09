@@ -5,6 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.ComponentModel;
 
+using Mintech.EIS;
 using Mintech.Device.MxZ;
 using Mintech.Device.MxZ.Packets;
 namespace MZ21_ADCTester.Common
@@ -83,7 +84,7 @@ namespace MZ21_ADCTester.Common
         public double ResultThreshold;
         public int Repeat;
         public int CurrRepeat;
-        public List<ZItem> Reference;
+        public List<MZItem> Reference;
         public TestResult MeasureResult;
         public List<st_eis_test_procedure_result2> FiltMeasureResult;
         public double AvgVac;

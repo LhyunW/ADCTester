@@ -1,0 +1,101 @@
+﻿<UserControl xmlns:Panels="clr-namespace:MZ21_ADCTester.Panel" x:Class="MZ21_ADCTester.Page.PageAnalyzeImpedance"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:local="clr-namespace:MZ21_ADCTester.Page"
+             mc:Ignorable="d"
+             d:DesignHeight="800" d:DesignWidth="1200">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition />
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="190"/>
+            <ColumnDefinition />
+            <ColumnDefinition />
+        </Grid.ColumnDefinitions>
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition/>
+            </Grid.RowDefinitions>
+
+            <StackPanel Orientation="Horizontal">
+                <Button x:Name="BtnAddDataInfo" Content="열기" Height="25" VerticalAlignment="Top" Width="75" Click="BtnAddDataInfo_Click"/>
+                <!--<Button x:Name="BtnRemoveDataInfo" Content="제거" Height="30" VerticalAlignment="Top" Width="75" Click="BtnRemoveDataInfo_Click" Margin="5,0,0,0"/>-->
+            </StackPanel>
+            <ListView x:Name="LvDataInfos" Grid.Row="1" VerticalContentAlignment="Stretch" Margin="0" AlternationCount="1000" DockPanel.Dock="Bottom" SelectionChanged="LvDataInfos_SelectionChanged">
+                <ListView.View>
+                    <GridView>
+                        <GridViewColumn>
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <CheckBox x:Name="cbFileInfoSelect" Tag="{Binding ID}" IsChecked="{Binding IsChecked}"/>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                            <CheckBox x:Name="cbFileInfosSelectAll" HorizontalAlignment="Center" VerticalAlignment="Center" IsThreeState="False" Checked="CbFileInfosSelectAll_Checked" Unchecked="CbFileInfosSelectAll_Unchecked"/>
+                        </GridViewColumn>
+                        <!--<GridViewColumn Header="No" Width="30" DisplayMemberBinding="{Binding (ItemsControl.AlternationIndex), RelativeSource={RelativeSource AncestorType={x:Type ListViewItem}}}" />-->
+                        <!--<GridViewColumn Header="Name" DisplayMemberBinding="{Binding Name}" Width="70" />-->
+                        <GridViewColumn Header="Name" DisplayMemberBinding="{Binding FileName}" Width="200" />
+                    </GridView>
+                </ListView.View>
+            </ListView>
+        </Grid>
+        <TabControl Grid.Column="1" Margin="10,0,0,0">
+            <TabItem Header="Nyquist">
+                <Grid>
+                    <Panels:NyquistPlotFilePanel  x:Name="PnNyquistPlot" IsAutoScale="True" PointClick="PnNyquistPlot_PointClick"/>
+                </Grid>
+            </TabItem>
+            <TabItem Header="Data">
+                <Grid>
+                    <ListView x:Name="LvZData" SelectionChanged="LvZData_SelectionChanged">
+                        <ListView.View>
+                            <GridView>
+                                <GridViewColumn DisplayMemberBinding="{Binding No}" Header="No." />
+                                <GridViewColumn DisplayMemberBinding="{Binding Frequency }" Header="Freq(Hz)" />
+                                <GridViewColumn DisplayMemberBinding="{Binding ZRealmOhm }" Header="Z_Re(mΩ)" />
+                                <GridViewColumn DisplayMemberBinding="{Binding ZImagenarymOhm }" Header="Z_Img(mΩ)" />
+                                <GridViewColumn DisplayMemberBinding="{Binding ZMagnitudemOhm }" Header="Z_Mag(mΩ)" />
+                                <GridViewColumn DisplayMemberBinding="{Binding ZPhaseInDegree }" Header="Z_Phase(°)" />
+                                <GridViewColumn DisplayMemberBinding="{Binding VDC }" Header="VDC(V)" />
+                                <GridViewColumn DisplayMemberBinding="{Binding Temp }" Header="Temp(℃)" />
+                                <GridViewColumn DisplayMemberBinding="{Binding DuringTime }" Header="Time(ms)" />
+                            </GridView>
+                        </ListView.View>
+                    </ListView>
+                </Grid>
+            </TabItem>
+        </TabControl>
+
+        <TabControl Grid.Column="2" Margin="10,0,0,0">
+            <TabItem Header="Sample">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <Panels:PanelSignalPlot x:Name="PnSignalPlot"/>
+                    <GroupBox Margin="10,0,0,0" Grid.Column="1" Header="파형 정보">
+                        <Panels:PanelSignalInfo x:Name="PnSignalInfo"/>
+                    </GroupBox>
+                </Grid>
+            </TabItem>
+            <!--<TabItem Header="Bode">
+                <Grid>
+                    <Panels:WaveChart x:Name="ChartBorde" Grid.Row="0"  Grid.ColumnSpan="3" AxesChanged="ChartVdc1_AxesChanged"/>
+                </Grid>
+            </TabItem>
+            <TabItem Header="V.I">
+                <Grid>
+                    <Panels:WaveChartWithControl x:Name="ChartVI"/>
+                </Grid>
+            </TabItem>-->
+        </TabControl>
+        <Grid Grid.Column="2">
+
+        </Grid>
+    </Grid>
+</UserControl>

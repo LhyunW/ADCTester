@@ -7,7 +7,7 @@ using System.Numerics;
 
 using Mintech.Primer;
 
-namespace MZ21_ADCTester
+namespace MZ21_ADCTester.EIS
 {
     class SignalInfo2
     {

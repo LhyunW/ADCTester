@@ -83,13 +83,24 @@
       <SubType>Designer</SubType>
     </ApplicationDefinition>
     <Compile Include="Common\CalibResult.cs" />
+    <Compile Include="EIS\Common.cs" />
+    <Compile Include="Common\DataParser.cs" />
     <Compile Include="Common\Util.cs" />
     <Compile Include="Common\ViewModels.cs" />
+    <Compile Include="EIS\SampleData.cs" />
+    <Compile Include="EIS\SignalInfo.cs" />
+    <Compile Include="EIS\SignalInfo2.cs" />
     <Compile Include="Page\PageCalibration2.xaml.cs">
       <DependentUpon>PageCalibration2.xaml</DependentUpon>
     </Compile>
     <Compile Include="Page\PageCalibration.xaml.cs">
       <DependentUpon>PageCalibration.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Panel\NyquistPlotFilePanel.xaml.cs">
+      <DependentUpon>NyquistPlotFilePanel.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Panel\PanelSignalPlot.xaml.cs">
+      <DependentUpon>PanelSignalPlot.xaml</DependentUpon>
     </Compile>
     <Compile Include="Panel\SignalInfoChart.xaml.cs">
       <DependentUpon>SignalInfoChart.xaml</DependentUpon>
@@ -117,6 +128,12 @@
       <DependentUpon>Calibration2.settings</DependentUpon>
     </Compile>
     <Compile Include="Settings.cs" />
+    <Compile Include="Window\AnalyzeErrorWindow.xaml.cs">
+      <DependentUpon>AnalyzeErrorWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Window\AnalyzeImpedanceWindow.xaml.cs">
+      <DependentUpon>AnalyzeImpedanceWindow.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Window\Calibration2Window.xaml.cs">
       <DependentUpon>Calibration2Window.xaml</DependentUpon>
     </Compile>
@@ -130,8 +147,8 @@
     <Compile Include="Window\CalibrationFactorWindow.xaml.cs">
       <DependentUpon>CalibrationFactorWindow.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Page\PageViewFile.xaml.cs">
-      <DependentUpon>PageViewFile.xaml</DependentUpon>
+    <Compile Include="Page\PageAnalyzeImpedance.xaml.cs">
+      <DependentUpon>PageAnalyzeImpedance.xaml</DependentUpon>
     </Compile>
     <Compile Include="Panel\NyquistPlotPanel.xaml.cs">
       <DependentUpon>NyquistPlotPanel.xaml</DependentUpon>
@@ -185,6 +202,14 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
+    <Page Include="Panel\NyquistPlotFilePanel.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Panel\PanelSignalPlot.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="Panel\SignalInfoChart.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
@@ -204,6 +229,14 @@
     <Page Include="Panel\NyquistPlotPanel2.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Window\AnalyzeErrorWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Window\AnalyzeImpedanceWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="Window\Calibration2Window.xaml">
       <Generator>MSBuild:Compile</Generator>
@@ -247,7 +280,7 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Page\PageViewFile.xaml">
+    <Page Include="Page\PageAnalyzeImpedance.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

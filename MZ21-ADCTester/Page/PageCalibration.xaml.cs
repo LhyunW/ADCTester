@@ -20,6 +20,7 @@ using System.IO;
 using MathNet.Numerics;
 using MathNet.Numerics.LinearAlgebra;
 
+using Mintech.EIS;
 using Mintech.Device;
 using Mintech.Device.MxZ;
 using Mintech.Device.MxZ.Packets;
@@ -48,7 +49,7 @@ namespace MZ21_ADCTester.Page
         double _calibResultThreashold;
         string _ipAddress;
 
-        List<ZItem> _loadedReference;
+        List<MZItem> _loadedReference;
         st_calib_ac_adc_data _calibGain;
         st_calib_eis_data _calibEis;
 
@@ -292,10 +293,10 @@ namespace MZ21_ADCTester.Page
             }
             else
             {
-                var reference = new List<ZItem>();
+                var reference = new List<MZItem>();
                 for (int i = 0; i < _measureFreq.Count; i++)
                 {
-                    reference.Add(new ZItem(_measureFreq[i], _resist, 0));
+                    reference.Add(new MZItem(_measureFreq[i], _resist, 0));
                 }
 
                 _calibResult.Reference = reference;
@@ -565,16 +566,16 @@ namespace MZ21_ADCTester.Page
             LvFactorApplied.ItemsSource = null;
         }
 
-        public List<List<ZItem>> Convert(List<List<DisplayZItem>> zDatasList)
+        public List<List<MZItem>> Convert(List<List<DisplayZItem>> zDatasList)
         {
-            var listList = new List<List<ZItem>>();
+            var listList = new List<List<MZItem>>();
 
             foreach (var zDatas in zDatasList)
             {
-                var list = new List<ZItem>();
+                var list = new List<MZItem>();
                 foreach (var zItem in zDatas)
                 {
-                    list.Add(((ZItem)zItem));
+                    list.Add(((MZItem)zItem));
                 }
                 listList.Add(list);
             }
@@ -639,8 +640,8 @@ namespace MZ21_ADCTester.Page
 
                             _calibResult.Factor1 = Util.SolveLinearEquations(zDatas, _calibResult.Reference);
 
-                            var rReal = new List<ZItem>();
-                            var iReal = new List<ZItem>();
+                            var rReal = new List<MZItem>();
+                            var iReal = new List<MZItem>();
                             for (int i = 0; i < _calibResult.Reference.Count; i++)
                             {
                                 var refer = _calibResult.Reference[i];
@@ -651,8 +652,8 @@ namespace MZ21_ADCTester.Page
                                 {
                                     _calibResult.IsPass = false;
                                 }
-                                rReal.Add(new ZItem(refer.Frequency, real.ZReal, refer.Imaginary));
-                                iReal.Add(new ZItem(refer.Frequency, refer.Real, real.ZImaginary));
+                                rReal.Add(new MZItem(refer.Frequency, real.ZReal, refer.Imaginary));
+                                iReal.Add(new MZItem(refer.Frequency, refer.Real, real.ZImaginary));
                             }
 
                             _calibResult.Factor2 = Util.SolveLinearEquations(rReal, _calibResult.Reference);
@@ -922,7 +923,7 @@ namespace MZ21_ADCTester.Page
             _mxzComm.WriteData(manufac);
         }
 
-        private void SendStart(CurrentRange range, List<ZItem> freqs)
+        private void SendStart(CurrentRange range, List<MZItem> freqs)
         {
             var f = new List<float>();
             foreach (var freq in freqs)

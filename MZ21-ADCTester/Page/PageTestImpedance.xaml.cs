@@ -18,9 +18,11 @@ using System.Diagnostics;
 using System.Windows.Threading;
 using System.Threading;
 
+using Mintech.EIS;
 using Mintech.Device;
 using Mintech.Device.MxZ;
 using Mintech.Device.MxZ.Packets;
+using SampleData = Mintech.EIS.SampleData;
 
 using MZ21_ADCTester.Common;
 using MZ21_ADCTester.ViewModel;
@@ -50,12 +52,18 @@ namespace MZ21_ADCTester.Page
 
         ObservableCollection<ListItemZData> _zDataListItems { get; set; }
         ObservableCollection<ListItemFreq> _freqListItems { get; set; }
-        List<double> _freqList = new List<double>() { 4000.0f, 3162.28f, 2154.43f, 1467.80f, 1000.00f,
-                                     681.29f,  464.16f,  316.23f,  215.44f,  146.78f,
-                                     100.00f,   68.13f,   46.42f,   31.62f,   21.54f,
-                                     14.68f,    10.00f,    6.81f,    4.64f,    3.16f,
-                                      2.15f,     1.47f,    1.00f,    0.68f,    0.46f,
-                                      0.32f,     0.22f,    0.15f,    0.10f };
+        List<double> _freqList = new List<double>() { 4000, 3162.2776601683795, 2154.4346900318847,1467.799267622069, 1000,
+            681.2920690579615,464.15888336127773,316.22776601683796,215.44346900318845,146.77992676220691,100,
+            68.12920690579611,46.4158883361278,31.622776601683793,21.544346900318832,14.677992676220699,10,
+            6.8129206905796131,4.6415888336127784,3.1622776601683795,2.1544346900318838,1.4677992676220695,1,
+            0.68129206905796125,0.46415888336127792,0.31622776601683794,0.21544346900318839,0.14677992676220694,0.1 };
+
+        //List<double> _freqList = new List<double>() { 4000.0f, 3162.28f, 2154.43f, 1467.80f, 1000.00f,
+        //                             681.29f,  464.16f,  316.23f,  215.44f,  146.78f,
+        //                             100.00f,   68.13f,   46.42f,   31.62f,   21.54f,
+        //                             14.68f,    10.00f,    6.81f,    4.64f,    3.16f,
+        //                              2.15f,     1.47f,    1.00f,    0.68f,    0.46f,
+        //                              0.32f,     0.22f,    0.15f,    0.10f };
 
         //var freqList = new float[] { 4000.0f, 3162.28f, 2154.43f, 1467.80f, 1000.00f,
         //                             681.29f,  464.16f,  316.23f,  215.44f,  146.78f,
@@ -245,14 +253,14 @@ namespace MZ21_ADCTester.Page
                         _lastFinStepIdx = testRes.FinStepIdx;
 
                         _zDataListItems?.Clear();
-                        var zDatasList = new List<List<ZItem>>();
-                        var zDatas = new List<ZItem>();
+                        var zDatasList = new List<List<MZItem>>();
+                        var zDatas = new List<MZItem>();
                         for (int i = 0; i <= _lastFinStepIdx; i++)
                         {
                             var stepRes = testRes.StepResult[i];
                             var listItem = new ListItemZData(i + 1, testRes.StepResult[i]);
                             _zDataListItems.Add(listItem);
-                            zDatas.Add(new ZItem(stepRes.Frequency.Frequency, stepRes.ZReal, stepRes.ZImaginary));
+                            zDatas.Add(new MZItem(stepRes.Frequency.Frequency, stepRes.ZReal, stepRes.ZImaginary));
                         }
                         zDatasList.Add(zDatas);
                         LvZData.ItemsSource = _zDataListItems;

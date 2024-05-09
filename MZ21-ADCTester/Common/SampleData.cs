@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 using Mintech.Device;
 
-namespace MZ21_ADCTester
+namespace MZ21_ADCTester.EIS
 {
     public class SampleData
     {

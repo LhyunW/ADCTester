@@ -8,7 +8,7 @@ using MathNet.Numerics;
 using MathNet.Numerics.IntegralTransforms;
 
 using Mintech.Primer;
-namespace MZ21_ADCTester
+namespace MZ21_ADCTester.EIS
 {
     class SignalInfo
     {

@@ -15,6 +15,7 @@ using System.Windows.Shapes;
 using ScottPlot;
 using ScottPlot.Plottable;
 
+using SampleData = Mintech.EIS.SampleData;
 namespace MZ21_ADCTester.Panel
 {
     /// <summary>

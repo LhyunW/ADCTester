@@ -22,10 +22,11 @@ using ScottPlot;
 using MathNet.Numerics.LinearAlgebra;
 using MathNet.Numerics;
 
+using Mintech.EIS;
 using Mintech.Device;
 using Mintech.Device.MxZ;
 using Mintech.Device.MxZ.Packets;
-
+using SampleData = Mintech.EIS.SampleData;
 namespace MZ21_ADCTester
 {
     /// <summary>

@@ -18,8 +18,10 @@ using System.Diagnostics;
 using System.Windows.Threading;
 using System.ComponentModel;
 
-using ScottPlot;
+using Mintech.EIS;
 using Mintech.Device;
+using SampleData = Mintech.EIS.SampleData;
+
 using MathNet.Numerics.LinearAlgebra;
 using MathNet.Numerics;
 namespace MZ21_ADCTester

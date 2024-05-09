@@ -19,6 +19,7 @@ using System.Data;
 using ScottPlot;
 using ScottPlot.Plottable;
 
+using Mintech.EIS;
 using MZ21_ADCTester.Common;
 namespace MZ21_ADCTester.Panel
 {
@@ -30,7 +31,7 @@ namespace MZ21_ADCTester.Panel
         [Description("그래프의 데이터 포인트 클릭시 발생합니다."), Category("작업")]
         public event EventHandler PointClick;
 
-        public List<List<ZItem>> _zDatas = new List<List<ZItem>>();
+        public List<List<MZItem>> _zDatas = new List<List<MZItem>>();
 
         public const int MaxPointLen = 10000;
 
@@ -125,18 +126,18 @@ namespace MZ21_ADCTester.Panel
 
         private void SetInitValues()
         {
-            var initZDatas = new List<ZItem>();
-            var initZDatas2 = new List<ZItem>();
-            var initZDatas3 = new List<ZItem>();
+            var initZDatas = new List<MZItem>();
+            var initZDatas2 = new List<MZItem>();
+            var initZDatas3 = new List<MZItem>();
 
             for (int i = 0; i < _initReals.Length; i++)
             {
-                initZDatas.Add(new ZItem(_initFreqs[i], _initReals[i], _initImgs[i]));
-                initZDatas2.Add(new ZItem(_initFreqs[i], _initReals[i] / 10, _initImgs[i] / 10));
-                initZDatas3.Add(new ZItem(_initFreqs[i], _initReals[i] - 3, _initImgs[i] - 3));
+                initZDatas.Add(new MZItem(_initFreqs[i], _initReals[i], _initImgs[i]));
+                initZDatas2.Add(new MZItem(_initFreqs[i], _initReals[i] / 10, _initImgs[i] / 10));
+                initZDatas3.Add(new MZItem(_initFreqs[i], _initReals[i] - 3, _initImgs[i] - 3));
             }
 
-            var zDatas = new List<List<ZItem>>();
+            var zDatas = new List<List<MZItem>>();
             zDatas.Add(initZDatas);
             zDatas.Add(initZDatas2);
             zDatas.Add(initZDatas3);
@@ -215,7 +216,7 @@ namespace MZ21_ADCTester.Panel
             Plot.Refresh();
         }
 
-        public void SetValues(List<List<ZItem>> zDatas)
+        public void SetValues(List<List<MZItem>> zDatas)
         {
             if (zDatas == null || zDatas.Count == 0)
             {

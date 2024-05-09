@@ -21,6 +21,8 @@ using Mintech.Device;
 using Mintech.Device.MxZ;
 using Mintech.Device.MxZ.Packets;
 
+using Mintech.EIS;
+
 using MZ21_ADCTester.Common;
 using MZ21_ADCTester.Panel;
 
@@ -42,9 +44,9 @@ namespace MZ21_ADCTester.Page
             public CurrentRange Range;
             public double Resistance;
             public double Inductance;
-            public List<ZItem> Reference;
+            public List<MZItem> Reference;
 
-            public CalibCondition(CurrentRange range, double resist, double induct, List<ZItem> reference)
+            public CalibCondition(CurrentRange range, double resist, double induct, List<MZItem> reference)
             {
                 Range = range;
                 Resistance = resist;
@@ -91,7 +93,7 @@ namespace MZ21_ADCTester.Page
         double _resist;
         double _induct;
         CurrentRange _currRange = CurrentRange.I4A;
-        List<ZItem> _reference;
+        List<MZItem> _reference;
 
         CalibMode _calibMode = CalibMode.GainOnlyLApply;
         CalibState _calibState = CalibState.None;
@@ -454,10 +456,10 @@ namespace MZ21_ADCTester.Page
                 return null;
             }
 
-            var reference = new List<ZItem>();
+            var reference = new List<MZItem>();
             for (int i = 0; i < _checkFreq.Count; i++)
             {
-                reference.Add(new ZItem(_checkFreq[i], resist, 0));
+                reference.Add(new MZItem(_checkFreq[i], resist, 0));
             }
 
             return new CalibCondition(range, resist, induct, reference);
@@ -608,7 +610,7 @@ namespace MZ21_ADCTester.Page
                     {
                         PnNyquistPlot.CurrSeriesIndex = 0;
                         PnNyquistPlot.CurrPointIndex = zDatasList[0].Count - 1;
-                        PnNyquistPlot.SetValues(Convert(zDatasList));
+                        PnNyquistPlot.SetValues(Util.Convert(zDatasList));
                     }
 
                     if (zDatasListFitted.Count > 0)
@@ -623,7 +625,7 @@ namespace MZ21_ADCTester.Page
                             PnNyquistPlotFitted.CurrSeriesIndex = -1;
                         }
 
-                        PnNyquistPlotFitted.SetValues(Convert(zDatasListFitted));
+                        PnNyquistPlotFitted.SetValues(Util.Convert(zDatasListFitted));
                     }
                 }
             }
@@ -641,22 +643,6 @@ namespace MZ21_ADCTester.Page
             LvGainFilt.ItemsSource = null;
             LvGainApplied.ItemsSource = null;
             LvFactorApplied.ItemsSource = null;
-        }
-
-        public List<List<ZItem>> Convert(List<List<DisplayZItem>> zDatasList)
-        {
-            var listList = new List<List<ZItem>>();
-
-            foreach (var zDatas in zDatasList)
-            {
-                var list = new List<ZItem>();
-                foreach (var zItem in zDatas)
-                {
-                    list.Add(((ZItem)zItem));
-                }
-                listList.Add(list);
-            }
-            return listList;
         }
 
         int _repeat = 1;
@@ -732,8 +718,8 @@ namespace MZ21_ADCTester.Page
 
                             _calibResult.Factor1 = Util.SolveLinearEquations(zDatas, _calibResult.Reference);
 
-                            var rReal = new List<ZItem>();
-                            var iReal = new List<ZItem>();
+                            var rReal = new List<MZItem>();
+                            var iReal = new List<MZItem>();
                             for (int i = 0; i < _calibResult.Reference.Count; i++)
                             {
                                 var refer = _calibResult.Reference[i];
@@ -744,8 +730,8 @@ namespace MZ21_ADCTester.Page
                                 {
                                     _calibResult.IsPass = false;
                                 }
-                                rReal.Add(new ZItem(refer.Frequency, real.ZReal, refer.Imaginary));
-                                iReal.Add(new ZItem(refer.Frequency, refer.Real, real.ZImaginary));
+                                rReal.Add(new MZItem(refer.Frequency, real.ZReal, refer.Imaginary));
+                                iReal.Add(new MZItem(refer.Frequency, refer.Real, real.ZImaginary));
                             }
 
                             _calibResult.Factor2 = Util.SolveLinearEquations(rReal, _calibResult.Reference);
@@ -1016,7 +1002,7 @@ namespace MZ21_ADCTester.Page
             _mxzComm.WriteData(manufac);
         }
 
-        private void SendStart(CurrentRange range, List<ZItem> freqs)
+        private void SendStart(CurrentRange range, List<MZItem> freqs)
         {
             var f = new List<float>();
             foreach (var freq in freqs)

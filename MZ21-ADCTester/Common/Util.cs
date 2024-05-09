@@ -10,14 +10,52 @@ using System.Diagnostics;
 
 using MathNet.Numerics.LinearAlgebra;
 
+using Mintech.EIS;
 using Mintech.Device;
+using Mintech.Device.MBT;
 using Mintech.Device.MxZ;
 using Mintech.Device.MxZ.Packets;
+
+using MZ21_ADCTester.ViewModel;
+
 using Complex = System.Numerics.Complex;
 namespace MZ21_ADCTester.Common
 {
     class Util
     {
+        public static List<List<MZItem>> Convert(List<List<DisplayZItem>> zDatasList)
+        {
+            var listList = new List<List<MZItem>>();
+
+            foreach (var zDatas in zDatasList)
+            {
+                listList.Add(Convert(zDatas));
+            }
+            return listList;
+        }
+
+        public static List<MZItem> Convert(List<DisplayZItem> zDatas)
+        {
+            var list = new List<MZItem>();
+            foreach (var zItem in zDatas)
+            {
+                list.Add(((MZItem)zItem));
+            }
+            return list;
+        }
+
+        public static List<ListItemZData2> Convert(List<MBTZItem> zItems)
+        {
+            var list = new List<ListItemZData2>();
+            for (int i = 0; i < zItems.Count; i++)
+            {
+                var zItem = zItems[i];
+                list.Add((new ListItemZData2(i + 1, zItem)));
+            }
+            return list;
+        }
+
+
         // Enum 멤버의 Description 어트리뷰트 값을 가져오는 함수
         public static string GetEnumDescription(Enum value)
         {
@@ -26,9 +64,9 @@ namespace MZ21_ADCTester.Common
             return attribute == null ? value.ToString() : attribute.Description;
         }
 
-        public static List<ZItem> Parse3LineData(string filePath)
+        public static List<MZItem> Parse3LineData(string filePath)
         {
-            var res = new List<ZItem>();
+            var res = new List<MZItem>();
 
             StreamReader sr;
             try
@@ -66,7 +104,7 @@ namespace MZ21_ADCTester.Common
                     continue;
                 }
 
-                res.Add(new ZItem(freq, real, img));
+                res.Add(new MZItem(freq, real, img));
             }
 
             if (res.Count == 0)
@@ -90,26 +128,26 @@ namespace MZ21_ADCTester.Common
 
         public static CalibCoefficient SolveLinearEquations(List<st_eis_test_procedure_result2> zDatas, double trueR)
         {
-            var reference = new List<ZItem>();
+            var reference = new List<MZItem>();
             for (int i = 0; i < zDatas.Count(); i++)
             {
-                reference.Add(new ZItem(zDatas[i].Frequency.Frequency, trueR, 0));
+                reference.Add(new MZItem(zDatas[i].Frequency.Frequency, trueR, 0));
             }
 
             return SolveLinearEquations(zDatas, reference);
         }
 
-        public static CalibCoefficient SolveLinearEquations(List<st_eis_test_procedure_result2> zDatas, List<ZItem> reference)
+        public static CalibCoefficient SolveLinearEquations(List<st_eis_test_procedure_result2> zDatas, List<MZItem> reference)
         {
-            var reals = new List<ZItem>();
+            var reals = new List<MZItem>();
             for (int i = 0; i < zDatas.Count(); i++)
             {
-                reals.Add(new ZItem(zDatas[i].Frequency.Frequency, zDatas[i].ZReal, zDatas[i].ZImaginary));
+                reals.Add(new MZItem(zDatas[i].Frequency.Frequency, zDatas[i].ZReal, zDatas[i].ZImaginary));
             }
             return SolveLinearEquations(reals, reference);
         }
 
-        public static CalibCoefficient SolveLinearEquations(List<ZItem> zDatas, List<ZItem> reference)
+        public static CalibCoefficient SolveLinearEquations(List<MZItem> zDatas, List<MZItem> reference)
         {
             var count = zDatas.Count();
             // Ztrue = Rtrue = Zmeas * (1 + j*1/f*N1 + j*f*N2 + f*f*N3) / (1 + j*1/f*D1 + j*f*D2 + f*f*D3)
@@ -247,7 +285,7 @@ namespace MZ21_ADCTester.Common
             StreamWriter file;
             try
             {
-                file = new StreamWriter(filePath, false);
+                file = new StreamWriter(filePath, false, Encoding.UTF8);
             }
             catch (Exception e)
             {
@@ -314,7 +352,7 @@ namespace MZ21_ADCTester.Common
             StreamWriter file;
             try
             {
-                file = new StreamWriter(filePath, false);
+                file = new StreamWriter(filePath, false, Encoding.UTF8);
             }
             catch (Exception e)
             {
@@ -340,7 +378,7 @@ namespace MZ21_ADCTester.Common
             file.WriteLine(",{0},0,{1},None,", Util.GetRange(tRes.StTestResult.Range), tRes.StTestResult.StartDelay);
             file.WriteLine("");
             file.WriteLine("Measurement Result,");
-            file.WriteLine(",No.,Time(s),Freq(Hz),Z_re(mOhm),Z_im(mOhm),Z_mag(mOhm),Z_phase(degree),Vdc(V),Temp(C),");
+            file.WriteLine(",No.,Time(s),Freq(Hz),Z_re(mΩ),Z_im(mΩ),Z_mag(mΩ),Z_phase(°),Vdc(V),Temp(℃),");
 
             //데이터 출력부
             for (int i = 0; i < tRes.StTestResult.StepCount; i++)
@@ -364,7 +402,7 @@ namespace MZ21_ADCTester.Common
 
             file.WriteLine("");
             file.WriteLine("Values of Circuit Elements,");
-            file.WriteLine(",Rs[mOhm],Rct[mOhm],Cdl[F],Approximation Start,Approximation End,");
+            file.WriteLine(",Rs[mΩ],Rct[mΩ],Cdl[F],Approximation Start,Approximation End,");
             file.WriteLine(",{0:G6},{1:G6},{2:G6},{3},{4},", 0, 0, 0, 0, 0);
             //file.WriteLine(",{0:G6},{1:G6},{2:G6},{3},{4},", auto_result[0] * 1000, auto_result[1] * 1000, auto_result[2] / 1000, (start_index + 1), end_index + 1);
 
@@ -406,6 +444,44 @@ namespace MZ21_ADCTester.Common
             //        }
             //    }
             //}
+
+            var stTRes = tRes.StTestResult;
+
+            var stepResult = stTRes.StepResult;
+            var currentRange = stTRes.Range == 1 ? 4
+                : stTRes.Range == 2 ? 2
+                : stTRes.Range == 3 ? 0.4 : 0.2;
+            file.WriteLine("SampleRawData");
+            for (int i = 0; i < stTRes.StepCount; i++)
+            {
+                var stepResItem = stepResult[i];
+                var freq = stepResItem.Frequency.Frequency;
+                var cycles = stepResItem.SamplingNumber / stepResItem.SamplingCount;
+                var samplingRate = freq * stepResItem.SamplingCount;
+
+                file.Write(0.0 + ","); // AuxTemperature
+                file.Write(stepResItem.VDCRms + ","); // AuxVoltage
+                file.Write(currentRange + ","); //CurrentRange
+                file.Write(cycles + ",");
+                file.Write(freq + ",");
+                file.Write(stepResItem.ZReal + ",");
+                file.Write(stepResItem.ZImaginary + ",");
+                file.Write(samplingRate + ",");
+                file.Write(stepResItem.StepDuration + ","); // Time
+
+                var tResItems = tRes.RawData[i];
+                foreach (VDCItem item in tResItems)
+                {
+                    file.Write(item.I + ",");
+                }
+                foreach (VDCItem item in tResItems)
+                {
+                    file.Write(item.V + ",");
+                }
+                file.WriteLine();
+            }
+
+            file.WriteLine();
 
             //데이터 출력끝
 

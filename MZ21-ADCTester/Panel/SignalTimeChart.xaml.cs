@@ -5,6 +5,8 @@ using System.Collections.Generic;
 using ScottPlot;
 using ScottPlot.Plottable;
 
+using Mintech.EIS;
+using SampleData = Mintech.EIS.SampleData;
 namespace MZ21_ADCTester.Panel
 {
     /// <summary>
@@ -144,18 +146,18 @@ namespace MZ21_ADCTester.Panel
 
         private void SetInitValues()
         {
-            //var initZDatas = new List<ZItem>();
-            //var initZDatas2 = new List<ZItem>();
-            //var initZDatas3 = new List<ZItem>();
+            //var initZDatas = new List<MZItem>();
+            //var initZDatas2 = new List<MZItem>();
+            //var initZDatas3 = new List<MZItem>();
 
             //for (int i = 0; i < _initReals.Length; i++)
             //{
-            //    initZDatas.Add(new ZItem(_initFreqs[i], _initReals[i], _initImgs[i]));
-            //    initZDatas2.Add(new ZItem(_initFreqs[i], _initReals[i] / 10, _initImgs[i] / 10));
-            //    initZDatas3.Add(new ZItem(_initFreqs[i], _initReals[i] - 3, _initImgs[i] - 3));
+            //    initZDatas.Add(new MZItem(_initFreqs[i], _initReals[i], _initImgs[i]));
+            //    initZDatas2.Add(new MZItem(_initFreqs[i], _initReals[i] / 10, _initImgs[i] / 10));
+            //    initZDatas3.Add(new MZItem(_initFreqs[i], _initReals[i] - 3, _initImgs[i] - 3));
             //}
 
-            //var zDatas = new List<List<ZItem>>();
+            //var zDatas = new List<List<MZItem>>();
             //zDatas.Add(initZDatas);
             //zDatas.Add(initZDatas2);
             //zDatas.Add(initZDatas3);

@@ -5,6 +5,8 @@ using System.Collections.Generic;
 using ScottPlot;
 using ScottPlot.Plottable;
 
+using Mintech.EIS;
+using SampleData = Mintech.EIS.SampleData;
 namespace MZ21_ADCTester.Panel
 {
     /// <summary>
