@@ -5,6 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Numerics;
 
+using Mintech.EIS;
 using Mintech.Device;
 using Mintech.Device.MxZ.Packets;
 
@@ -89,5 +90,6 @@ namespace MZ21_ADCTester.Common
     {
         public st_eis_test_procedure_result StTestResult = new st_eis_test_procedure_result(0);
         public List<List<VDCItem>> RawData;
+        public MZData MZData;
     }
 }

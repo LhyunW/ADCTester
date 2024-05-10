@@ -25,8 +25,9 @@ namespace Mintech.Device.MxZ.Utilities
 
         public static DateTime UnixTimeToDateTime(st_rtc_t rtc)
         {
-            var res = new DateTime(1970, 1, 1, 0, 0, 0, DateTimeKind.Utc).AddSeconds(rtc.RTC);
-            res.AddMilliseconds(rtc.RTC_US / 1000);
+            var res = new DateTime(1970, 1, 1, 0, 0, 0, DateTimeKind.Utc);
+            res = res.AddSeconds(rtc.RTC);
+            res = res.AddTicks(rtc.RTC_US * 10);
             return res;
         }
     }

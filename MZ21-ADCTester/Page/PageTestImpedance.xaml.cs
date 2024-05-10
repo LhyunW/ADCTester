@@ -18,6 +18,7 @@ using System.Diagnostics;
 using System.Windows.Threading;
 using System.Threading;
 
+using Mintech.EIS;
 using Mintech.Device;
 using Mintech.Device.MxZ;
 using Mintech.Device.MxZ.Packets;
@@ -34,7 +35,7 @@ namespace MZ21_ADCTester.Page
     {
         MxZCom _mxzComm;
         TestResult _testResult;
-
+        st_manufacturing_info _mxzManufacInfo = new st_manufacturing_info(0);
         bool _isPossibleRefresh;
         //List<double> _freqList = new List<double>() {
         //        4000.0000, 3981.0700, 3162.2800, 2511.8880, 1995.2600,
@@ -232,6 +233,7 @@ namespace MZ21_ADCTester.Page
 
                 if (_isTesting)
                 {
+                    TbTestTime.Text = (DateTime.Now - _testStartTime).ToString(@"mm\:ss\.fff");
                     Debug.WriteLine("{0}/{1} LastFinIdx:{2}", status.TestLastFinStepIdx, status.TestStepCnt, _lastFinStepIdx);
                     if (status.TestLastFinStepIdx > _lastFinStepIdx)
                     {
@@ -289,8 +291,16 @@ namespace MZ21_ADCTester.Page
 
                     if (status.TestLastFinStepIdx + 1 == status.TestStepCnt)
                     {
+                        MZData mzData = new MZData();
+                        for (int i = 0; i < _testResult.StTestResult.StepResult.Count(); i++)
+                        {
+                            var zItem = _testResult.StTestResult.StepResult[i];
+                            mzData.ZItems.Add(new MZItem(zItem.Frequency.Frequency, zItem.ZReal, zItem.ZImaginary));
+                        }
+                        EisCals.CalcNyquist(ref mzData);
+                        _testResult.MZData = mzData;
                         //Util.WriteEisDataFile(_testResult, _mxzComm.HostName);
-                        Util.WriteMBTEisDataFile(_testResult, _mxzComm.HostName, _battTemp);
+                        Util.WriteMBTEisDataFile(_testResult, _mxzManufacInfo, _mxzComm.HostName, _battTemp);
                         _isTesting = false;
 
                         BtnStartTest.Content = "START";
@@ -331,6 +341,8 @@ namespace MZ21_ADCTester.Page
                     DisableConUI(true);
                     _isPossibleRefresh = true;
                     _mxzComm.WriteData(st_rtc_t.Now);
+
+                    _mxzComm.ReadData(ref _mxzManufacInfo);
                 }
             }
             else
@@ -521,6 +533,7 @@ namespace MZ21_ADCTester.Page
 
         bool _isTesting;
         int _lastFinStepIdx;
+        DateTime _testStartTime;
         DispatcherTimer _timer;
         double _battTemp;
         private void BtnStartTest_Click(object sender, RoutedEventArgs e)
@@ -573,6 +586,7 @@ namespace MZ21_ADCTester.Page
 
             _mxzComm.WriteData(cond);
             _lastFinStepIdx = -1;
+            _testStartTime = DateTime.Now;
             _isTesting = true;
 
             Properties.Settings.Default.Temp = _battTemp;

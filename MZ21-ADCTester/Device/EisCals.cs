@@ -8,7 +8,7 @@ using System;
 
 namespace Mintech.Device
 {
-    public class EisCals
+    public class EisCals2
     {
         // ---------------------------------------------------
         // ACIA - Approximation Start
@@ -89,14 +89,14 @@ namespace Mintech.Device
         {
             if (double.IsInfinity(prdPhase) || double.IsNaN(prdPhase))
             return 0.0;
-            while (prdPhase > 2.0 * EisCals.rdPi)
-            prdPhase -= 2.0 * EisCals.rdPi;
-            while (prdPhase < -2.0 * EisCals.rdPi)
-            prdPhase += 2.0 * EisCals.rdPi;
-            if (prdPhase < -EisCals.rdPi)
-            prdPhase += 2.0 * EisCals.rdPi;
-            if (prdPhase > EisCals.rdPi)
-            prdPhase -= 2.0 * EisCals.rdPi;
+            while (prdPhase > 2.0 * rdPi)
+            prdPhase -= 2.0 * rdPi;
+            while (prdPhase < -2.0 * rdPi)
+            prdPhase += 2.0 * rdPi;
+            if (prdPhase < -rdPi)
+            prdPhase += 2.0 * rdPi;
+            if (prdPhase > rdPi)
+            prdPhase -= 2.0 * rdPi;
             return prdPhase;
         }
 
@@ -112,10 +112,10 @@ namespace Mintech.Device
 
         public static void GetPolar(double rdRealR, double rdImagR, ref double prdBetrag, ref double prdPhase)
         {
-            double num1 = EisCals.MagnFromKartesian(rdRealR, rdImagR);
-            double prdPhase1 = EisCals.PhaseFromKartesian(rdRealR, rdImagR);
+            double num1 = MagnFromKartesian(rdRealR, rdImagR);
+            double prdPhase1 = PhaseFromKartesian(rdRealR, rdImagR);
             Console.WriteLine("GetPolar1:{0}", (object) prdPhase1);
-            double num2 = EisCals.TrimPhase(prdPhase1);
+            double num2 = TrimPhase(prdPhase1);
             Console.WriteLine("GetPolar2: {0}, {1}", (object) num1, (object) num2);
             prdBetrag = num1;
             prdPhase = num2;
@@ -123,22 +123,22 @@ namespace Mintech.Device
 
         public static void GetKartesian(double rdBetrag_, double rdPhase_, ref double prdReal, ref double prdImag)
         {
-            double num = EisCals.TrimPhase(rdPhase_);
+            double num = TrimPhase(rdPhase_);
             prdReal = rdBetrag_ * Math.Cos(num);
             prdImag = rdBetrag_ * Math.Sin(num);
         }
 
-        public static void InvertKartesian(EisCals.tsCARTESIAN sIn, EisCals.tsCARTESIAN psOut)
+        public static void InvertKartesian(tsCARTESIAN sIn, tsCARTESIAN psOut)
         {
             double prdBetrag = 0.0;
             double prdPhase = 0.0;
-            EisCals.GetPolar(sIn.rdRe, sIn.rdIm, ref prdBetrag, ref prdPhase);
-            EisCals.GetKartesian(1.0 / prdBetrag, -prdPhase, ref psOut.rdRe, ref psOut.rdIm);
+            GetPolar(sIn.rdRe, sIn.rdIm, ref prdBetrag, ref prdPhase);
+            GetKartesian(1.0 / prdBetrag, -prdPhase, ref psOut.rdRe, ref psOut.rdIm);
         }
 
-        public static double CfromCPE(EisCals.tsRND_INVERS sRndInvers)
+        public static double CfromCPE(tsRND_INVERS sRndInvers)
         {
-            double x1 = sRndInvers.rdFrq * EisCals.rd2Pi;
+            double x1 = sRndInvers.rdFrq * rd2Pi;
             double x2 = sRndInvers.rdReRmess - sRndInvers.rdRs;
             double rdImRmess = sRndInvers.rdImRmess;
             double rdRp = sRndInvers.rdRp;
@@ -151,16 +151,16 @@ namespace Mintech.Device
             return Math.Sqrt(Math.Pow(num3 - num4, 2.0) + Math.Pow(x3, 2.0)) / Math.Pow(x1, rdnZ);
         }
 
-        public static int CalcZARC(EisCals.tsRND_ANAYLZE_PAR sRndAnalyzePar, ref EisCals.tsRNDPAR psRndPar)
+        public static int CalcZARC(tsRND_ANAYLZE_PAR sRndAnalyzePar, ref tsRNDPAR psRndPar)
         {
             double num1 = 0.0;
-            EisCals.tsPLOT_VAL_EIS tsPlotValEis = new EisCals.tsPLOT_VAL_EIS();
-            EisCals.tsZARC_SPEC tsZarcSpec = new EisCals.tsZARC_SPEC();
-            EisCals.tsMEAS_EIS tsMeasEis1 = new EisCals.tsMEAS_EIS();
-            EisCals.tsMEAS_EIS tsMeasEis2 = new EisCals.tsMEAS_EIS();
-            EisCals.tsMEAS_EIS tsMeasEis3 = new EisCals.tsMEAS_EIS();
-            EisCals.tsPLOT_VAL_EIS psPlotOrgEis = sRndAnalyzePar.psPlotOrg_EIS;
-            EisCals.tsZARC_SPEC psZarc = sRndAnalyzePar.psZarc;
+            tsPLOT_VAL_EIS tsPlotValEis = new tsPLOT_VAL_EIS();
+            tsZARC_SPEC tsZarcSpec = new tsZARC_SPEC();
+            tsMEAS_EIS tsMeasEis1 = new tsMEAS_EIS();
+            tsMEAS_EIS tsMeasEis2 = new tsMEAS_EIS();
+            tsMEAS_EIS tsMeasEis3 = new tsMEAS_EIS();
+            tsPLOT_VAL_EIS psPlotOrgEis = sRndAnalyzePar.psPlotOrg_EIS;
+            tsZARC_SPEC psZarc = sRndAnalyzePar.psZarc;
             int iStrtIdx = sRndAnalyzePar.iStrtIdx;
             int iStopIdx = sRndAnalyzePar.iStopIdx;
             psZarc.reset();
@@ -233,36 +233,36 @@ namespace Mintech.Device
             psZarc.rdInterpolSehne_2 = num13;
             psRndPar.rdRs = num1 - num13;
             psRndPar.rdRp = 2.0 * num13;
-            psRndPar.rdnZ = 1.0 - Math.Atan(x1 / num13) / (0.5 * EisCals.rdPi);
+            psRndPar.rdnZ = 1.0 - Math.Atan(x1 / num13) / (0.5 * rdPi);
             return 0;
         }
 
-        public static void Randles0_Sequence(EisCals.tsRND_ANAYLZE_PAR sRndAnalyzePar)
+        public static void Randles0_Sequence(tsRND_ANAYLZE_PAR sRndAnalyzePar)
         {
-            EisCals.tsPLOT_VAL_EIS tsPlotValEis = new EisCals.tsPLOT_VAL_EIS();
-            EisCals.tsRES_RANDLES_HLP tsResRandlesHlp1 = new EisCals.tsRES_RANDLES_HLP();
+            tsPLOT_VAL_EIS tsPlotValEis = new tsPLOT_VAL_EIS();
+            tsRES_RANDLES_HLP tsResRandlesHlp1 = new tsRES_RANDLES_HLP();
             tsPlotValEis.reset();
-            EisCals.tsPLOT_VAL_EIS psPlotOrgEis = sRndAnalyzePar.psPlotOrg_EIS;
+            tsPLOT_VAL_EIS psPlotOrgEis = sRndAnalyzePar.psPlotOrg_EIS;
             if ((uint) sRndAnalyzePar.eTechnology > 3U)
             return;
-            EisCals.tsRES_RANDLES_HLP tsResRandlesHlp2 = EisCals.Randles2_Analyze(sRndAnalyzePar);
+            tsRES_RANDLES_HLP tsResRandlesHlp2 = Randles2_Analyze(sRndAnalyzePar);
             sRndAnalyzePar.pardZarcVal[4] = tsResRandlesHlp2.rdAw1;
             sRndAnalyzePar.pardZarcVal[5] = tsResRandlesHlp2.rdKap1;
         }
 
-        public static EisCals.tsRES_RANDLES_HLP Randles2_Analyze(
-        EisCals.tsRND_ANAYLZE_PAR sRndAnalyzePar)
+        public static tsRES_RANDLES_HLP Randles2_Analyze(
+        tsRND_ANAYLZE_PAR sRndAnalyzePar)
         {
-            EisCals.tsPLOT_VAL_EIS tsPlotValEis = new EisCals.tsPLOT_VAL_EIS();
+            tsPLOT_VAL_EIS tsPlotValEis = new tsPLOT_VAL_EIS();
             double[] numArray = new double[6];
-            EisCals.tsRES_RANDLES_HLP tsResRandlesHlp = new EisCals.tsRES_RANDLES_HLP();
-            EisCals.tsRNDPAR psRndPar = new EisCals.tsRNDPAR();
-            EisCals.tsPLOT_VAL_EIS psPlotOrgEis = sRndAnalyzePar.psPlotOrg_EIS;
+            tsRES_RANDLES_HLP tsResRandlesHlp = new tsRES_RANDLES_HLP();
+            tsRNDPAR psRndPar = new tsRNDPAR();
+            tsPLOT_VAL_EIS psPlotOrgEis = sRndAnalyzePar.psPlotOrg_EIS;
             double[] pardZarcVal = sRndAnalyzePar.pardZarcVal;
             double rdZtriade = sRndAnalyzePar.rdZtriade;
             double rdCtriade = sRndAnalyzePar.rdCTriade;
             int eTechnology = (int) sRndAnalyzePar.eTechnology;
-            int num = EisCals.CalcZARC(sRndAnalyzePar, ref psRndPar);
+            int num = CalcZARC(sRndAnalyzePar, ref psRndPar);
             tsResRandlesHlp.bCalcErr = num;
 
             if (num == 1)
@@ -271,13 +271,13 @@ namespace Mintech.Device
             pardZarcVal[0] = psRndPar.rdRs;
             pardZarcVal[1] = psRndPar.rdRp;
             pardZarcVal[3] = psRndPar.rdnZ;
-            EisCals.tsRND_INVERS sRndInvers = new EisCals.tsRND_INVERS();
+            tsRND_INVERS sRndInvers = new tsRND_INVERS();
             sRndInvers.rdRs = psRndPar.rdRs / rdZtriade;
             sRndInvers.rdRp = psRndPar.rdRp / rdZtriade;
             sRndInvers.rdnZ = psRndPar.rdnZ;
             int iStrtIdx = sRndAnalyzePar.iStrtIdx;
             int iStopIdx = sRndAnalyzePar.iStopIdx;
-            ref EisCals.tsMEAS_EIS local = ref psPlotOrgEis.vsMeas[0];
+            ref tsMEAS_EIS local = ref psPlotOrgEis.vsMeas[0];
 
             if (psPlotOrgEis.size <= 0)
             {
@@ -288,7 +288,7 @@ namespace Mintech.Device
             sRndInvers.rdFrq = psPlotOrgEis.vsMeas[iStrtIdx].rdFrq;
             sRndInvers.rdReRmess = psPlotOrgEis.vsMeas[iStrtIdx].rdRe / rdZtriade;
             sRndInvers.rdImRmess = psPlotOrgEis.vsMeas[iStrtIdx].rdIm / rdZtriade;
-            pardZarcVal[2] = EisCals.CfromCPE(sRndInvers);
+            pardZarcVal[2] = CfromCPE(sRndInvers);
             tsResRandlesHlp.reset();
             return tsResRandlesHlp;
         }
@@ -318,7 +318,7 @@ namespace Mintech.Device
                 tsPlotValEis.vsMeas[tsPlotValEis.size++] = tsMeasEis;
             }
 
-            EisCals.tsRND_ANAYLZE_PAR sRndAnalyzePar = new EisCals.tsRND_ANAYLZE_PAR();
+            tsRND_ANAYLZE_PAR sRndAnalyzePar = new tsRND_ANAYLZE_PAR();
             double[] numArray1 = new double[6];
             int[] numArray2 = new int[2]{ start_index, end_index };
             double num1 = 1000.0;
@@ -331,10 +331,10 @@ namespace Mintech.Device
             sRndAnalyzePar.paiFreqIdxOut = numArray2;
             sRndAnalyzePar.rdZtriade = num1;
             sRndAnalyzePar.rdCTriade = num2;
-            sRndAnalyzePar.eTechnology = EisCals.teTECHNOLOGY.E_A_NOTECH;
-            sRndAnalyzePar.eApprOpt = EisCals.teAPPR_OPT.E_AO_MANUELL;
+            sRndAnalyzePar.eTechnology = teTECHNOLOGY.E_A_NOTECH;
+            sRndAnalyzePar.eApprOpt = teAPPR_OPT.E_AO_MANUELL;
             sRndAnalyzePar.iAusschlussWeight = 5;
-            EisCals.Randles0_Sequence(sRndAnalyzePar);
+            Randles0_Sequence(sRndAnalyzePar);
             result[0] = numArray1[0];
             result[1] = numArray1[1];
             result[2] = numArray1[2];
@@ -362,18 +362,18 @@ namespace Mintech.Device
         public class tsPLOT_VAL_EIS
         {
             //public BRSMain.tsMEAS_EIS[] vsMeas = new BRSMain.tsMEAS_EIS[24];
-            public EisCals.tsMEAS_EIS[] vsMeas = null;
+            public tsMEAS_EIS[] vsMeas = null;
             public int size;
             private int narraysize = 0;
             public tsPLOT_VAL_EIS()
             {
                 narraysize = 50;
-                vsMeas = new EisCals.tsMEAS_EIS[50];
+                vsMeas = new tsMEAS_EIS[50];
             }
             public tsPLOT_VAL_EIS (int nsize)
             {
                 narraysize = nsize;
-                vsMeas = new EisCals.tsMEAS_EIS[nsize];
+                vsMeas = new tsMEAS_EIS[nsize];
             }
 
             public void reset()
@@ -425,25 +425,25 @@ namespace Mintech.Device
 
         public class tsRND_ANAYLZE_PAR
         {
-            public EisCals.tsPLOT_VAL_EIS psPlot_EIS = new EisCals.tsPLOT_VAL_EIS();
-            public EisCals.tsPLOT_VAL_EIS psPlotOrg_EIS = new EisCals.tsPLOT_VAL_EIS();
-            public EisCals.tsZARC_SPEC psZarc = new EisCals.tsZARC_SPEC();
+            public tsPLOT_VAL_EIS psPlot_EIS = new tsPLOT_VAL_EIS();
+            public tsPLOT_VAL_EIS psPlotOrg_EIS = new tsPLOT_VAL_EIS();
+            public tsZARC_SPEC psZarc = new tsZARC_SPEC();
             public double[] pardZarcVal;
             public int iStrtIdx;
             public int iStopIdx;
             public int[] paiFreqIdxOut;
             public double rdZtriade;
             public double rdCTriade;
-            public EisCals.teTECHNOLOGY eTechnology;
-            public EisCals.teAPPR_OPT eApprOpt;
+            public teTECHNOLOGY eTechnology;
+            public teAPPR_OPT eApprOpt;
             public int iAusschlussWeight;
 
-            public void ref_psZarc(ref EisCals.tsZARC_SPEC t)
+            public void ref_psZarc(ref tsZARC_SPEC t)
             {
                 this.psZarc = t;
             }
 
-            public void ref_plot(ref EisCals.tsPLOT_VAL_EIS t)
+            public void ref_plot(ref tsPLOT_VAL_EIS t)
             {
                 this.psPlotOrg_EIS = t;
             }
@@ -486,7 +486,7 @@ namespace Mintech.Device
         {
             public int iStrtIdx;
             public int iStopIdx;
-            public EisCals.tsRNDPAR psRes;
+            public tsRNDPAR psRes;
         }
 
         public class tsRES_RANDLES_HLP

@@ -85,6 +85,8 @@
     <Compile Include="Common\CalibResult.cs" />
     <Compile Include="Common\Util.cs" />
     <Compile Include="Common\ViewModels.cs" />
+    <Compile Include="EIS\Common.cs" />
+    <Compile Include="EIS\EisCals.cs" />
     <Compile Include="Page\PageCalibration2.xaml.cs">
       <DependentUpon>PageCalibration2.xaml</DependentUpon>
     </Compile>

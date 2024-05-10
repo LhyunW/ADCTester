@@ -221,20 +221,24 @@
                     <TextBox x:Name="TbTestStat" Text="Ready" Width="70" IsReadOnly="True"/>
                 </StackPanel>
                 <StackPanel Margin="5,0,0,0">
+                    <Label Content="Time:"/>
+                    <TextBox x:Name="TbTestTime" Text="Ready" Width="70" IsReadOnly="True"/>
+                </StackPanel>
+                <StackPanel Margin="5,0,0,0" Visibility="Collapsed">
                     <Label Content="Test"/>
                     <TextBox x:Name="TbTestType" Text="Procedure" Width="70" IsReadOnly="True"/>
                 </StackPanel>
                 <StackPanel Margin="5,0,0,0">
-                    <Label Content="Step:"/>
+                    <Label Content="Step State:"/>
                     <TextBox x:Name="TbTestStep" Text="Ready" Width="70" IsReadOnly="True"/>
-                </StackPanel>
-                <StackPanel Margin="5,0,0,0">
-                    <Label Content="Error:"/>
-                    <TextBox x:Name="TbError" Text="None" Width="70" IsReadOnly="True"/>
                 </StackPanel>
                 <StackPanel Width="70" Margin="5,0,0,0" >
                     <Label Content="Step"/>
                     <TextBox x:Name="TbTestStepNum" Text="199/200" Width="70" IsReadOnly="True"/>
+                </StackPanel>
+                <StackPanel Margin="5,0,0,0">
+                    <Label Content="Error:"/>
+                    <TextBox x:Name="TbError" Text="None" Width="70" IsReadOnly="True"/>
                 </StackPanel>
             </StackPanel>
         </GroupBox>
