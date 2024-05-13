@@ -24,13 +24,16 @@
       <Value Profile="(Default)">25.5</Value>
     </Setting>
     <Setting Name="RangeSelectedIndex" Type="System.Int32" Scope="User">
-      <Value Profile="(Default)">0</Value>
+      <Value Profile="(Default)">1</Value>
     </Setting>
     <Setting Name="StartDelay" Type="System.Double" Scope="User">
       <Value Profile="(Default)">18</Value>
     </Setting>
     <Setting Name="Freqs" Type="System.String" Scope="User">
       <Value Profile="(Default)">4000,3162.2776601683795,2154.4346900318847,1467.799267622069,1000,681.2920690579615,464.15888336127773,316.22776601683796,215.44346900318845,146.77992676220691,100,68.12920690579611,46.4158883361278,31.622776601683793,21.544346900318832,14.677992676220699,10,6.8129206905796131,4.6415888336127784,3.1622776601683795,2.1544346900318838,1.4677992676220695,1,0.68129206905796125,0.46415888336127792,0.31622776601683794,0.21544346900318839,0.14677992676220694,0.1</Value>
+    </Setting>
+    <Setting Name="FolderPath" Type="System.String" Scope="User">
+      <Value Profile="(Default)" />
     </Setting>
   </Settings>
 </SettingsFile>

@@ -144,7 +144,21 @@ namespace MZ21_ADCTester.Page
 
         public PageTestImpedance()
         {
+            var folderPath = Properties.Settings.Default.FolderPath;
+            // 폴더가 존재하는지 확인하고 없으면 생성합니다.
+            if (!Directory.Exists(folderPath))
+            {
+                folderPath = AppDomain.CurrentDomain.BaseDirectory + "Data";
+                Properties.Settings.Default.FolderPath = folderPath;
+                try
+                {
+                    Directory.CreateDirectory(folderPath);
+                } catch { }
+            }
+
             InitializeComponent();
+
+            TbPath.Text = Properties.Settings.Default.FolderPath;
 
             SetAxixLimitDefault();
             BindEnumToComboBox(CbTestRange);
@@ -300,12 +314,10 @@ namespace MZ21_ADCTester.Page
                         EisCals.CalcNyquist(ref mzData);
                         _testResult.MZData = mzData;
                         //Util.WriteEisDataFile(_testResult, _mxzComm.HostName);
-                        Util.WriteMBTEisDataFile(_testResult, _mxzManufacInfo, _mxzComm.HostName, _battTemp);
+                        Util.WriteMBTEisDataFile(_testResult, _mxzManufacInfo, _mxzComm.HostName, _battTemp, Properties.Settings.Default.FolderPath);
                         _isTesting = false;
 
                         BtnStartTest.Content = "START";
-                        //timer.Stop();
-                        //timer = null;
                         if (ChkbTestRangeNext.IsChecked == true)
                         {
                             CbTestRange.SelectedIndex = (CbTestRange.SelectedIndex + 1) % 4;
@@ -538,73 +550,83 @@ namespace MZ21_ADCTester.Page
         double _battTemp;
         private void BtnStartTest_Click(object sender, RoutedEventArgs e)
         {
-            float startDelay;
-            if (!float.TryParse(TbTestStartDelay.Text, out startDelay))
+            if (!_isTesting)
             {
-                MessageBox.Show("올바른 Delay 값을 입력하세요.");
-                return;
-            }
-
-            if(startDelay < 0)
-            {
-                MessageBox.Show("Delay 값은 0보다 커야합니다.");
-                return;
-            }
-
-            if (!double.TryParse(TbBatteryTemp.Text, out _battTemp))
-            {
-                MessageBox.Show("올바른 Temp 값을 입력하세요.");
-                return;
-            }
-
-            _zDataListItems?.Clear();
-            LvZData.ItemsSource = _zDataListItems;
-            PnNyquistPlot.Clear();
-            _testResult = new TestResult();
-
-            st_eis_test_procedure_condition cond = new st_eis_test_procedure_condition(0);
-            cond.Type = 1;
-            cond.EIS_Method = 1;
-            cond.Range = (byte)(CbTestRange.SelectedIndex == 0 ? CurrentRange.I400mA
-                : CbTestRange.SelectedIndex == 1 ? CurrentRange.I200mA
-                : CbTestRange.SelectedIndex == 2 ? CurrentRange.I40mA
-                : CurrentRange.I20mA);
-            cond.Test_Repeat = 1;
-            cond.Start_Delay = startDelay;
-            cond.Start_Freq = (float)_freqList.First();
-            cond.End_Freq = (float)_freqList.Last();
-            cond.Density = 6;
-            cond.Step_Count = (ushort)_freqList.Count;
-            cond.Freq_List = new st_freq_item[200];
-            for (int i = 0; i < _freqList.Count; i++)
-            {
-                var freqItem = new st_freq_item(0);
-                freqItem.Skip = 0;
-                freqItem.Frequency = (float)_freqList[i];
-                cond.Freq_List[i] = freqItem;
-            }
-
-            _mxzComm.WriteData(cond);
-            _lastFinStepIdx = -1;
-            _testStartTime = DateTime.Now;
-            _isTesting = true;
-
-            Properties.Settings.Default.Temp = _battTemp;
-            Properties.Settings.Default.RangeSelectedIndex = CbTestRange.SelectedIndex;
-            Properties.Settings.Default.StartDelay = startDelay;
-            var strFreqs = "";
-            foreach (var freq in _freqList)
-            {
-                if(strFreqs != "")
+                float startDelay;
+                if (!float.TryParse(TbTestStartDelay.Text, out startDelay))
                 {
-                    strFreqs += ",";
+                    MessageBox.Show("올바른 Delay 값을 입력하세요.");
+                    return;
                 }
-                strFreqs += freq;
-            }
-            Properties.Settings.Default.Freqs = strFreqs;
-            Properties.Settings.Default.Save();
 
-            BtnStartTest.Content = "STOP";
+                if (startDelay < 0)
+                {
+                    MessageBox.Show("Delay 값은 0보다 커야합니다.");
+                    return;
+                }
+
+                if (!double.TryParse(TbBatteryTemp.Text, out _battTemp))
+                {
+                    MessageBox.Show("올바른 Temp 값을 입력하세요.");
+                    return;
+                }
+
+                _zDataListItems?.Clear();
+                LvZData.ItemsSource = _zDataListItems;
+                PnNyquistPlot.Clear();
+                _testResult = new TestResult();
+
+                st_eis_test_procedure_condition cond = new st_eis_test_procedure_condition(0);
+                cond.Type = 1;
+                cond.EIS_Method = 1;
+                cond.Range = (byte)(CbTestRange.SelectedIndex == 0 ? CurrentRange.I400mA
+                    : CbTestRange.SelectedIndex == 1 ? CurrentRange.I200mA
+                    : CbTestRange.SelectedIndex == 2 ? CurrentRange.I40mA
+                    : CurrentRange.I20mA);
+                cond.Test_Repeat = 1;
+                cond.Start_Delay = startDelay;
+                cond.Start_Freq = (float)_freqList.First();
+                cond.End_Freq = (float)_freqList.Last();
+                cond.Density = 6;
+                cond.Step_Count = (ushort)_freqList.Count;
+                cond.Freq_List = new st_freq_item[200];
+                for (int i = 0; i < _freqList.Count; i++)
+                {
+                    var freqItem = new st_freq_item(0);
+                    freqItem.Skip = 0;
+                    freqItem.Frequency = (float)_freqList[i];
+                    cond.Freq_List[i] = freqItem;
+                }
+
+                _mxzComm.WriteData(cond);
+                _lastFinStepIdx = -1;
+                _testStartTime = DateTime.Now;
+                _isTesting = true;
+
+                Properties.Settings.Default.Temp = _battTemp;
+                Properties.Settings.Default.RangeSelectedIndex = CbTestRange.SelectedIndex;
+                Properties.Settings.Default.StartDelay = startDelay;
+                var strFreqs = "";
+                foreach (var freq in _freqList)
+                {
+                    if (strFreqs != "")
+                    {
+                        strFreqs += ",";
+                    }
+                    strFreqs += freq;
+                }
+                Properties.Settings.Default.Freqs = strFreqs;
+                Properties.Settings.Default.Save();
+
+                BtnStartTest.Content = "STOP";
+            }
+            else
+            {
+                _mxzComm.CmdStopMeasurement();
+                _isTesting = false;
+                BtnStartTest.Content = "START";
+            }
+
         }
 
         CalibrationFactorWindow _cbWindow;
@@ -690,6 +712,64 @@ namespace MZ21_ADCTester.Page
         private void BtnNextZData_Click(object sender, RoutedEventArgs e)
         {
             SelectedFreqIdx++;
+        }
+
+        private void BtnPath_Click(object sender, RoutedEventArgs e)
+        {
+            // FolderBrowserDialog 객체 생성
+            using (var dialog = new System.Windows.Forms.FolderBrowserDialog())
+            {
+                // 폴더 선택 대화상자를 엽니다.
+                System.Windows.Forms.DialogResult result = dialog.ShowDialog();
+
+                // 사용자가 폴더를 선택하고 확인 버튼을 누른 경우
+                if (result == System.Windows.Forms.DialogResult.OK)
+                {
+                    // 선택된 폴더 경로를 가져옵니다.
+                    string selectedFolderPath = dialog.SelectedPath;
+
+                    // 선택된 폴더 경로를 사용합니다.
+                    // 예를 들어, 텍스트 박스에 출력하거나 다른 작업을 수행할 수 있습니다.
+                    Properties.Settings.Default.FolderPath = selectedFolderPath;
+                    Properties.Settings.Default.Save();
+
+                    TbPath.Text = selectedFolderPath;
+                }
+            }
+
+            //using (var dialog = new CommonOpenFileDialog())
+            //{
+            //    dialog.IsFolderPicker = true;
+            //    if (dialog.ShowDialog() == CommonFileDialogResult.Ok)
+            //    {
+            //        TbPath.Text = dialog.FileName;
+            //    }
+            //}
+
+            //// OpenFileDialog 객체 생성
+            //OpenFileDialog openFileDialog = new OpenFileDialog();
+
+            //// 파일 선택 대화상자를 폴더 선택 모드로 설정
+            //openFileDialog.ValidateNames = false;
+            //openFileDialog.CheckFileExists = false;
+            //openFileDialog.CheckPathExists = true;
+
+            //// 사용자가 폴더를 선택할 수 있도록 함
+            //openFileDialog.FileName = "폴더를 선택하세요.";
+
+            //// 대화상자를 엽니다.
+            //bool? result = openFileDialog.ShowDialog();
+
+            //// 사용자가 폴더를 선택하고 확인 버튼을 누른 경우
+            //if (result == true)
+            //{
+            //    // 선택된 폴더 경로를 가져옵니다.
+            //    string selectedFolderPath = System.IO.Path.GetDirectoryName(openFileDialog.FileName);
+
+            //    // 선택된 폴더 경로를 사용합니다.
+            //    // 예를 들어, 텍스트 박스에 출력하거나 다른 작업을 수행할 수 있습니다.
+            //    TbPath.Text = selectedFolderPath;
+            //}
         }
     }
 }

@@ -15,10 +15,9 @@
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="190"/>
             <ColumnDefinition />
-            <ColumnDefinition Width="243"/>
         </Grid.ColumnDefinitions>
         <StackPanel Orientation="Horizontal" Grid.ColumnSpan="3">
-            <GroupBox Header="접속" Width="190">
+            <GroupBox Header="Connection" Width="190">
                 <StackPanel>
                     <StackPanel Orientation="Horizontal"/>
                     <StackPanel x:Name="PNTcp" Orientation="Horizontal" Margin="0,0,0,-5">
@@ -44,6 +43,20 @@
                         <StackPanel Margin="10,0,0,0">
                             <Label Content="Temp(℃)"/>
                             <TextBox x:Name="TbAuxTemp" Width="70" IsReadOnly="True"/>
+                        </StackPanel>
+                    </StackPanel>
+                </StackPanel>
+            </GroupBox>
+            <GroupBox Header="Test Result Data Save Path" Margin="10,0,0,0">
+                <StackPanel Orientation="Horizontal">
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <StackPanel>
+                            <Label Content="Path"/>
+                            <TextBox x:Name="TbPath" Width="200" IsReadOnly="True"/>
+                        </StackPanel>
+                        <StackPanel Margin="10,0,0,0">
+                            <Label Content=""/>
+                            <Button x:Name="BtnPath" Content="..." Width="40" Click="BtnPath_Click" />
                         </StackPanel>
                     </StackPanel>
                 </StackPanel>
@@ -171,7 +184,7 @@
                 <WpfPlot Grid.Row="1" x:Name="ChartVdc2" />
             </Grid>
         </Border>
-        <GroupBox Header="측정" Grid.Row="1" Grid.RowSpan="2">
+        <GroupBox Header="Test" Grid.Row="1" Grid.RowSpan="2">
             <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition/>
@@ -184,7 +197,7 @@
                 <StackPanel>
                     <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
                         <Label Content="Range" Width="70"/>
-                        <ComboBox x:Name="CbTestRange" Width="80"/>
+                        <ComboBox x:Name="CbTestRange" Width="80" IsEnabled="False"/>
                         <CheckBox x:Name="ChkbTestRangeNext" VerticalAlignment="Center" Visibility="Collapsed"/>
                     </StackPanel>
                     <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
@@ -214,7 +227,7 @@
         <GroupBox Margin="10,10,0,0" Grid.Row="1" Grid.Column="2" Header="파형 정보" Visibility="Collapsed">
             <Panels:PanelSignalInfo x:Name="PnSignalInfo"/>
         </GroupBox>
-        <GroupBox Margin="10,10,0,0" Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2" Header="측정 상태">
+        <GroupBox Margin="10,10,0,0" Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2" Header="Test State">
             <StackPanel Orientation="Horizontal" Margin="5,0,0,0">
                 <StackPanel Margin="5,0,0,0">
                     <Label Content="State:"/>
@@ -229,11 +242,11 @@
                     <TextBox x:Name="TbTestType" Text="Procedure" Width="70" IsReadOnly="True"/>
                 </StackPanel>
                 <StackPanel Margin="5,0,0,0">
-                    <Label Content="Step State:"/>
+                    <Label Content="Step Status:"/>
                     <TextBox x:Name="TbTestStep" Text="Ready" Width="70" IsReadOnly="True"/>
                 </StackPanel>
                 <StackPanel Width="70" Margin="5,0,0,0" >
-                    <Label Content="Step"/>
+                    <Label Content="Step:"/>
                     <TextBox x:Name="TbTestStepNum" Text="199/200" Width="70" IsReadOnly="True"/>
                 </StackPanel>
                 <StackPanel Margin="5,0,0,0">

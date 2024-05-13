@@ -303,12 +303,17 @@ namespace MZ21_ADCTester.Common
 
         public static void WriteMBTEisDataFile(TestResult tRes, st_manufacturing_info manufacInfo, string hostName, double temp)
         {
-            var targForderPath = string.Format("{0}Data\\", AppDomain.CurrentDomain.BaseDirectory);
-            var filePath = string.Format("{0}MBTEIS_[{1}]_{2}.csv", targForderPath, hostName.Replace('.', '_'), DateTime.Now.ToString("yyyyMMddHHmmss"));
+            var targFolderPath = string.Format("{0}Data", AppDomain.CurrentDomain.BaseDirectory);
+            WriteMBTEisDataFile(tRes, manufacInfo, hostName, temp, targFolderPath);
+        }
 
-            if (!Directory.Exists(targForderPath))
+        public static void WriteMBTEisDataFile(TestResult tRes, st_manufacturing_info manufacInfo, string hostName, double temp, string folderPath)
+        {
+            var filePath = string.Format("{0}\\MBTEIS_[{1}]_{2}.csv", folderPath, hostName.Replace('.', '_'), DateTime.Now.ToString("yyyyMMddHHmmss"));
+
+            if (!Directory.Exists(folderPath))
             {
-                Directory.CreateDirectory(targForderPath);
+                Directory.CreateDirectory(folderPath);
             }
 
             StreamWriter file;
