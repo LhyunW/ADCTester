@@ -38,7 +38,7 @@
                         </StackPanel>
                         <StackPanel Orientation="Horizontal">
                             <Label Content="Block Size:"/>
-                            <TextBox x:Name="TbBlockSize"  Text="32768" Margin="0" Width="50"/>
+                            <TextBox x:Name="TbBlockSize"  Text="999999" Margin="0" Width="50"/>
                             <Label Content="Bytes"/>
                             <Button x:Name="BtnStartUpdate" Content="START" Width="75" Click="BtnStartUpdate_Click" Margin="10,0,0,0" IsEnabled="False"/>
                         </StackPanel>
