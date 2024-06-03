@@ -105,7 +105,7 @@ namespace MZ21_ADCTester.Page
                     if (_selectedFreqIdx < 0)
                     {
                         LbSelectedFreqInfo.Content = "";
-                        PnSignalInfo.Values.Clear();
+                        PnSignalInfo.Values?.Clear();
                     }
                     else
                     {
