@@ -6,7 +6,7 @@
         xmlns:local="clr-namespace:MZ21_ADCTester"
         xmlns:Page="clr-namespace:MZ21_ADCTester.Page" x:Class="MZ21_ADCTester.MainWindow"
         mc:Ignorable="d"
-        Title="MZ-21 ADCTester v0.0.10.0" Height="330" Width="350" ResizeMode="CanMinimize">
+        Title="MZ-21 ADCTester v0.0.10.1" Height="330" Width="350" ResizeMode="CanMinimize">
     <Grid>
         <StackPanel Grid.ColumnSpan="2">
             <Button x:Name="BtnTestADC" Content="Test ADC" Margin="10,10,10,0" Height="30" Click="BtnTestADC_Click"/>

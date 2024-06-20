@@ -46,7 +46,7 @@
         <TabControl Grid.Column="1" Margin="10,0,0,0">
             <TabItem Header="Nyquist">
                 <Grid>
-                    <Panels:NyquistPlotFilePanel  x:Name="PnNyquistPlot" IsAutoScale="True" PointClick="PnNyquistPlot_PointClick"/>
+                    <Panels:NyquistPlotFilePanel  x:Name="PnNyquistPlot" IsAutoScale="True" PointClick="PnNyquistPlot_PointClick" IsDrawLine="True"/>
                 </Grid>
             </TabItem>
             <TabItem Header="Data">

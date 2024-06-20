@@ -37,6 +37,7 @@ namespace Mintech.EIS
         public double[] PowerIndB { get; private set; } // dB
 
         public Complex Component { get; private set; }
+        public double THD { get; private set; }
 
         public SignalInfo() // remove this after validation!
         {
@@ -231,6 +232,31 @@ namespace Mintech.EIS
 
             SNR = 20.0 * Math.Log10(SampleRMS / ErrorRMS);
             SNRbyMag = 20.0 * Math.Log10(Magnitude[Cycles] / ErrorRMS);
+        }
+
+        static double CalculateTHD(Complex[] fftResult, int sampleRate, double fundamentalFrequency)
+        {
+            int sampleCount = fftResult.Length;
+            double fundamentalPower = 0;
+            double harmonicPower = 0;
+
+            for (int i = 0; i < sampleCount / 2; i++)
+            {
+                double magnitude = fftResult[i].Magnitude;
+                double frequency = (double)i * sampleRate / sampleCount;
+
+                if (Math.Abs(frequency - fundamentalFrequency) < 1)
+                {
+                    fundamentalPower = magnitude;
+                }
+                else if (frequency > fundamentalFrequency && frequency < 10 * fundamentalFrequency)
+                {
+                    harmonicPower += magnitude * magnitude;
+                }
+            }
+
+            double thd = Math.Sqrt(harmonicPower) / fundamentalPower;
+            return thd;
         }
 
         public List<KeyValuePair<string, string>> ToKeyValuePairs(bool isVoltageSamples = false)

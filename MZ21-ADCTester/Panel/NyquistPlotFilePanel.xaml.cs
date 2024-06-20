@@ -20,6 +20,7 @@ using Mintech.EIS;
 
 using ScottPlot;
 using ScottPlot.Plottable;
+using System.Diagnostics;
 
 namespace MZ21_ADCTester.Panel
 {
@@ -316,32 +317,41 @@ namespace MZ21_ADCTester.Panel
                 (double mouseCoordX, double mouseCoordY) = Plot.GetMouseCoordinates();
                 double xyRatio = Plot.Plot.XAxis.Dims.PxPerUnit / Plot.Plot.YAxis.Dims.PxPerUnit;
 
-                (double x, double y, int pointIdx) = currPlot.GetPointNearest(mouseCoordX, mouseCoordY, xyRatio);
-                var px = (x - Plot.Plot.GetAxisLimits().XMin) * Plot.Plot.XAxis.Dims.PxPerUnit + Plot.Plot.XAxis.Dims.DataOffsetPx;
-                var py = (Plot.Plot.GetAxisLimits().YMax - y) * Plot.Plot.YAxis.Dims.PxPerUnit + Plot.Plot.YAxis.Dims.DataOffsetPx;
-
-                var position = e.GetPosition(sender as UIElement);
-
-                if ((px - position.X) * (px - position.X) + (py - position.Y) * (py - position.Y) < 16)
+                try
                 {
-                    _moverSeriesIndex = i;
-                    _moverPointIndex = pointIdx;
-                    // place the highlight over the point of interest
-                    //_highlightedPoint.X = x;
-                    //_highlightedPoint.Y = y;
-                    //_highlightedPoint.IsVisible = true;
+                    (double x, double y, int pointIdx) = currPlot.GetPointNearest(mouseCoordX, mouseCoordY, xyRatio);
 
-                    //update the GUI to describe the highlighted point
-                    //labelValue.Location = new Point((int)HighlightedPoint.X + 10, (int)HighlightedPoint.Y - 20);
-                    //labelValue.Location = new Point((int)HighlightedPoint.X + 10, (int)HighlightedPoint.Y - 20);
-                    //labelValue.Text = $"{nearestPlot.[(int)nearestPoint?.index]}, {-Images[(int)nearestPoint?.index]}";
+                    var px = (x - Plot.Plot.GetAxisLimits().XMin) * Plot.Plot.XAxis.Dims.PxPerUnit + Plot.Plot.XAxis.Dims.DataOffsetPx;
+                    var py = (Plot.Plot.GetAxisLimits().YMax - y) * Plot.Plot.YAxis.Dims.PxPerUnit + Plot.Plot.YAxis.Dims.DataOffsetPx;
 
-                    LbMouse.Margin =  new Thickness(position.X + 5, position.Y - 30, 0, 0);
-                    //LbMouse.Location = new Point((int)px + 10, (int)py + 10);
-                    LbMouse.Content = string.Format("[{0:F3}Hz] {1:F3}Ω, {2:F3}Ω\n{3}", _fileInfos[i].ZItems[pointIdx].Frequency, _fileInfos[i].ZItems[pointIdx].Real, _fileInfos[i].ZItems[pointIdx].Imaginary, _fileInfos[i].FileName);
-                    LbMouse.Visibility = Visibility.Visible;
-                    Plot.Refresh();
-                    return;
+                    var position = e.GetPosition(sender as UIElement);
+
+                    if ((px - position.X) * (px - position.X) + (py - position.Y) * (py - position.Y) < 16)
+                    {
+                        _moverSeriesIndex = i;
+                        _moverPointIndex = pointIdx;
+                        // place the highlight over the point of interest
+                        //_highlightedPoint.X = x;
+                        //_highlightedPoint.Y = y;
+                        //_highlightedPoint.IsVisible = true;
+
+                        //update the GUI to describe the highlighted point
+                        //labelValue.Location = new Point((int)HighlightedPoint.X + 10, (int)HighlightedPoint.Y - 20);
+                        //labelValue.Location = new Point((int)HighlightedPoint.X + 10, (int)HighlightedPoint.Y - 20);
+                        //labelValue.Text = $"{nearestPlot.[(int)nearestPoint?.index]}, {-Images[(int)nearestPoint?.index]}";
+
+                        LbMouse.Margin = new Thickness(position.X + 5, position.Y - 30, 0, 0);
+                        //LbMouse.Location = new Point((int)px + 10, (int)py + 10);
+                        LbMouse.Content = string.Format("[{0:F3}Hz] {1:F3}Ω, {2:F3}Ω\n{3}", _fileInfos[i].ZItems[pointIdx].Frequency, _fileInfos[i].ZItems[pointIdx].Real, _fileInfos[i].ZItems[pointIdx].Imaginary, _fileInfos[i].FileName);
+                        LbMouse.Visibility = Visibility.Visible;
+                        Plot.Refresh();
+                        return;
+                    }
+                }
+                catch (Exception ex)
+                {
+                    Debug.WriteLine(ex.StackTrace);
+                    Debug.WriteLine(ex.Message);
                 }
             }
 

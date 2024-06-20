@@ -131,60 +131,18 @@ namespace MZ21_ADCTester.Common
             ret.Name = "ZData";// + AppData.dataFileInfos.Count;
             ret.Path = filepath;
 
-            //StreamReader sr;
-            //try
-            //{
-            //    sr = new StreamReader(new FileStream(filepath, FileMode.Open, FileAccess.Read, FileShare.ReadWrite));
-            //}
-            //catch (Exception ex)
-            //{
-            //    Debug.WriteLine(ex.Message);
-            //    Debug.WriteLine(ex.StackTrace);
+            var eisData = ParseMBT(filepath);
+            if (eisData == null)
+            {
+                return null;
+            }
+            if(eisData.ZItems == null || eisData.ZItems.Count == 0)
+            {
+                return null;
+            }
 
-            //    return ret;
-            //}
-            //string s = sr.ReadLine();
-            //string format = s.Split(',')[0];
-            //string ver = s.Split(',')[1];
-
-            //if (format == "MFT Data File")
-            //{
-            //    switch (ver)
-            //    {
-            //        case "1.0.0.0":
-            //            //ret = ParseMFT_1_0_0_0(sr, ret);
-            //            break;
-            //        case "1.0.1.0":
-            //            //ParseMFT_1_0_1_0(sr, ref ret);
-            //            break;
-            //    }
-            //}
-            //else if (format == "MBT Data File")
-            //{
-            //    switch (ver)
-            //    {
-            //        case "1.0.0.0":
-            //            //ret = ParseMBT_1_0_0_0(sr, ret);
-            //            break;
-            //        case "1.0.1.0":
-            //            //ret = ParseMBT_1_0_1_0(sr, ret);
-            //            break;
-            //    }
-            //}
-            //else
-            //{
-            //    sr.Close();
-            var sw = Stopwatch.StartNew();
-            ret.EisData = ParseMBT(filepath);
+            ret.EisData = eisData;
             ret.EisData.SignalInfos = ParseMBTSampleData(filepath);
-            sw.Stop();
-            Console.WriteLine("222 :" + sw.Elapsed);
-                // TODO : 나중에 정리
-                //Debug.WriteLine("The format of this file is not \"MFT Data File\" format. filePath=" + filepath);
-                //}
-
-            //try { sr.Close(); } catch { }
-
             return ret;
         }
 
@@ -479,7 +437,7 @@ namespace MZ21_ADCTester.Common
                             var currs = new List<double>();
                             var volts = new List<double>();
 
-                            var pointsInCycle = samplingRate / freq;
+                            var pointsInCycle = 1024 / cycle;
 
                             var startIdx = 9;
                             for (int i = startIdx; i < 1024 + startIdx; i++)
