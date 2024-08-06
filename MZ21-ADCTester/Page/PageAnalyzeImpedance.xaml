@@ -8,24 +8,25 @@
              d:DesignHeight="800" d:DesignWidth="1200">
     <Grid Margin="10">
         <Grid.RowDefinitions>
-            <RowDefinition />
+            <RowDefinition Height="133*" />
+            <RowDefinition Height="23*"/>
         </Grid.RowDefinitions>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="190"/>
             <ColumnDefinition />
             <ColumnDefinition />
         </Grid.ColumnDefinitions>
-        <Grid>
+        <Grid Background="White" Grid.RowSpan="2">
             <Grid.RowDefinitions>
-                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="640"/>
                 <RowDefinition/>
             </Grid.RowDefinitions>
 
-            <StackPanel Orientation="Horizontal">
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,640">
                 <Button x:Name="BtnAddDataInfo" Content="열기" Height="25" VerticalAlignment="Top" Width="75" Click="BtnAddDataInfo_Click"/>
                 <!--<Button x:Name="BtnRemoveDataInfo" Content="제거" Height="30" VerticalAlignment="Top" Width="75" Click="BtnRemoveDataInfo_Click" Margin="5,0,0,0"/>-->
             </StackPanel>
-            <ListView x:Name="LvDataInfos" Grid.Row="1" VerticalContentAlignment="Stretch" Margin="0" AlternationCount="1000" DockPanel.Dock="Bottom" SelectionChanged="LvDataInfos_SelectionChanged">
+            <ListView x:Name="LvDataInfos" VerticalContentAlignment="Stretch" Margin="0,26,0,3" AlternationCount="1000" SelectionChanged="LvDataInfos_SelectionChanged">
                 <ListView.View>
                     <GridView>
                         <GridViewColumn>
@@ -42,11 +43,24 @@
                     </GridView>
                 </ListView.View>
             </ListView>
+
+            <!-- ListView 아래에 RadioButton을 추가하는 StackPanel -->
+            <Label x:Name="LbFileName" Content="FileName: " VerticalAlignment="Top" HorizontalAlignment="Left" Grid.Row="1" Height="114" Margin="2,24,0,0" Width="127" />
+            <Button x:Name="BtnCalcul" Content="CalCul" VerticalAlignment="Top" HorizontalAlignment="Left" Height="22" Width="58" Margin="130,26,0,0" Click="BtnCalcul_Click" Grid.Row="1"/>
+            <RadioButton x:Name="Rbtn_R" Content="Ref" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="3,2,0,0" IsChecked="True" Height="22" Width="36" Tag="0" Click="Rbtn_Ref_Click" Grid.Row="1" />
+            <RadioButton x:Name="Rbtn_SS" Content="Set/Set" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="56,2,0,0" Height="22" Width="57" Tag="1" Click="Rbtn_Ref_Click" Grid.Row="1"/>
+            <RadioButton x:Name="Rbtn_RS" Content="Ref/Set" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="131,2,0,0" Height="22" Width="57" Tag="2" Click="Rbtn_Ref_Click" Grid.Row="1"/>
         </Grid>
-        <TabControl Grid.Column="1" Margin="10,0,0,0">
+        <TabControl x:Name="TCMain" Grid.Column="1" Margin="10,0,0,0" Grid.RowSpan="2">
             <TabItem Header="Nyquist">
                 <Grid>
-                    <Panels:NyquistPlotFilePanel  x:Name="PnNyquistPlot" IsAutoScale="True" PointClick="PnNyquistPlot_PointClick" IsDrawLine="True"/>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="64*"/>
+                        <ColumnDefinition Width="11*"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="404*"/>
+                    </Grid.ColumnDefinitions>
+                    <Panels:NyquistPlotFilePanel  x:Name="PnNyquistPlot" IsAutoScale="True" PointClick="PnNyquistPlot_PointClick" Grid.ColumnSpan="4"/>
                 </Grid>
             </TabItem>
             <TabItem Header="Data">
@@ -68,9 +82,26 @@
                     </ListView>
                 </Grid>
             </TabItem>
+            <TabItem Header="Calcul">
+                <StackPanel x:Name="SpCalcul" Margin="0,0,-3,0" Orientation="Horizontal">
+                    <Grid Height="747" Width="241">
+                        <ListView x:Name="LvDiff" SelectionChanged="LvZData_SelectionChanged" Margin="0,0,0,0">
+                            <ListView.View>
+                                <GridView>
+                                    <GridViewColumn DisplayMemberBinding="{Binding Frequency }" Header="Freq(Hz)" />
+                                    <GridViewColumn DisplayMemberBinding="{Binding ZMagDiff }" Header="Z_Mag(%)" Width="80"/>
+                                    <GridViewColumn DisplayMemberBinding="{Binding ZPhaseDiff }" Header="Z_Phase(degree)" Width="100"/>
+                                </GridView>
+                            </ListView.View>
+                        </ListView>
+                    </Grid>
+                </StackPanel>
+
+            </TabItem>
+
         </TabControl>
 
-        <TabControl Grid.Column="2" Margin="10,0,0,0">
+        <TabControl Grid.Column="2" Margin="10,0,0,0" Grid.RowSpan="2">
             <TabItem Header="Sample">
                 <Grid>
                     <Grid.ColumnDefinitions>
@@ -94,7 +125,7 @@
                 </Grid>
             </TabItem>-->
         </TabControl>
-        <Grid Grid.Column="2">
+        <Grid Grid.Column="2" Grid.RowSpan="2">
 
         </Grid>
     </Grid>

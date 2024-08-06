@@ -106,7 +106,7 @@ namespace MZ21_ADCTester.Page
                     if (_selectedFreqIdx < 0)
                     {
                         LbSelectedFreqInfo.Content = "";
-                        PnSignalInfo.Values.Clear();
+                        //PnSignalInfo.Values.Clear();
                     }
                     else
                     {
@@ -195,11 +195,11 @@ namespace MZ21_ADCTester.Page
             try
             {
                 var status = new st_acia_status(0);
-                _mxzComm.ReadData(ref status);
+               // _mxzComm.ReadData(ref status);
                 var tStat = status.TestStatus;
 
                 var instData = new st_instantaneous_data(0);
-                _mxzComm.ReadData(ref instData);
+               // _mxzComm.ReadData(ref instData);
                 TbAuxVdc.Text = string.Format("{0:F6}", instData.VDCRMS);
                 TbAuxTemp.Text = string.Format("{0:F2}", instData.Temperature);
 
