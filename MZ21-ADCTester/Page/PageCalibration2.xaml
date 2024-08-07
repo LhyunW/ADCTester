@@ -80,6 +80,10 @@
                     <RadioButton x:Name="RbDecade10" Content="10 Decade" IsChecked="True"/>
                     <RadioButton x:Name="RbDecade6" Content="6 Decade" Margin="5,0,0,0"/>
                 </StackPanel>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="5,5,0,0">
+                    <Button x:Name="BtnLoad" Content="Load" Margin="0,0,10,0" Width="60" Click="BtnLoad_Click" />
+                    <Button x:Name="BtnSave" Content="Save" Width="60" Click="BtnSave_Click" />
+                </StackPanel>
                 <Border BorderBrush="Gray" BorderThickness="1" Margin="0,10,0,0" Padding="5">
                     <StackPanel>
                         <CheckBox x:Name="ChkbRange4A" Content="4A" IsChecked="True"/>

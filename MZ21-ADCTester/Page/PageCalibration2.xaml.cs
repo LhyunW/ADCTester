@@ -27,13 +27,20 @@ using MZ21_ADCTester.Common;
 using MZ21_ADCTester.Panel;
 
 using Complex = System.Numerics.Complex;
+using System.Runtime.InteropServices;
 namespace MZ21_ADCTester.Page
 {
     /// <summary>
     /// PageCalibration.xaml에 대한 상호 작용 논리
     /// </summary>
+    /// 
     public partial class PageCalibration2 : UserControl
     {
+        [DllImport("kernel32")]
+        private static extern long WritePrivateProfileString(string section, string key, string val, string filePath);
+        [DllImport("kernel32")]
+        private static extern int GetPrivateProfileString(string section, string key, string def, StringBuilder retVal, int size, string filePath);
+
         MxZCom _mxzComm;
         DispatcherTimer _calibTimer;
 
@@ -1235,6 +1242,71 @@ namespace MZ21_ADCTester.Page
             }
             var idxRange = CbLRange.SelectedIndex;
             ApplyL((CurrentRange)(idxRange + 1), induct);
+        }
+
+        private void BtnSave_Click(object sender, RoutedEventArgs e)
+        {
+            DateTime now = DateTime.Now;
+
+            Microsoft.Win32.SaveFileDialog dlg = new Microsoft.Win32.SaveFileDialog()
+            {
+                Title = "파일 저장",
+                Filter = "텍스트 파일 (*.ini)|*.ini|모든 파일 (*.*)|*.*",
+                FileName = string.Format("{0}{1:d2}{2:d2}_{3:d2}{4:d2}{5:d2}", now.Year, now.Month, now.Day, now.Hour, now.Minute, now.Second)
+            };
+            
+            dlg.ShowDialog();
+
+            //저장하기
+            WritePrivateProfileString("4A", "Check",  ChkbRange4A.IsChecked.ToString(), dlg.FileName);
+            WritePrivateProfileString("4A", "TestR",  TbRefResist4A.Text,               dlg.FileName);
+            WritePrivateProfileString("4A", "INputL", TbInputL4A.Text,                  dlg.FileName);
+
+            WritePrivateProfileString("2A", "Check", ChkbRange2A.IsChecked.ToString(),  dlg.FileName);
+            WritePrivateProfileString("2A", "TestR", TbRefResist2A.Text,                dlg.FileName);
+            WritePrivateProfileString("2A", "INputL", TbInputL2A.Text,                  dlg.FileName);
+
+            WritePrivateProfileString("400mA", "Check", ChkbRange400mA.IsChecked.ToString(), dlg.FileName);
+            WritePrivateProfileString("400mA", "TestR", TbRefResist400mA.Text,               dlg.FileName);
+            WritePrivateProfileString("400mA", "INputL", TbInputL400mA.Text,                 dlg.FileName);
+
+            WritePrivateProfileString("200mA", "Check", ChkbRange200mA.IsChecked.ToString(), dlg.FileName);
+            WritePrivateProfileString("200mA", "TestR", TbRefResist200mA.Text,               dlg.FileName);
+            WritePrivateProfileString("200mA", "INputL", TbInputL200mA.Text,                 dlg.FileName);
+        }
+
+        private void BtnLoad_Click(object sender, RoutedEventArgs e)
+        {
+            Microsoft.Win32.OpenFileDialog dlg = new Microsoft.Win32.OpenFileDialog()
+            {
+                Filter = "텍스트 파일 (*.ini)|*.ini|모든 파일 (*.*)|*.*"
+            };
+
+            dlg.ShowDialog();
+
+            ChkbRange4A.IsChecked = Convert.ToBoolean(GetValue(dlg.FileName, "4A", "Check", "True"));
+            TbRefResist4A.Text    = GetValue(dlg.FileName, "4A", "TestR", "0");
+            TbInputL4A.Text       = GetValue(dlg.FileName, "4A", "INputL", "0");
+
+            ChkbRange2A.IsChecked = Convert.ToBoolean(GetValue(dlg.FileName, "2A", "Check", "True"));
+            TbRefResist2A.Text    = GetValue(dlg.FileName, "2A", "TestR", "0");
+            TbInputL2A.Text       = GetValue(dlg.FileName, "2A", "INputL", "0");
+
+            ChkbRange400mA.IsChecked = Convert.ToBoolean(GetValue(dlg.FileName, "400mA", "Check", "True"));
+            TbRefResist400mA.Text    = GetValue(dlg.FileName, "400mA", "TestR", "0");
+            TbInputL400mA.Text       = GetValue(dlg.FileName, "400mA", "INputL", "0");
+
+            ChkbRange200mA.IsChecked = Convert.ToBoolean(GetValue(dlg.FileName, "200mA", "Check", "True"));
+            TbRefResist200mA.Text    = GetValue(dlg.FileName, "200mA", "TestR", "0");
+            TbInputL200mA.Text       = GetValue(dlg.FileName, "200mA", "INputL", "0");
+        }
+
+        public static string GetValue(string path, string Section, string Key, string Default)
+        {
+            StringBuilder temp = new StringBuilder(255);
+            int i = GetPrivateProfileString(Section, Key, Default, temp, 255, path);
+            if (temp != null && temp.Length > 0) return temp.ToString();
+            else return Default;
         }
 
         //public class ZCalibration
