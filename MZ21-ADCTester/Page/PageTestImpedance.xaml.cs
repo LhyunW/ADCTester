@@ -606,16 +606,7 @@ namespace MZ21_ADCTester.Page
                 Properties.Settings.Default.Temp = _battTemp;
                 Properties.Settings.Default.RangeSelectedIndex = CbTestRange.SelectedIndex;
                 Properties.Settings.Default.StartDelay = startDelay;
-                var strFreqs = "";
-                foreach (var freq in _freqList)
-                {
-                    if (strFreqs != "")
-                    {
-                        strFreqs += ",";
-                    }
-                    strFreqs += freq;
-                }
-                Properties.Settings.Default.Freqs = strFreqs;
+                Properties.Settings.Default.Freqs = string.Join(",", _freqList);
                 Properties.Settings.Default.Save();
 
                 BtnStartTest.Content = "STOP";
@@ -770,6 +761,22 @@ namespace MZ21_ADCTester.Page
             //    // 예를 들어, 텍스트 박스에 출력하거나 다른 작업을 수행할 수 있습니다.
             //    TbPath.Text = selectedFolderPath;
             //}
+        }
+
+        private void BtnShowExplorer_Click(object sender, RoutedEventArgs e)
+        {
+            OpenFolderInExplorer(TbPath.Text);
+        }
+
+        private void OpenFolderInExplorer(string folderPath)
+        {
+            if (!System.IO.Directory.Exists(folderPath))
+            {
+                MessageBox.Show($"Folder path does not exist: {folderPath}");
+                return;
+            }
+
+            Process.Start("explorer.exe", folderPath);
         }
     }
 }

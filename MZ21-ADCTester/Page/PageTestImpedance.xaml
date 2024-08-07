@@ -51,12 +51,19 @@
                 <StackPanel Orientation="Horizontal">
                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                         <StackPanel>
-                            <Label Content="Path"/>
-                            <TextBox x:Name="TbPath" Width="200" IsReadOnly="True"/>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <Label Content="Path"/>
+                                <Button x:Name="BtnShowExplorer" Grid.Column="1" Content="Explorer" VerticalAlignment="Center" Click="BtnShowExplorer_Click"/>
+                            </Grid>
+                            <TextBox x:Name="TbPath" Width="250" IsReadOnly="True"/>
                         </StackPanel>
-                        <StackPanel Margin="10,0,0,0">
+                        <StackPanel Margin="5,0,0,0">
                             <Label Content=""/>
-                            <Button x:Name="BtnPath" Content="..." Width="40" Click="BtnPath_Click" />
+                            <Button x:Name="BtnPath" Content="..." Width="40" Click="BtnPath_Click"/>
                         </StackPanel>
                     </StackPanel>
                 </StackPanel>

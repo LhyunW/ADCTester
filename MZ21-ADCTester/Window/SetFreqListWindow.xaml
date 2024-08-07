@@ -54,22 +54,30 @@
                         <Button Grid.Row="1" x:Name="BtnBuild" Content="Build" Height="40" Margin="0,5,0,0" Click="BtnBuild_Click"/>
                     </Grid>
                 </GroupBox>
-                <GroupBox Header="Manual">
+                <GroupBox Header="Manual" Margin="0,5,0,0">
                     <StackPanel>
                         <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
                             <Label Content="Frequency" Width="100"/>
                             <TextBox x:Name="TbInsertFreq" Text="4000.0" Width="70"/>
                             <Label Content="Hz"/>
                         </StackPanel>
-                        <Button Grid.Row="1" x:Name="BtnInsert" Content="Insert" Height="40" Margin="0,5,0,0" Click="BtnInsert_Click"/>
-                        <Button Grid.Row="1" x:Name="BtnDelete" Content="Delete" Height="40" Margin="0,5,0,0" Click="BtnDelete_Click"/>
-                        <Button Grid.Row="1" x:Name="BtnDeleteAll" Content="Delete All" Height="40" Margin="0,5,0,0" Click="BtnDeleteAll_Click"/>
+                        <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
+                            <Button Grid.Row="1" x:Name="BtnInsert" Content="Insert" Height="40" Click="BtnInsert_Click" Width="60"/>
+                            <Button Grid.Row="1" x:Name="BtnDelete" Content="Delete" Height="40" Margin="5,0,0,0" Click="BtnDelete_Click" Width="60"/>
+                            <Button Grid.Row="1" x:Name="BtnDeleteAll" Content="Delete All" Height="40" Margin="5,0,0,0" Click="BtnDeleteAll_Click" Width="60"/>
+                        </StackPanel>
+                    </StackPanel>
+                </GroupBox>
+                <GroupBox Header="Preset" Margin="0,5,0,0">
+                    <StackPanel Orientation="Horizontal">
+                        <Button Grid.Row="1" x:Name="BtnSave" Content="Save" Height="40" Margin="0,5,0,0" Width="60" Click="BtnSave_Click"/>
+                        <Button Grid.Row="1" x:Name="BtnOpen" Content="Open" Height="40" Margin="5,5,0,0" Width="60" Click="BtnOpen_Click"/>
                     </StackPanel>
                 </GroupBox>
             </StackPanel>
             <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right">
-                <Button x:Name="BtnApply" Content="Apply" Width="75" Height="20" VerticalAlignment="Bottom" Click="BtnApply_Click"/>
-                <Button x:Name="BtnCancel" Content="Cancel" Width="75" Margin="5,0,0,0" Click="BtnCancel_Click"/>
+                <Button x:Name="BtnApply" Content="Apply" Width="75" Height="30" VerticalAlignment="Bottom" Click="BtnApply_Click"/>
+                <Button x:Name="BtnCancel" Content="Cancel" Width="75" Margin="5,0,0,0" Click="BtnCancel_Click" Height="30"/>
             </StackPanel>
         </Grid>
     </Grid>

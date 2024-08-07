@@ -12,10 +12,13 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
 using System.Collections.ObjectModel;
+using System.IO;
 
 using Mintech.Device.MxZ;
 
 using MZ21_ADCTester.ViewModel;
+using Microsoft.Win32;
+
 namespace MZ21_ADCTester
 {
     /// <summary>
@@ -57,6 +60,18 @@ namespace MZ21_ADCTester
         public SetFreqListWindow()
         {
             InitializeComponent();
+
+            _saveDlg = new SaveFileDialog();
+            _saveDlg.Filter = "Freq files (*.freq)|*.freq";
+            _saveDlg.InitialDirectory = AppDomain.CurrentDomain.BaseDirectory
+                + (Directory.Exists(AppDomain.CurrentDomain.BaseDirectory + "Freqs") ? "Freqs" : "");
+
+            _openDlg = new OpenFileDialog();
+            _openDlg.Filter = "All files (*.*)|*.*|Freq files (*.freq)|*.freq";
+            _openDlg.FilterIndex = 1;
+            _openDlg.InitialDirectory = AppDomain.CurrentDomain.BaseDirectory
+                + (Directory.Exists(AppDomain.CurrentDomain.BaseDirectory + "Freqs") ? "Freqs" : "");
+            _openDlg.RestoreDirectory = true;
         }
 
         private void BtnBuild_Click(object sender, RoutedEventArgs e)
@@ -307,8 +322,80 @@ namespace MZ21_ADCTester
             return ret;
         }
 
+        SaveFileDialog _saveDlg;
+        OpenFileDialog _openDlg;
+        private void BtnSave_Click(object sender, RoutedEventArgs e)
+        {
+            if (!Directory.Exists(AppDomain.CurrentDomain.BaseDirectory + "Freqs"))
+            {
+                Directory.CreateDirectory(AppDomain.CurrentDomain.BaseDirectory + "Freqs");
+            }
 
+            if (_saveDlg.ShowDialog() == true)
+            {
+                // 파일 경로를 가져와서 필요한 작업 수행
+                string filePath = _saveDlg.FileName;
+                SaveFrequencyPreset(filePath, freqList);
+            }
+        }
 
+        private void BtnOpen_Click(object sender, RoutedEventArgs e)
+        {
+            // 프로그램 시작 디렉토리로 'Freqs' 폴더가 없으면 폴더 생성
+            if (!Directory.Exists(AppDomain.CurrentDomain.BaseDirectory + "Freqs"))
+            {
+                Directory.CreateDirectory(AppDomain.CurrentDomain.BaseDirectory + "Freqs");
+            }
+
+            if (_openDlg.ShowDialog() == true)
+            {
+                var testFreqs = OpenFrequencyPreset(_openDlg.FileName);
+                if (testFreqs != null)
+                {
+                    FreqList = testFreqs.Select(x => x.Frequency).ToList();
+                }
+                else
+                {
+                    MessageBox.Show("The selected file is not in the correct format.", "Invalid File Format", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+            }
+        }
+
+        private void SaveFrequencyPreset(string filePath, ObservableCollection<ListItemFreq> testFreqs)
+        {
+            using (var sw = new StreamWriter(filePath, false, Encoding.UTF8))
+            {
+                for (int index = 0; index < testFreqs.Count; index++)
+                {
+                    var testFreq = testFreqs[index];
+                    sw.WriteLine($"{testFreq.Frequency},{testFreq.Cycle}");
+                }
+            }
+        }
+
+        private ObservableCollection<ListItemFreq> OpenFrequencyPreset(string filePath)
+        {
+            var ret = new ObservableCollection<ListItemFreq>();
+            using (StreamReader sr = new StreamReader(filePath))
+            {
+                try
+                {
+                    int no = 1;
+                    while (!sr.EndOfStream)
+                    {
+                        string s = sr.ReadLine();
+                        string[] line = s.Split(',');
+                        ret.Add(new ListItemFreq(no, double.Parse(line[0]), double.Parse(line[1])));
+                        no++;
+                    }
+                }
+                catch
+                {
+                    return null;
+                }
+            }
+            return ret;
+        }
         //private void btnInsert_Click(object sender, EventArgs e)
         //{
         //    if (freqList == null)

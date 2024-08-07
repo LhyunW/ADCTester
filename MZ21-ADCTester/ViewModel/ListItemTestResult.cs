@@ -38,13 +38,13 @@ namespace MZ21_ADCTester.ViewModel
     {
         public int No { get; set; }
         public double Frequency { get; set; }
-        public double Skip { get; set; }
+        public double Cycle { get; set; }
 
-        public ListItemFreq(int no, double freq, double skip)
+        public ListItemFreq(int no, double freq, double cycle)
         {
             No = no;
             Frequency = freq;
-            Skip = skip;
+            Cycle = cycle;
         }
     }
 }
