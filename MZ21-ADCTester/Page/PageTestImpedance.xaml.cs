@@ -27,6 +27,7 @@ using SampleData = Mintech.EIS.SampleData;
 using MZ21_ADCTester.Common;
 using MZ21_ADCTester.ViewModel;
 using MZ21_ADCTester.Panel;
+using DevExpress.Pdf.ContentGeneration.Interop;
 namespace MZ21_ADCTester.Page
 {
     /// <summary>
@@ -34,6 +35,12 @@ namespace MZ21_ADCTester.Page
     /// </summary>
     public partial class PageTestImpedance : UserControl
     {
+        //lhw
+        Stopwatch TimeWatch; 
+        Stopwatch AllTimeWatch;
+        Thread TimeThread;
+        bool bTimeThread;
+
         MxZCom _mxzComm;
         TestResult _testResult;
 
@@ -163,6 +170,11 @@ namespace MZ21_ADCTester.Page
             _timer.Interval = TimeSpan.FromMilliseconds(500);    //시간간격 설정
             _timer.Tick += new EventHandler(MainUITimerTick);    //이벤트 추가
             _timer.Start();
+
+            _StartTimer = new DispatcherTimer();                      //검사 시간 Time 생성 lhw
+            _StartTimer.Interval = TimeSpan.FromMilliseconds(1000);   //시간간격 설정
+            _StartTimer.Tick += new EventHandler(TimeViewTimerTick);  //이벤트 추가
+
         }
 
         public void RefreshFreqList()
@@ -195,11 +207,11 @@ namespace MZ21_ADCTester.Page
             try
             {
                 var status = new st_acia_status(0);
-               // _mxzComm.ReadData(ref status);
+                _mxzComm.ReadData(ref status);
                 var tStat = status.TestStatus;
 
                 var instData = new st_instantaneous_data(0);
-               // _mxzComm.ReadData(ref instData);
+                _mxzComm.ReadData(ref instData);
                 TbAuxVdc.Text = string.Format("{0:F6}", instData.VDCRMS);
                 TbAuxTemp.Text = string.Format("{0:F2}", instData.Temperature);
 
@@ -271,8 +283,20 @@ namespace MZ21_ADCTester.Page
                     {
                         Util.WriteEisDataFile(_testResult, _mxzComm.HostName);
                         Util.WriteMBTEisDataFile(_testResult, _mxzComm.HostName);
-                        _isTesting = false;
 
+                        //Time Stop Watch Stop - lhw
+                        TimeWatch.Stop();
+
+                        //Loop Cnt 만큼 반복 횟수 확인.
+                        if (LoopCount != Convert.ToInt16(TbLoop.Text))
+                        {
+                            StartLoopFunc();
+                            return;
+                        }
+                        AllTimeWatch.Stop();
+                        bTimeThread = false;
+
+                        _isTesting = false;
                         BtnStartTest.Content = "START";
                         //timer.Stop();
                         //timer = null;
@@ -280,6 +304,8 @@ namespace MZ21_ADCTester.Page
                         {
                             CbTestRange.SelectedIndex = (CbTestRange.SelectedIndex + 1) % 4;
                         }
+
+                        TbLoop.IsEnabled = true;
                     }
                 }
             }
@@ -289,6 +315,41 @@ namespace MZ21_ADCTester.Page
                 Debug.WriteLine(ex.StackTrace);
             }
         }
+
+        private void TimeViewTimerTick(object sender, EventArgs e)
+        {
+            //lhw
+            try
+            {
+                LbTime.Content = TimeWatch.Elapsed.ToString(@"hh\:mm\:ss");
+                LbAllTime.Content = AllTimeWatch.Elapsed.ToString(@"hh\:mm\:ss");
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine(ex.Message);
+            }
+        }
+
+        //private void TimeViewTimerTick()
+        //{
+        //    //lhw
+        //    try
+        //    {
+        //        while(bTimeThread)
+        //        {
+        //            this.Dispatcher.Invoke(new Action(() =>
+        //            {
+        //                LbTime.Content = TimeWatch.Elapsed.ToString(@"hh\:mm\:ss");
+        //                LbAllTime.Content = AllTimeWatch.Elapsed.ToString();
+        //                Thread.Sleep(1000);
+        //            }));
+        //        }
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        Debug.WriteLine(ex.Message);
+        //    }
+        //}
 
         private void BtnConnect_Click(object sender, RoutedEventArgs e)
         {
@@ -530,6 +591,8 @@ namespace MZ21_ADCTester.Page
         bool _isTesting;
         int _lastFinStepIdx;
         DispatcherTimer _timer;
+        DispatcherTimer _StartTimer;    //검사 소요 시간 Timer - lhw
+
         private void BtnStartTest_Click(object sender, RoutedEventArgs e)
         {
             float startDelay;
@@ -564,11 +627,69 @@ namespace MZ21_ADCTester.Page
                 cond.Freq_List[i] = freqItem;
             }
 
+            //lhw
+            LoopCount = 1;
+            TimeWatch = Stopwatch.StartNew();
+            AllTimeWatch = Stopwatch.StartNew();
+            _StartTimer.Start();
+            //TimeThread = new Thread(TimeViewTimerTick);
+            //bTimeThread = true;
+            //TimeThread.Start();
+
             _mxzComm.WriteData(cond);
+
+            TbLoop.IsEnabled = false;
 
             _isTesting = true;
             _lastFinStepIdx = -1;
             BtnStartTest.Content = "STOP";
+        }
+
+
+        //Loop 반복용 Start Func
+        int LoopCount = 0;
+        private void StartLoopFunc()
+        {
+            //lhw
+            float startDelay;
+            if (!float.TryParse(TbTestStartDelay.Text, out startDelay))
+            {
+                MessageBox.Show("올바른 Delay 값을 입력하세요.");
+                return;
+            }
+
+            _zDataListItems?.Clear();
+            _testResult = new TestResult();
+
+            st_eis_test_procedure_condition cond = new st_eis_test_procedure_condition(0);
+            cond.Type = 1;
+            cond.EIS_Method = 1;
+            cond.Range = (byte)(CbTestRange.SelectedIndex == 0 ? CurrentRange.I4A
+                              : CbTestRange.SelectedIndex == 1 ? CurrentRange.I2A
+                              : CbTestRange.SelectedIndex == 2 ? CurrentRange.I400mA
+                              : CurrentRange.I200mA);
+            cond.Test_Repeat = 1;
+            cond.Start_Delay = startDelay;
+            cond.Start_Freq = (float)_freqList.First();
+            cond.End_Freq = (float)_freqList.Last();
+            cond.Density = 6;
+            cond.Step_Count = (ushort)_freqList.Count;
+            cond.Freq_List = new st_freq_item[200];
+            for (int i = 0; i < _freqList.Count; i++)
+            {
+                var freqItem = new st_freq_item(0);
+                freqItem.Skip = 0;
+                freqItem.Frequency = (float)_freqList[i];
+                cond.Freq_List[i] = freqItem;
+            }
+
+            LoopCount++;
+            //Time Watch 재측정 시작
+            TimeWatch = Stopwatch.StartNew();
+
+            _mxzComm.WriteData(cond);
+
+            _lastFinStepIdx = -1;
         }
 
         CalibrationFactorWindow _cbWindow;
