@@ -281,7 +281,9 @@ namespace MZ21_ADCTester.Page
 
                     if (status.TestLastFinStepIdx + 1 == status.TestStepCnt)
                     {
-                        Util.WriteEisDataFile(_testResult, _mxzComm.HostName);
+                        //lhw
+                        //저장 안되게 막음 24.08.08 - H/W 이승준 대리
+                        //Util.WriteEisDataFile(_testResult, _mxzComm.HostName); 
                         Util.WriteMBTEisDataFile(_testResult, _mxzComm.HostName);
 
                         //Time Stop Watch Stop - lhw
