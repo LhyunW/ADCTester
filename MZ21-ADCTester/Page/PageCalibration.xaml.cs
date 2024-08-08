@@ -29,6 +29,7 @@ using MZ21_ADCTester.Common;
 using MZ21_ADCTester.Panel;
 
 using Complex = System.Numerics.Complex;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement.Window;
 namespace MZ21_ADCTester.Page
 {
     /// <summary>
@@ -1176,6 +1177,26 @@ namespace MZ21_ADCTester.Page
                 return;
             }
             ApplyL(induct);
+        }
+
+        private void BtnMux_Click(object sender, RoutedEventArgs e)
+        {
+            BtnMux.IsEnabled = false;
+            var ParentWindow = System.Windows.Window.GetWindow(this);
+
+            MuxConnectWindow mcw = new MuxConnectWindow()
+            {
+                Owner = ParentWindow,
+                WindowStartupLocation = WindowStartupLocation.CenterOwner
+            };
+
+            mcw.Show();
+
+            // 대화상자 닫힐 때 버튼을 다시 활성화하는 이벤트 핸들러 추가
+            mcw.Closed += (s, args) =>
+            {
+                BtnMux.IsEnabled = true;
+            };
         }
 
         //public class ZCalibration
