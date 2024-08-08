@@ -386,12 +386,14 @@ namespace MZ21_ADCTester.Page
             for (int i = 0; i < 4; i++) // 체크박스 확인 후 교정 조건 추가
             {
                 if ((i == 0 && ChkbRange4A.IsChecked == true)
-                    || (i == 1 && ChkbRange2A.IsChecked == true)
-                    || (i == 2 && ChkbRange400mA.IsChecked == true)
-                    || (i == 3 && ChkbRange200mA.IsChecked == true))
+                 || (i == 1 && ChkbRange2A.IsChecked == true)
+                 || (i == 2 && ChkbRange400mA.IsChecked == true)
+                 || (i == 3 && ChkbRange200mA.IsChecked == true))
                 {
-                    var cond = GetCond(i == 0 ? CurrentRange.I4A : i == 1 ? CurrentRange.I2A
-                        : i == 2 ? CurrentRange.I400mA : CurrentRange.I200mA);
+                    var cond = GetCond(i == 0 ? CurrentRange.I4A 
+                                     : i == 1 ? CurrentRange.I2A
+                                     : i == 2 ? CurrentRange.I400mA 
+                                              : CurrentRange.I200mA);
                     if (cond == null)
                         return;
                     _conditions.Add(cond);
@@ -466,7 +468,8 @@ namespace MZ21_ADCTester.Page
             var reference = new List<MZItem>();
             for (int i = 0; i < _checkFreq.Count; i++)
             {
-                reference.Add(new MZItem(_checkFreq[i], resist, 0));
+                //mΩ -> Ω 단위 변경 계산 - lhw
+                reference.Add(new MZItem(_checkFreq[i], resist / 1000, 0));
             }
 
             return new CalibCondition(range, resist, induct, reference);
