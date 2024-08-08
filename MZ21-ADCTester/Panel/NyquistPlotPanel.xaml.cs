@@ -115,7 +115,7 @@ namespace MZ21_ADCTester.Panel
             Plot.Plot.XAxis.LabelStyle(null, null, 12);
             Plot.Plot.YAxis.Label("-Z_im(Ω)");
             Plot.Plot.YAxis.LabelStyle(null, null, 12);
-            Plot.IsEnabled = false;
+            //Plot.IsEnabled = false;
             if (System.ComponentModel.DesignerProperties.GetIsInDesignMode(this))
             {
                 SetInitValues();
@@ -223,6 +223,8 @@ namespace MZ21_ADCTester.Panel
             {
                 return;
             }
+
+           
 
             var lim = plots[0].GetAxisLimits();
             var xMax = lim.XMax;
@@ -342,6 +344,7 @@ namespace MZ21_ADCTester.Panel
         private void CbAutoScale_Click(object sender, RoutedEventArgs e)
         {
             IsAutoScale = (bool)CbAutoScale.IsChecked;
+            Plot.IsEnabled = !(bool)CbAutoScale.IsChecked;
         }
 
         private void CbLine_Click(object sender, RoutedEventArgs e)
