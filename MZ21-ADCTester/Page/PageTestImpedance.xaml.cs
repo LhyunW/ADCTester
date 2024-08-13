@@ -38,13 +38,13 @@ namespace MZ21_ADCTester.Page
         //lhw
         Stopwatch TimeWatch; 
         Stopwatch AllTimeWatch;
-        Thread TimeThread;
-        bool bTimeThread;
 
         MxZCom _mxzComm;
         TestResult _testResult;
 
         bool _isPossibleRefresh;
+        bool bStopFlag;
+
         //List<double> _freqList = new List<double>() {
         //        4000.0000, 3981.0700, 3162.2800, 2511.8880, 1995.2600,
         //        1584.8900, 1258.9300, 1000.0000,  794.3280,  630.9569,
@@ -218,9 +218,7 @@ namespace MZ21_ADCTester.Page
                 LbTestStepNum.Content = (status.TestLastFinStepIdx + 1) + "/" + status.TestStepCnt;
 
                 TbTestType.Text = Util.GetEnumDescription((TestType)tStat.Type);
-
                 TbTestStat.Text = Util.GetEnumDescription((State)tStat.Test);
-
                 TbTestStep.Text = Util.GetEnumDescription((TestState)tStat.Step);
 
                 if (_isTesting)
@@ -279,8 +277,10 @@ namespace MZ21_ADCTester.Page
                         PnNyquistPlot.SetValues(zDatasList);
                     }
 
-                    if (status.TestLastFinStepIdx + 1 == status.TestStepCnt)
+                    if (status.TestLastFinStepIdx + 1 == status.TestStepCnt || bStopFlag)
                     {
+                        bStopFlag = false;
+
                         //lhw
                         //저장 안되게 막음 24.08.08 - H/W 이승준 대리
                         //Util.WriteEisDataFile(_testResult, _mxzComm.HostName); 
@@ -296,7 +296,6 @@ namespace MZ21_ADCTester.Page
                             return;
                         }
                         AllTimeWatch.Stop();
-                        bTimeThread = false;
 
                         _isTesting = false;
                         BtnStartTest.Content = "START";
@@ -601,6 +600,12 @@ namespace MZ21_ADCTester.Page
             if (!float.TryParse(TbTestStartDelay.Text, out startDelay))
             {
                 MessageBox.Show("올바른 Delay 값을 입력하세요.");
+                return;
+            }
+
+            if(BtnStartTest.Content.Equals("STOP"))
+            {
+                bStopFlag = true;
                 return;
             }
 

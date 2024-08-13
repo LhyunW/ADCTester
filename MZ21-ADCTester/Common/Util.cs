@@ -469,6 +469,8 @@ namespace MZ21_ADCTester.Common
                 file.Write(samplingRate + ",");
                 file.Write(stepResItem.StepDuration + ","); // Time
 
+                if (i > tRes.RawData.Count-1) break;
+
                 var tResItems = tRes.RawData[i];
                 foreach (VDCItem item in tResItems)
                 {

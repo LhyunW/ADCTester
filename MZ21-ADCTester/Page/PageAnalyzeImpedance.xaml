@@ -85,7 +85,7 @@
             <TabItem Header="Calcul">
                 <StackPanel x:Name="SpCalcul" Margin="0,0,-3,0" Orientation="Horizontal">
                     <Grid Height="747" Width="241">
-                        <ListView x:Name="LvDiff" SelectionChanged="LvZData_SelectionChanged" Margin="0,0,0,0">
+                        <ListView x:Name="LvDiff" Margin="0,0,0,0">
                             <ListView.View>
                                 <GridView>
                                     <GridViewColumn DisplayMemberBinding="{Binding Frequency }" Header="Freq(Hz)" />
@@ -94,6 +94,8 @@
                                 </GridView>
                             </ListView.View>
                         </ListView>
+                            <StackPanel x:Name="SpResult" Orientation="Vertical" Width="234">
+                            </StackPanel>
                     </Grid>
                 </StackPanel>
             </TabItem>
