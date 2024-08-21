@@ -55,12 +55,13 @@
             <TabItem Header="Nyquist">
                 <Grid>
                     <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="64*"/>
+                        <ColumnDefinition Width="62*"/>
                         <ColumnDefinition Width="11*"/>
                         <ColumnDefinition Width="Auto"/>
-                        <ColumnDefinition Width="404*"/>
+                        <ColumnDefinition Width="56*"/>
+                        <ColumnDefinition Width="333*"/>
                     </Grid.ColumnDefinitions>
-                    <Panels:NyquistPlotFilePanel  x:Name="PnNyquistPlot" IsAutoScale="True" PointClick="PnNyquistPlot_PointClick" Grid.ColumnSpan="4"/>
+                    <Panels:NyquistPlotFilePanel  x:Name="PnNyquistPlot" IsAutoScale="True" PointClick="PnNyquistPlot_PointClick" Grid.ColumnSpan="5"/>
                 </Grid>
             </TabItem>
             <TabItem Header="Data">
@@ -94,8 +95,6 @@
                                 </GridView>
                             </ListView.View>
                         </ListView>
-                            <StackPanel x:Name="SpResult" Orientation="Vertical" Width="234">
-                            </StackPanel>
                     </Grid>
                 </StackPanel>
             </TabItem>

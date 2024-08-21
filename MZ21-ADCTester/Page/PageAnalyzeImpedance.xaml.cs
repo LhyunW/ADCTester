@@ -376,7 +376,7 @@ namespace MZ21_ADCTester.Page
             DataGrid dataGrid = new DataGrid
             {
                 Name = $"DGResult{1}",
-                Height = 66,
+                Height = 90,
                 CanUserAddRows = false,
                 AutoGenerateColumns = false,
                 HeadersVisibility = DataGridHeadersVisibility.Column,
@@ -401,8 +401,10 @@ namespace MZ21_ADCTester.Page
             // 데이터 소스 생성 및 추가
             var dataSource = new ObservableCollection<AbsCalCul>
             {
-                new AbsCalCul { name = "Mag.diff(%)", value = value[0] },
-                new AbsCalCul { name = "Phase(degree)", value = value[1] }
+                new AbsCalCul { name = "Zreal_diff(%)", value = string.Format("{0:0.00}", value[2]) },
+                new AbsCalCul { name = "Mag.diff(%)", value = string.Format("{0:0.00}", value[0]) },
+                new AbsCalCul { name = "Phase(degree)", value = string.Format("{0:0.00}", value[1]) }
+
             };
 
             dataGrid.ItemsSource = dataSource;
@@ -440,7 +442,7 @@ namespace MZ21_ADCTester.Page
                 DataGrid dataGrid = new DataGrid
                 {
                     Name = $"DGResult{i + 1}",
-                    Height = 66,
+                    Height = 90,
                     CanUserAddRows = false,
                     AutoGenerateColumns = false,
                     HeadersVisibility = DataGridHeadersVisibility.Column,
@@ -464,10 +466,11 @@ namespace MZ21_ADCTester.Page
 
                 // 데이터 소스 생성 및 추가
                 var dataSource = new ObservableCollection<AbsCalCul>
-            {
-                new AbsCalCul { name = "Mag.diff(%)", value = value[i,0] },
-                new AbsCalCul { name = "Phase(degree)", value = value[i,1] }
-            };
+                {
+                    new AbsCalCul { name = "Zreal_diff(%)", value = string.Format("{0:0.00}", value[i,2]) },
+                    new AbsCalCul { name = "Mag.diff(%)", value = string.Format("{0:0.00}", value[i,0]) },
+                    new AbsCalCul { name = "Phase(degree)", value = string.Format("{0:0.00}", value[i,1]) }
+                };
 
                 dataGrid.ItemsSource = dataSource;
 
@@ -561,6 +564,7 @@ namespace MZ21_ADCTester.Page
                     LoadDataInfos();
                     double[] Value = CalCulRate.CalculRator(_dataFileInfos, RbtnSelectIndex);
                     UICreate(Value);
+                    LvDiff.ItemsSource = CalCulRate.HzDiffFunc(_dataFileInfos);
                 }
             }
 
@@ -612,6 +616,7 @@ namespace MZ21_ADCTester.Page
                 else
                 {
                     nChannel--;
+
                     double[,] Value = CalCulRate.ChannelResultCreate(nChannel);
                     UICreate(Value);
 
