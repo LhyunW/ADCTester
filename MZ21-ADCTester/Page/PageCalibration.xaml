@@ -64,7 +64,6 @@
                         <Label Content="IP Address" HorizontalAlignment="Left"/>
                         <CheckBox x:Name="ChkbChangeIP" Content="Change IP" IsChecked="True"/>
                         <TextBox x:Name="TbIPAddress" Text="192.168.1.100"/>
-                        <Button x:Name="BtnMux" Content="MUX" Margin="0,5,0,0" Width="70" Click="BtnMux_Click"/>
                     </StackPanel>
                     <StackPanel VerticalAlignment="Top" Margin="5,0,0,0">
                         <Label Content="Repeat" Margin="-5,0,0,0" HorizontalAlignment="Left"/>
