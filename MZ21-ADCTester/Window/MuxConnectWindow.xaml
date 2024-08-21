@@ -5,9 +5,13 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:MZ21_ADCTester"
         mc:Ignorable="d"
-        Title="Mux Connect" Height="600" Width="600">
+        Title="Mux Connect" Height="600" Width="600" Closed="Window_Closed">
     <Grid>
-        <StackPanel>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="253*"/>
+            <ColumnDefinition Width="47*"/>
+        </Grid.ColumnDefinitions>
+        <StackPanel Grid.ColumnSpan="2">
             <GroupBox Header="접속" Height="120">
                 <StackPanel>
                     <StackPanel x:Name="PNTcp" Orientation="Horizontal" Margin="0,0,0,-5">

@@ -151,5 +151,10 @@ namespace MZ21_ADCTester
             else if (nTag == 2) DataSend("MUX 3" + "\n");
             else if (nTag == 3) DataSend("MUX 4" + "\n");
         }
+
+        private void Window_Closed(object sender, EventArgs e)
+        {
+            _breceiveThread = false;
+        }
     }
 }
