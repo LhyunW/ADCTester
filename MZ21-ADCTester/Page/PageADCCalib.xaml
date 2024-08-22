@@ -58,6 +58,7 @@
                     <StackPanel VerticalAlignment="Top" Margin="5,0,0,0">
                         <Label Content="ADC Freq(Hz)"/>
                         <TextBox x:Name="TbADCFreq" Text="0.0" ToolTip="0.01 ~ 20000.0" LostFocus="TbADCFreq_LostFocus"/>
+                        <Button x:Name="BtnMux" Content="MUX" Margin="0,5,0,0" Width="70" Click="BtnMux_Click"/>
                     </StackPanel>
                 </StackPanel>
             </GroupBox>
