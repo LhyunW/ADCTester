@@ -13,17 +13,18 @@
         </Grid.RowDefinitions>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="190"/>
-            <ColumnDefinition />
-            <ColumnDefinition />
+            <ColumnDefinition/>
+            <ColumnDefinition/>
         </Grid.ColumnDefinitions>
         <Grid Background="White" Grid.RowSpan="2">
             <Grid.RowDefinitions>
-                <RowDefinition Height="640"/>
+                <RowDefinition Height="Auto"/>
                 <RowDefinition/>
             </Grid.RowDefinitions>
 
             <StackPanel Orientation="Horizontal" Margin="0,0,0,640">
                 <Button x:Name="BtnAddDataInfo" Content="열기" Height="25" VerticalAlignment="Top" Width="75" Click="BtnAddDataInfo_Click"/>
+                <Button x:Name="BtnFileClear" Content="Clear" Height="25" VerticalAlignment="Top" Width="75" Click="BtnFileClear_Click" Margin="38,0,0,0"/>
                 <!--<Button x:Name="BtnRemoveDataInfo" Content="제거" Height="30" VerticalAlignment="Top" Width="75" Click="BtnRemoveDataInfo_Click" Margin="5,0,0,0"/>-->
             </StackPanel>
             <ListView x:Name="LvDataInfos" VerticalContentAlignment="Stretch" Margin="0,26,0,3" AlternationCount="1000" SelectionChanged="LvDataInfos_SelectionChanged">
@@ -45,7 +46,7 @@
             </ListView>
 
             <!-- ListView 아래에 RadioButton을 추가하는 StackPanel -->
-            <Label x:Name="LbFileName" Content="FileName: " VerticalAlignment="Top" HorizontalAlignment="Left" Grid.Row="1" Height="114" Margin="2,24,0,0" Width="127" />
+            <Label x:Name="LbFileName" Content="FileName: " VerticalAlignment="Top" HorizontalAlignment="Left" Grid.Row="1" Height="89" Margin="2,24,0,0" Width="127" />
             <Button x:Name="BtnCalcul" Content="CalCul" VerticalAlignment="Top" HorizontalAlignment="Left" Height="22" Width="58" Margin="130,26,0,0" Click="BtnCalcul_Click" Grid.Row="1"/>
             <RadioButton x:Name="Rbtn_R" Content="Ref" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="3,2,0,0" IsChecked="True" Height="22" Width="36" Tag="0" Click="Rbtn_Ref_Click" Grid.Row="1" />
             <RadioButton x:Name="Rbtn_SS" Content="Set/Set" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="56,2,0,0" Height="22" Width="57" Tag="1" Click="Rbtn_Ref_Click" Grid.Row="1"/>
@@ -55,12 +56,13 @@
             <TabItem Header="Nyquist">
                 <Grid>
                     <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="64*"/>
+                        <ColumnDefinition Width="62*"/>
                         <ColumnDefinition Width="11*"/>
                         <ColumnDefinition Width="Auto"/>
-                        <ColumnDefinition Width="404*"/>
+                        <ColumnDefinition Width="56*"/>
+                        <ColumnDefinition Width="333*"/>
                     </Grid.ColumnDefinitions>
-                    <Panels:NyquistPlotFilePanel  x:Name="PnNyquistPlot" IsAutoScale="True" PointClick="PnNyquistPlot_PointClick" Grid.ColumnSpan="4"/>
+                    <Panels:NyquistPlotFilePanel  x:Name="PnNyquistPlot" IsAutoScale="True" PointClick="PnNyquistPlot_PointClick" Grid.ColumnSpan="5"/>
                 </Grid>
             </TabItem>
             <TabItem Header="Data">
@@ -85,7 +87,7 @@
             <TabItem Header="Calcul">
                 <StackPanel x:Name="SpCalcul" Margin="0,0,-3,0" Orientation="Horizontal">
                     <Grid Height="747" Width="241">
-                        <ListView x:Name="LvDiff" SelectionChanged="LvZData_SelectionChanged" Margin="0,0,0,0">
+                        <ListView x:Name="LvDiff" Margin="0,0,0,0">
                             <ListView.View>
                                 <GridView>
                                     <GridViewColumn DisplayMemberBinding="{Binding Frequency }" Header="Freq(Hz)" />
@@ -96,10 +98,10 @@
                         </ListView>
                     </Grid>
                 </StackPanel>
-
             </TabItem>
-
         </TabControl>
+
+        <GridSplitter Grid.Column="1" Width="7" Grid.RowSpan="2"/>
 
         <TabControl Grid.Column="2" Margin="10,0,0,0" Grid.RowSpan="2">
             <TabItem Header="Sample">
@@ -125,8 +127,7 @@
                 </Grid>
             </TabItem>-->
         </TabControl>
-        <Grid Grid.Column="2" Grid.RowSpan="2">
 
-        </Grid>
+        <GridSplitter Grid.Column="2" Width="7" HorizontalAlignment="Left" Grid.RowSpan="2"/>
     </Grid>
 </UserControl>

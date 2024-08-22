@@ -1,0 +1,57 @@
+﻿<Window x:Class="MZ21_ADCTester.MuxConnectWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:MZ21_ADCTester"
+        mc:Ignorable="d"
+        Title="Mux Connect" Height="600" Width="600" Closed="Window_Closed">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="253*"/>
+            <ColumnDefinition Width="47*"/>
+        </Grid.ColumnDefinitions>
+        <StackPanel Grid.ColumnSpan="2">
+            <GroupBox Header="접속" Height="120">
+                <StackPanel>
+                    <StackPanel x:Name="PNTcp" Orientation="Horizontal" Margin="0,0,0,-5">
+                        <StackPanel Width="67">
+                            <Label Content="HostName" VerticalAlignment="Center" Height="25" Margin="0,0,0,5"/>
+                            <Label Content="Port" VerticalAlignment="Center" Height="25"/>
+                        </StackPanel>
+                        <StackPanel Margin="5,0,0,0">
+                            <TextBox x:Name="TBHostName" Width="100" Text="169.254.17.2" Height="25" Margin="0,0,0,5"/>
+                            <TextBox x:Name="TBTcpPort" Width="100" Text="54321" Height="25"/>
+                            <Button x:Name="BtnConnect" Content="Connect" Width="100" VerticalAlignment="Center" Margin="0,5,0,0" Click="BtnConnect_Click"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Vertical">
+                            <StackPanel Orientation="Horizontal" Margin="10,0,0,0">
+                                <TextBox x:Name="TbHz" Width="55" Margin="20,0,0,0"/>
+                                <Label Content="Hz" Margin="5,0,0,0"/>
+                                <Button x:Name="BtnHzSend" Content="Send" Margin="5,0,0,0" Click="BtnHzSend_Click" Width="70"/>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="10,10,0,0">
+                                <Button x:Name="BtnMux1" Content="Mux 1" Margin="20,0,0,0" Tag="0" Click="BtnMux_Click" Width="70"/>
+                                <Button x:Name="BtnMux2" Content="Mux 2" Margin="10,0,0,0" Tag="1" Click="BtnMux_Click" Width="70"/>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="10,10,0,0">
+                                <Button x:Name="BtnMux3" Content="Mux 3" Margin="20,0,0,0" Tag="2" Click="BtnMux_Click" Width="70"/>
+                                <Button x:Name="BtnMux4" Content="Mux 4" Margin="10,0,0,0" Tag="3" Click="BtnMux_Click" Width="70"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </StackPanel>
+                </StackPanel>
+            </GroupBox>
+            <GroupBox Header="Receive">
+                <TextBox x:Name="TbReceive" Height="350" IsReadOnly="True"/>
+            </GroupBox>
+            <GroupBox Header="Command">
+                <StackPanel Orientation="Horizontal">
+                    <TextBox x:Name="TbSend" Width="260"/>
+                    <Button x:Name="BtnSend" Content="Send" Margin="10,0,0,0" Width="75" Click="Button_Click"/>
+                </StackPanel>
+            </GroupBox>
+
+        </StackPanel>
+    </Grid>
+</Window>

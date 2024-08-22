@@ -762,5 +762,25 @@ namespace MZ21_ADCTester
             rangeCond.Range = rangeNum;
             _mxzComm.WriteData(rangeCond);
         }
+
+        private void BtnMux_Click(object sender, RoutedEventArgs e)
+        {
+            BtnMux.IsEnabled = false;
+            var ParentWindow = System.Windows.Window.GetWindow(this);
+
+            MuxConnectWindow mcw = new MuxConnectWindow()
+            {
+                Owner = ParentWindow,
+                WindowStartupLocation = WindowStartupLocation.CenterOwner
+            };
+
+            mcw.Show();
+
+            // 대화상자 닫힐 때 버튼을 다시 활성화하는 이벤트 핸들러 추가
+            mcw.Closed += (s, args) =>
+            {
+                BtnMux.IsEnabled = true;
+            };
+        }
     }
 }
