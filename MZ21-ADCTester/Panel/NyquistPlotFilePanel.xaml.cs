@@ -376,16 +376,5 @@ namespace MZ21_ADCTester.Panel
                 }
             }
         }
-
-        private void CbAutoScale_Click(object sender, RoutedEventArgs e)
-        {
-            IsAutoScale = (bool)CbAutoScale.IsChecked;
-            Plot.IsEnabled = !(bool)CbAutoScale.IsChecked;
-        }
-
-        private void CbLine_Click(object sender, RoutedEventArgs e)
-        {
-            IsDrawLine = (bool)CbLine.IsChecked;
-        }
     }
 }
