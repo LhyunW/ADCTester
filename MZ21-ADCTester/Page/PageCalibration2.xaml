@@ -55,7 +55,7 @@
                     </StackPanel>
                 </StackPanel>
             </GroupBox>
-            <Button x:Name="BtnMux" Content="MUX" Margin="0,5,0,0" Width="70" Click="BtnMux_Click"/>
+            
         </StackPanel>
         <GroupBox Header="교정" Margin="0,0,0,0" Grid.Row="1" Grid.RowSpan="2">
             <StackPanel>
