@@ -279,28 +279,32 @@ namespace MZ21_ADCTester.Page
 
                     if (status.TestLastFinStepIdx + 1 == status.TestStepCnt || bStopFlag)
                     {
-                        bStopFlag = false;
+                        //Test 정지
+                        _mxzComm.CmdStopMeasurement();
 
                         //lhw
-                        //저장 안되게 막음 24.08.08 - H/W 이승준 대리
+                        //저장 안되게 막음 24.08.08 - H/W 이승준 대리요청
                         //Util.WriteEisDataFile(_testResult, _mxzComm.HostName); 
                         Util.WriteMBTEisDataFile(_testResult, _mxzComm.HostName);
 
                         //Time Stop Watch Stop - lhw
                         TimeWatch.Stop();
 
-                        //Loop Cnt 만큼 반복 횟수 확인.
-                        if (LoopCount != Convert.ToInt16(TbLoop.Text))
+                        //Loop Cnt 만큼 반복 횟수 확인. lhw
+                        if (LoopCount != Convert.ToInt16(TbLoop.Text) && !bStopFlag)
                         {
                             StartLoopFunc();
                             return;
                         }
+
+                        
+
+                        bStopFlag = false;
                         AllTimeWatch.Stop();
 
                         _isTesting = false;
                         BtnStartTest.Content = "START";
-                        //timer.Stop();
-                        //timer = null;
+
                         if (ChkbTestRangeNext.IsChecked == true)
                         {
                             CbTestRange.SelectedIndex = (CbTestRange.SelectedIndex + 1) % 4;
@@ -310,7 +314,7 @@ namespace MZ21_ADCTester.Page
                     }
                 }
             }
-            catch(Exception ex)
+            catch (Exception ex)
             {
                 Debug.WriteLine(ex.Message);
                 Debug.WriteLine(ex.StackTrace);
