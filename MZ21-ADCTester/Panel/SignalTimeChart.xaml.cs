@@ -212,6 +212,8 @@ namespace MZ21_ADCTester.Panel
             Chart.Refresh();
         }
 
+       
+
         public double AxisLimitXMax
         {
             get => _axisLimitXMax;
@@ -275,6 +277,71 @@ namespace MZ21_ADCTester.Panel
         private void Chart_SizeChanged(object sender, System.Windows.SizeChangedEventArgs e)
         {
             AxisAuto();
+        }
+
+        private void CbSample_Checked(object sender, System.Windows.RoutedEventArgs e)
+        {
+            
+        }
+
+        private void DrawPlot(bool bFlag)
+        {
+            Chart.Plot.Clear();
+            _plots.Clear();
+
+            Chart.Plot.YAxis.Label(IsCurrentChart ? "Current(A)" : "Voltage(V)");
+
+            if (_sampleData == null)
+                return;
+
+            var sigInfoV = new SignalInfo(_sampleData.VAC, _sampleData.PointsInCycle, _sampleData.Frequency);
+            var sigInfoI = new SignalInfo(_sampleData.IAC, _sampleData.PointsInCycle, _sampleData.Frequency);
+
+            var sampleData = IsCurrentChart ? _sampleData.IAC : _sampleData.VAC;
+            var timeData = new double[sampleData.Length];
+
+            for (int i = 0; i < timeData.Length; i++)
+            {
+                timeData[i] = sigInfoV.TimeInterval * i;
+            }
+
+            var baseSignalData = IsCurrentChart ? sigInfoI.BaseSignal : sigInfoV.BaseSignal;
+
+            if(bFlag)
+            {
+                var plt1 = Chart.Plot.AddScatter(timeData, sampleData, null, 3, 0);
+                _plotADC = plt1;
+                _plots.Add(plt1);
+            }
+            
+            var plt2 = Chart.Plot.AddScatter(timeData, baseSignalData, null, 2, 0);
+
+            
+            _plotFFT = plt2;
+           
+            _plots.Add(plt2);
+
+            if (!_isAutoScale)
+            {
+                Chart.Plot.SetAxisLimits(new AxisLimits(_axisLimitXMin, _axisLimitXMax, _axisLimitYMin, _axisLimitYMax));
+                Chart.Plot.SetAxisLimits(new AxisLimits(_axisLimitXMin, _axisLimitXMax, _axisLimitYMin2, _axisLimitYMax2), 0, 1);
+            }
+            else
+            {
+                AxisAuto();
+            }
+
+            if (_isAutoScale)
+            {
+                AxisAuto();
+            }
+
+            Chart.Refresh();
+        }
+
+        private void CbSample_Click(object sender, System.Windows.RoutedEventArgs e)
+        {
+            DrawPlot(CbSample.IsChecked ?? false);
         }
     }
 }

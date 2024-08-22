@@ -29,6 +29,7 @@ using MZ21_ADCTester.Common;
 using MZ21_ADCTester.Panel;
 
 using Complex = System.Numerics.Complex;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement.Window;
 namespace MZ21_ADCTester.Page
 {
     /// <summary>

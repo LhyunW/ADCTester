@@ -18,6 +18,11 @@ using Mintech.EIS;
 using Mintech.Device.MBT;
 
 using MZ21_ADCTester.Common;
+using System.Collections.ObjectModel;
+using ScottPlot.Drawing.Colormaps;
+using System.Diagnostics.Eventing.Reader;
+using System.Runtime.ConstrainedExecution;
+using DevExpress.XtraReports.Diagnostics;
 namespace MZ21_ADCTester.Page
 {
     /// <summary>
@@ -25,7 +30,10 @@ namespace MZ21_ADCTester.Page
     /// </summary>
     public partial class PageAnalyzeImpedance : UserControl
     {
+        List<DataFileInfo> _CalculdataFileInfos = new List<DataFileInfo>();
         List<DataFileInfo> _dataFileInfos = new List<DataFileInfo>();
+
+        DataGrid[] DGResult = new DataGrid[3];
 
         bool _isRefreshing = false;
         private int _selectedDataInfosIndex = -1;
@@ -65,7 +73,7 @@ namespace MZ21_ADCTester.Page
 
             set
             {
-                if(value >= _dataFileInfos[this._selectedDataInfosIndex].EisData.ZItems.Count)
+                if (value >= _dataFileInfos[this._selectedDataInfosIndex].EisData.ZItems.Count)
                 {
                     this._selectedStepIndex = 0;
                 }
@@ -81,7 +89,7 @@ namespace MZ21_ADCTester.Page
                     PnSignalInfo.Values = _dataFileInfos[SelectedDataInfosIndex].EisData.SignalInfos[_selectedStepIndex].ToKeyValuePairs();
                     PnSignalPlot.SampleData = _dataFileInfos[SelectedDataInfosIndex].EisData.SignalInfos[_selectedStepIndex].SampleData;
                 }
-                catch(Exception ex)
+                catch (Exception ex)
                 {
                     Debug.WriteLine(ex.StackTrace);
                     Debug.WriteLine(ex.Message);
@@ -136,7 +144,19 @@ namespace MZ21_ADCTester.Page
         public PageAnalyzeImpedance()
         {
             InitializeComponent();
+            //init();
+            List<Data> list = new List<Data>();
+            list.Add(new Data { name = "Mag.diff(%)", value = "4.12" });
+            list.Add(new Data { name = "Phase(degree)", value = "5.55" });
         }
+
+        private void init()
+        {
+            //DGResult[0] = DGResult1;
+            //DGResult[1] = DGResult2;
+            //DGResult[2] = DGResult3;
+        }
+
 
         private void BtnAddDataInfo_Click(object sender, RoutedEventArgs e)
         {
@@ -145,13 +165,13 @@ namespace MZ21_ADCTester.Page
                 _isEvent = true;
                 _dataFileInfos.Clear();
 
-            Microsoft.Win32.OpenFileDialog dlg = new Microsoft.Win32.OpenFileDialog();
-            dlg.CheckFileExists = true;
-            dlg.Filter = "CSV 파일|*.csv";
-            dlg.Multiselect = true;
+                Microsoft.Win32.OpenFileDialog dlg = new Microsoft.Win32.OpenFileDialog();
+                dlg.CheckFileExists = true;
+                dlg.Filter = "CSV 파일|*.csv";
+                dlg.Multiselect = true;
 
-            Nullable<bool> result = dlg.ShowDialog();
-            var sw1 = Stopwatch.StartNew();
+                Nullable<bool> result = dlg.ShowDialog();
+                var sw1 = Stopwatch.StartNew();
                 if (result == true)
                 {
                     int errorCnt = 0;
@@ -181,6 +201,7 @@ namespace MZ21_ADCTester.Page
                         //zDatas.eisInfo.ZDatas = LoadZData(fileName);
                         _dataFileInfos.Add(dataFileInfo);
                     }
+
                     var sw3 = Stopwatch.StartNew();
                     sw3.Stop();
                     Console.WriteLine("333 :" + sw3.Elapsed);
@@ -198,6 +219,8 @@ namespace MZ21_ADCTester.Page
                 }
             }
         }
+
+
 
         private void BtnRemoveDataInfo_Click(object sender, RoutedEventArgs e)
         {
@@ -325,6 +348,386 @@ namespace MZ21_ADCTester.Page
                 SelectedStepIndex = currPointIndex;
                 _isEvent = false;
             }
+        }
+
+        // lhw
+        private void UICreate(double[] value)
+        {
+            // 기존 TabItem에 접근
+            TabItem calculTabItem = TCMain.Items[2] as TabItem; // 첫 번째 TabItem (Header가 "Calcul") 접근
+
+            // StackPanel 생성
+            StackPanel stackPanel = new StackPanel
+            {
+                Name = "SpResultPanel",
+                Width = 234
+            };
+
+            // DataGrid를 동적으로 생성하고 StackPanel에 추가
+
+            // Label 생성
+            Label label = new Label
+            {
+                Content = $"#{1}"
+            };
+            stackPanel.Children.Add(label);
+
+            // DataGrid 생성
+            DataGrid dataGrid = new DataGrid
+            {
+                Name = $"DGResult{1}",
+                Height = 90,
+                CanUserAddRows = false,
+                AutoGenerateColumns = false,
+                HeadersVisibility = DataGridHeadersVisibility.Column,
+                Width = 218
+            };
+
+            // DataGrid의 컬럼 정의
+            dataGrid.Columns.Add(new DataGridTextColumn
+            {
+                Header = "Name",
+                Binding = new System.Windows.Data.Binding("name"),
+                Width = 130
+            });
+
+            dataGrid.Columns.Add(new DataGridTextColumn
+            {
+                Header = "Result",
+                Binding = new System.Windows.Data.Binding("value"),
+                Width = 80
+            });
+
+            // 데이터 소스 생성 및 추가
+            var dataSource = new ObservableCollection<AbsCalCul>
+            {
+                new AbsCalCul { name = "Zreal_diff(%)", value = string.Format("{0:0.00}", value[2]) },
+                new AbsCalCul { name = "Mag.diff(%)", value = string.Format("{0:0.00}", value[0]) },
+                new AbsCalCul { name = "Phase(degree)", value = string.Format("{0:0.00}", value[1]) }
+
+            };
+
+            dataGrid.ItemsSource = dataSource;
+
+            // StackPanel에 DataGrid 추가
+            stackPanel.Children.Add(dataGrid);
+
+            // StackPanel을 MainWindow의 Content로 설정
+            SpCalcul.Children.Add(stackPanel);
+        }
+
+        private void UICreate(double[,] value)
+        {
+            // 기존 TabItem에 접근
+            TabItem calculTabItem = TCMain.Items[2] as TabItem; // 첫 번째 TabItem (Header가 "Calcul") 접근
+
+            // StackPanel 생성
+            StackPanel stackPanel = new StackPanel
+            {
+                Name = "SpResultPanel",
+                Width = 234
+            };
+
+            // DataGrid를 동적으로 생성하고 StackPanel에 추가
+            for (int i = 0; i < value.GetLength(0); i++)
+            {
+                // Label 생성
+                Label label = new Label
+                {
+                    Content = $"#{i + 1}"
+                };
+                stackPanel.Children.Add(label);
+
+                // DataGrid 생성
+                DataGrid dataGrid = new DataGrid
+                {
+                    Name = $"DGResult{i + 1}",
+                    Height = 90,
+                    CanUserAddRows = false,
+                    AutoGenerateColumns = false,
+                    HeadersVisibility = DataGridHeadersVisibility.Column,
+                    Width = 218
+                };
+
+                // DataGrid의 컬럼 정의
+                dataGrid.Columns.Add(new DataGridTextColumn
+                {
+                    Header = "Name",
+                    Binding = new System.Windows.Data.Binding("name"),
+                    Width = 130
+                });
+
+                dataGrid.Columns.Add(new DataGridTextColumn
+                {
+                    Header = "Result",
+                    Binding = new System.Windows.Data.Binding("value"),
+                    Width = 80
+                });
+
+                // 데이터 소스 생성 및 추가
+                var dataSource = new ObservableCollection<AbsCalCul>
+                {
+                    new AbsCalCul { name = "Zreal_diff(%)", value = string.Format("{0:0.00}", value[i,2]) },
+                    new AbsCalCul { name = "Mag.diff(%)", value = string.Format("{0:0.00}", value[i,0]) },
+                    new AbsCalCul { name = "Phase(degree)", value = string.Format("{0:0.00}", value[i,1]) }
+                };
+
+                dataGrid.ItemsSource = dataSource;
+
+                // StackPanel에 DataGrid 추가
+                stackPanel.Children.Add(dataGrid);
+            }
+
+            // StackPanel을 MainWindow의 Content로 설정
+            SpCalcul.Children.Add(stackPanel);
+        }
+
+        private void BtnCalcul_Click(object sender, RoutedEventArgs e)
+        {
+            
+            
+            if (Rbtn_R.IsChecked == true)
+            {
+                double[] Value = CalCulRate.CalculRator(_dataFileInfos, RbtnSelectIndex);
+                UICreate(Value);
+            }
+            //else if (Rbtn_SS.IsChecked == true)
+            //{
+            //    double[] Value = CalCulRate.CalculRator(_dataFileInfos);
+            //    UICreate(1, Value);
+            //}
+            else if (Rbtn_RS.IsChecked == true)
+            {
+                double[] Value = CalCulRate.CalculRator(_dataFileInfos, RbtnSelectIndex);
+                UICreate(Value);
+            }
+
+           
+        }
+
+        string RefFileName;
+        int RbtnSelectIndex = 0;
+
+        private void Rbtn_Ref_Click(object sender, RoutedEventArgs e)
+        {
+            if (!(sender is RadioButton rbtn)) return;
+
+            int nTag = Convert.ToInt16(rbtn.Tag);
+
+            _dataFileInfos.Clear();
+            LvDataInfos.ItemsSource = null;
+            LvDiff.ItemsSource = null;
+
+            RbtnSelectIndex = nTag;
+
+            LbFileName.Visibility = Visibility.Hidden;
+
+            var stackPanel = SpCalcul.Children.OfType<StackPanel>().FirstOrDefault(sp => sp.Name == "SpResultPanel");
+            if (stackPanel != null) SpCalcul.Children.Remove(stackPanel);
+
+            if (nTag == 0)
+            {
+                Microsoft.Win32.OpenFileDialog dlg = new Microsoft.Win32.OpenFileDialog();
+                dlg.CheckFileExists = true;
+                dlg.Filter = "CSV 파일|*.csv";
+                dlg.Multiselect = true;
+
+                Nullable<bool> result = dlg.ShowDialog();
+
+                if (result == true)
+                {
+                    LbFileName.Content = "";
+
+                    int errorCnt = 0;
+                    string errorPath = "";
+                    foreach (string fileName in dlg.FileNames)
+                    {
+                        LbFileName.Content += fileName + "\n";
+
+                        var dataFileInfo = DataParser.ParseDataFile(fileName);
+
+                        if (dataFileInfo == null)
+                        {
+                            errorCnt++;
+                            errorPath = fileName;
+                            continue;
+                        }
+                        _dataFileInfos.Add(dataFileInfo);
+                    }
+
+                    if (errorCnt > 0)
+                    {
+                        MessageBox.Show(errorCnt == 1 ? @"파일 '" + errorPath + "'에 문제가있어 불러오지 못했습니다."
+                                                      : @"파일 '" + errorPath + "'외 " + errorCnt + "개의 파일에 문제가있어 불러오지 못했습니다.");
+                    }
+
+                    LoadDataInfos();
+                    double[] Value = CalCulRate.CalculRator(_dataFileInfos, RbtnSelectIndex);
+                    UICreate(Value);
+                    LvDiff.ItemsSource = CalCulRate.HzDiffFunc(_dataFileInfos);
+                }
+            }
+
+            else if (nTag == 1)
+            {
+                int nChannel = 1;
+
+            Start:
+                _CalculdataFileInfos.Clear();
+                Microsoft.Win32.OpenFileDialog dlg = new Microsoft.Win32.OpenFileDialog()
+                {
+                    Title = "Channel Data Select",
+                    CheckFileExists = true,
+                    Filter = "CSV 파일|*.csv",
+                    Multiselect = true
+                };
+
+                Nullable<bool> result = dlg.ShowDialog();
+
+                if (result == true)
+                {
+                    int errorCnt = 0;
+                    string errorPath = "";
+                    foreach (string fileName in dlg.FileNames)
+                    {
+                        LbFileName.Content += fileName + "\n";
+
+                        var dataFileInfo = DataParser.ParseDataFile(fileName);
+
+                        if (dataFileInfo == null)
+                        {
+                            errorCnt++;
+                            errorPath = fileName;
+                            continue;
+                        }
+                        _CalculdataFileInfos.Add(dataFileInfo);
+                        _dataFileInfos.Add(dataFileInfo);
+                    }
+
+                    if (errorCnt > 0)
+                    {
+                        MessageBox.Show(errorCnt == 1 ? @"파일 '" + errorPath + "'에 문제가있어 불러오지 못했습니다."
+                                                      : @"파일 '" + errorPath + "'외 " + errorCnt + "개의 파일에 문제가있어 불러오지 못했습니다.");
+                    }
+
+                    CalCulRate.ChannelAvgCreate(_CalculdataFileInfos, nChannel-1);
+                    LoadDataInfos();
+                }
+                else
+                {
+                    nChannel--;
+
+                    double[,] Value = CalCulRate.ChannelResultCreate(nChannel);
+                    UICreate(Value);
+
+                    LvDiff.ItemsSource = CalCulRate.HzDiffFunc(_dataFileInfos);
+                    return;
+                }
+
+                MessageBoxResult InforMessage = MessageBox.Show($"{nChannel + 1}번 채널 Data를 불러오시겠습니까?", "Confirmation", MessageBoxButton.YesNo);
+
+                if (InforMessage == MessageBoxResult.Yes)
+                {
+                    nChannel++;
+                    goto Start;
+                }
+                else if (InforMessage == MessageBoxResult.No)
+                {
+                    double[,] Value  = CalCulRate.ChannelResultCreate(nChannel);
+                    UICreate(Value);
+
+                    LvDiff.ItemsSource = CalCulRate.HzDiffFunc(_dataFileInfos);
+                }
+            }
+
+            else if (nTag == 2)
+            {
+                int Loop = 0;
+                int nChannel = 0;
+                MessageBox.Show("Ref 파일 선택.");
+
+            Start:
+                _CalculdataFileInfos.Clear();
+                Microsoft.Win32.OpenFileDialog dlg = new Microsoft.Win32.OpenFileDialog()
+                {
+                    Title = "Channel Data Select",
+                    CheckFileExists = true,
+                    Filter = "CSV 파일|*.csv",
+                    Multiselect = true
+                };
+
+                Nullable<bool> result = dlg.ShowDialog();
+
+                if (result == true)
+                {
+                    int errorCnt = 0;
+                    string errorPath = "";
+                    foreach (string fileName in dlg.FileNames)
+                    {
+                        LbFileName.Content += fileName + "\n";
+
+                        var dataFileInfo = DataParser.ParseDataFile(fileName);
+
+                        if (dataFileInfo == null)
+                        {
+                            errorCnt++;
+                            errorPath = fileName;
+                            continue;
+                        }
+                        _CalculdataFileInfos.Add(dataFileInfo);
+                        _dataFileInfos.Add(dataFileInfo);
+                    }
+
+                    if (errorCnt > 0)
+                    {
+                        MessageBox.Show(errorCnt == 1 ? @"파일 '" + errorPath + "'에 문제가있어 불러오지 못했습니다."
+                                                      : @"파일 '" + errorPath + "'외 " + errorCnt + "개의 파일에 문제가있어 불러오지 못했습니다.");
+                    }
+
+                    if(Loop == 0)
+                    {
+                        CalCulRate.RefAvgCreate(_CalculdataFileInfos);
+                        Loop++;
+                    }
+                    else
+                    {
+                        CalCulRate.RefOrgCreate(_CalculdataFileInfos , nChannel);
+                        nChannel++;
+                    }
+                    LoadDataInfos();
+                }
+                else
+                {
+                    double[,] Value = CalCulRate.RefResultCreate(nChannel);
+                    UICreate(Value);
+                    LvDiff.ItemsSource = CalCulRate.HzDiffFunc(_dataFileInfos);
+                    return;
+                }
+
+
+                MessageBoxResult InforMessage = MessageBox.Show($"{nChannel + 1}번 채널 Data를 선택", "Confirmation", MessageBoxButton.YesNo);
+
+                if (InforMessage == MessageBoxResult.Yes)
+                {
+                    goto Start;
+                }
+                else if (InforMessage == MessageBoxResult.No)
+                {
+                    double[,] Value = CalCulRate.RefResultCreate(nChannel);
+                    UICreate(Value);
+                    LvDiff.ItemsSource = CalCulRate.HzDiffFunc(_dataFileInfos);
+                }
+            }
+
+            
+        }
+
+        private void BtnFileClear_Click(object sender, RoutedEventArgs e)
+        {
+            LvDataInfos.ItemsSource = null;
+            LvZData.ItemsSource = null;
+            LvDiff.ItemsSource= null;
+            PnNyquistPlot.Clear();
         }
     }
 }

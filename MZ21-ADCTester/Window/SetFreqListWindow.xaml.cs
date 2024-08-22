@@ -96,15 +96,13 @@ namespace MZ21_ADCTester
             }
 
             int selectedIndex = LvTestFreq.SelectedIndex;
-            if (selectedIndex >= 0)
-            {
-                _freqList.Insert(selectedIndex, result);
-            }
-            else
-            {
-                _freqList.Add(result);
-            }
 
+            for(int i = 0; i < Convert.ToInt16(TbInsertCount.Text); i++)
+            {
+                if (selectedIndex >= 0) _freqList.Insert(selectedIndex, result);
+                else _freqList.Add(result);
+            }
+            
             RefreshFrequencyList();
         }
 
