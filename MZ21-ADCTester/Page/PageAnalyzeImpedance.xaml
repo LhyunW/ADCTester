@@ -24,6 +24,7 @@
 
             <StackPanel Orientation="Horizontal" Margin="0,0,0,640">
                 <Button x:Name="BtnAddDataInfo" Content="열기" Height="25" VerticalAlignment="Top" Width="75" Click="BtnAddDataInfo_Click"/>
+                <Button x:Name="BtnFileClear" Content="Clear" Height="25" VerticalAlignment="Top" Width="75" Click="BtnFileClear_Click" Margin="38,0,0,0"/>
                 <!--<Button x:Name="BtnRemoveDataInfo" Content="제거" Height="30" VerticalAlignment="Top" Width="75" Click="BtnRemoveDataInfo_Click" Margin="5,0,0,0"/>-->
             </StackPanel>
             <ListView x:Name="LvDataInfos" VerticalContentAlignment="Stretch" Margin="0,26,0,3" AlternationCount="1000" SelectionChanged="LvDataInfos_SelectionChanged">

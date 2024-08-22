@@ -721,5 +721,13 @@ namespace MZ21_ADCTester.Page
 
             
         }
+
+        private void BtnFileClear_Click(object sender, RoutedEventArgs e)
+        {
+            LvDataInfos.ItemsSource = null;
+            LvZData.ItemsSource = null;
+            LvDiff.ItemsSource= null;
+            PnNyquistPlot.Clear();
+        }
     }
 }
