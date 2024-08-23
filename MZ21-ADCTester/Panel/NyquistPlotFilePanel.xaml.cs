@@ -1,4 +1,5 @@
 ﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -21,6 +22,7 @@ using Mintech.EIS;
 using ScottPlot;
 using ScottPlot.Plottable;
 using System.Diagnostics;
+using DevExpress.Data.Linq.Helpers;
 
 namespace MZ21_ADCTester.Panel
 {
@@ -148,6 +150,8 @@ namespace MZ21_ADCTester.Panel
             {
                 SetInitValues();
             }
+            IsAutoScale = (bool)CbAutoScale.IsChecked;
+            Plot.IsEnabled = !(bool)CbAutoScale.IsChecked;
         }
 
         private void SetInitValues()
@@ -176,6 +180,17 @@ namespace MZ21_ADCTester.Panel
 
         private void DrawPlot()
         {
+            // X축과 Y축의 현재 범위를 가져옵니다
+            var axisLimits = Plot.Plot.GetAxisLimits();
+
+            // X축의 최소값과 최대값을 가져옵니다
+            double currentXMin = axisLimits.XMin;
+            double currentXMax = axisLimits.XMax;
+
+            // Y축의 최소값과 최대값을 가져옵니다
+            double currentYMin = axisLimits.YMin;
+            double currentYMax = axisLimits.YMax;
+
             Plot.Plot.Clear();
             plots.Clear();
             for (int i = 0; i < _fileInfos.Count; i++)
@@ -208,6 +223,10 @@ namespace MZ21_ADCTester.Panel
                 Plot.Plot.Add(spltRaw);
                 plots.Add(spltRaw);
             }
+
+            //lhw 2024.08.23 추가
+            Plot.Plot.XAxis.Dims.SetAxis(currentXMin, currentXMax);
+            Plot.Plot.YAxis.Dims.SetAxis(currentYMin, currentYMax);
 
             _highlightedPoint = Plot.Plot.AddPoint(0, 0);
             _highlightedPoint.Color = Color.Red;
@@ -385,6 +404,17 @@ namespace MZ21_ADCTester.Panel
                     PointClick?.Invoke(this, null);
                 }
             }
+        }
+
+        private void CbLine_Click(object sender, RoutedEventArgs e)
+        {
+            IsDrawLine = (bool)CbLine.IsChecked;
+        }
+
+        private void CbAutoScale_Click(object sender, RoutedEventArgs e)
+        {
+            IsAutoScale = (bool)CbAutoScale.IsChecked;
+            Plot.IsEnabled = !(bool)CbAutoScale.IsChecked;
         }
     }
 }
