@@ -237,10 +237,9 @@ namespace MZ21_ADCTester
             {
                 for (int j = 0; j < MZItemCnt; j++)
                 {
-
                     double RealValue = Math.Round(TestList[i].EisData.MZItems[j].Real * 1000, 5);
-                    double MagValue = Math.Round(TestList[i].EisData.MZItems[j].Magnitude * 1000, 4);
-                    double PhaselValue = Math.Round(TestList[i].EisData.MZItems[j].PhaseInDegree, 4);
+                    double MagValue = Math.Round(TestList[i].EisData.MZItems[j].Magnitude * 1000, 5);
+                    double PhaselValue = Math.Round(TestList[i].EisData.MZItems[j].PhaseInDegree, 5);
 
                     //평균
                     ZRealRefAvgData[j]  += RealValue;
@@ -252,9 +251,9 @@ namespace MZ21_ADCTester
             for (int j = 0; j < MZItemCnt; j++)
             {
                 //평균
-                ZRealRefAvgData[j] = Math.Round(ZRealRefAvgData[j] / TestList.Count, 5);
-                ZMagRefAvgData[j] = Math.Round(ZMagRefAvgData[j] / TestList.Count, 4);
-                ZPhaseRefAvgData[j] = Math.Round(ZPhaseRefAvgData[j] / TestList.Count, 4);
+                ZRealRefAvgData[j]  = Math.Round(ZRealRefAvgData[j] / TestList.Count, 8);
+                ZMagRefAvgData[j]   = Math.Round(ZMagRefAvgData[j] / TestList.Count, 8);
+                ZPhaseRefAvgData[j] = Math.Round(ZPhaseRefAvgData[j] / TestList.Count, 8);
             }
         }
 
@@ -268,8 +267,8 @@ namespace MZ21_ADCTester
                 for (int j = 0; j < MZItemCnt; j++)
                 {
                     double RealValue = Math.Round(TestList[i].EisData.MZItems[j].Real * 1000, 5);
-                    double MagValue = Math.Round(TestList[i].EisData.MZItems[j].Magnitude * 1000, 4);
-                    double PhaselValue = Math.Round(TestList[i].EisData.MZItems[j].PhaseInDegree, 4);
+                    double MagValue = Math.Round(TestList[i].EisData.MZItems[j].Magnitude * 1000, 5);
+                    double PhaselValue = Math.Round(TestList[i].EisData.MZItems[j].PhaseInDegree, 5);
 
                     if (ZRealOrgDic.ContainsKey(ChIndex))
                     {
@@ -400,7 +399,9 @@ namespace MZ21_ADCTester
                     {
                         //오차
                         ZRealRefDisData = Math.Round(Math.Abs((1 - (ZRealOrgDic[i][j][z] / (Math.Round(ZRealRefAvgData[z], 5))))) * 100, 2);
-                        ZMagRefDisData = Math.Round(Math.Abs((1 - (ZMagOrgDic[i][j][z] / (Math.Round(ZMagRefAvgData[z], 5))))) * 100, 2);
+                        ZMagRefDisData = Math.Round(Math.Abs(1 - (ZMagOrgDic[i][j][z] / ZMagRefAvgData[z])) * 100, 2);
+                        Console.WriteLine(string.Format("{0}", ZMagRefDisData));
+
                         ZPhaseRefDisData = Math.Round(Math.Abs(Math.Abs(Math.Round(ZPhaseRefAvgData[z], 4))  - ZPhaseOrgDic[i][j][z]), 4);
 
                         //절대값
@@ -424,6 +425,10 @@ namespace MZ21_ADCTester
                 ZRefResultData[i, 1] = ZPhaseResultData;
                 ZRefResultData[i, 2] = ZRealResultData;
             }
+
+            ZRealOrgDic = new Dictionary<int, List<List<double>>>();
+            ZMagOrgDic = new Dictionary<int, List<List<double>>>();
+            ZPhaseOrgDic = new Dictionary<int, List<List<double>>>();
 
             return ZRefResultData;
         }
@@ -567,7 +572,7 @@ namespace MZ21_ADCTester
                     if (ZPhaseMinData[j] > ZPhaseChaAvgData[i,j]) ZPhaseMinData[j] = ZPhaseChaAvgData[i, j];
 
                     //주파수별 편차
-                    ZRealDiffData[j] = Math.Round((1 - (ZMagMinData[j] / ZMagMaxData[j])) * 100, 2);
+                    ZRealDiffData[j] = Math.Round((1 - (ZRealMinData[j] / ZRealMaxData[j])) * 100, 2);
                     ZMagDiffData[j] = Math.Round((1 - (ZMagMinData[j] / ZMagMaxData[j])) * 100, 2);
                     ZPhaseDiffData[j] = Math.Round((1 - (ZPhaseMinData[j] / ZPhaseMaxData[j])) * 100, 2);
                 }
