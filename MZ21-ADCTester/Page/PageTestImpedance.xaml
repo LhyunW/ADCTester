@@ -294,6 +294,10 @@
                         <Label Content="AllTime" HorizontalAlignment="Center"/>
                         <Label x:Name="LbAllTime" Content="00:00:00" HorizontalAlignment="Center"/>
                     </StackPanel>
+                    <StackPanel Width="60" >
+                        <Label Content="Loop" HorizontalAlignment="Center"/>
+                        <Label x:Name="LbLoop" Content="1/1" HorizontalAlignment="Center"/>
+                    </StackPanel>
                 </StackPanel>
             </Grid>
         </GroupBox>

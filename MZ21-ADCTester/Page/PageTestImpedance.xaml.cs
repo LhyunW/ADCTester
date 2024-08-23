@@ -219,6 +219,15 @@ namespace MZ21_ADCTester.Page
 
                 TbTestType.Text = Util.GetEnumDescription((TestType)tStat.Type);
                 TbTestStat.Text = Util.GetEnumDescription((State)tStat.Test);
+
+                if(TbTestStat.Text.Equals("Ready") && BtnStartTest.Content.Equals("START") ||
+                   TbTestStat.Text.Equals("Testing") && BtnStartTest.Content.Equals("STOP"))
+                {
+                    BtnStartTest.IsEnabled = true;
+                }
+                else BtnStartTest.IsEnabled = false;
+
+
                 TbTestStep.Text = Util.GetEnumDescription((TestState)tStat.Step);
 
                 if (_isTesting)
@@ -640,6 +649,8 @@ namespace MZ21_ADCTester.Page
 
             //lhw
             LoopCount = 1;
+            LbLoop.Content = string.Format("{0}/{1}", LoopCount, TbLoop.Text);
+
             TimeWatch = Stopwatch.StartNew();
             AllTimeWatch = Stopwatch.StartNew();
             _StartTimer.Start();
@@ -695,6 +706,8 @@ namespace MZ21_ADCTester.Page
             }
 
             LoopCount++;
+            LbLoop.Content = string.Format("{0}/{1}", LoopCount, TbLoop.Text);
+
             //Time Watch 재측정 시작
             TimeWatch = Stopwatch.StartNew();
 
@@ -756,6 +769,8 @@ namespace MZ21_ADCTester.Page
 
         private void UserControl_Unloaded(object sender, RoutedEventArgs e)
         {
+            //Test 정지
+            _mxzComm.CmdStopMeasurement();
             _mxzComm?.Disconnect();
             _timer.Stop();
         }
