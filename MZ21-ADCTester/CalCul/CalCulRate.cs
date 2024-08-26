@@ -400,9 +400,7 @@ namespace MZ21_ADCTester
                         //오차
                         ZRealRefDisData = Math.Round(Math.Abs((1 - (ZRealOrgDic[i][j][z] / (Math.Round(ZRealRefAvgData[z], 5))))) * 100, 2);
                         ZMagRefDisData = Math.Round(Math.Abs(1 - (ZMagOrgDic[i][j][z] / ZMagRefAvgData[z])) * 100, 2);
-                        Console.WriteLine(string.Format("{0}", ZMagRefDisData));
-
-                        ZPhaseRefDisData = Math.Round(Math.Abs(Math.Abs(Math.Round(ZPhaseRefAvgData[z], 4))  - ZPhaseOrgDic[i][j][z]), 4);
+                        ZPhaseRefDisData = Math.Round(Math.Abs(Math.Abs(Math.Round(ZPhaseRefAvgData[z], 4))  - Math.Abs(ZPhaseOrgDic[i][j][z])), 4);
 
                         //절대값
                         ZRealRefAbsData = Math.Abs(Math.Round(ZRealRefDisData, 2));
