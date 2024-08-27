@@ -290,23 +290,27 @@ namespace MZ21_ADCTester.Page
                     {
                         //Test 정지
                         _mxzComm.CmdStopMeasurement();
+                        Console.WriteLine(string.Format("lhw!!!:  Stop!!! / Current: {0} / Loop : {1} / StopFlag: {2}", LoopCount, TbLoop.Text, bStopFlag));
 
                         //lhw
                         //저장 안되게 막음 24.08.08 - H/W 이승준 대리요청
                         //Util.WriteEisDataFile(_testResult, _mxzComm.HostName); 
-                        Util.WriteMBTEisDataFile(_testResult, _mxzComm.HostName);
+                        Util.WriteMBTEisDataFile(_testResult, _mxzComm.HostName, TbAuxTemp.Text);
+
+                        Console.WriteLine(string.Format("lhw!!!: Excel Create"));
 
                         //Time Stop Watch Stop - lhw
                         TimeWatch.Stop();
+
+                        Console.WriteLine(string.Format("lhw!!!: Excel Create"));
 
                         //Loop Cnt 만큼 반복 횟수 확인. lhw
                         if (LoopCount != Convert.ToInt16(TbLoop.Text) && !bStopFlag)
                         {
                             StartLoopFunc();
+                            Console.WriteLine(string.Format("lhw!!!: Start!!! / {0}", LoopCount));
                             return;
                         }
-
-                        
 
                         bStopFlag = false;
                         AllTimeWatch.Stop();
