@@ -520,8 +520,6 @@ namespace MZ21_ADCTester.Page
 
             RbtnSelectIndex = nTag;
 
-            LbFileName.Visibility = Visibility.Hidden;
-
             var stackPanel = SpCalcul.Children.OfType<StackPanel>().FirstOrDefault(sp => sp.Name == "SpResultPanel");
             if (stackPanel != null) SpCalcul.Children.Remove(stackPanel);
 
@@ -536,14 +534,10 @@ namespace MZ21_ADCTester.Page
 
                 if (result == true)
                 {
-                    LbFileName.Content = "";
-
                     int errorCnt = 0;
                     string errorPath = "";
                     foreach (string fileName in dlg.FileNames)
                     {
-                        LbFileName.Content += fileName + "\n";
-
                         var dataFileInfo = DataParser.ParseDataFile(fileName);
 
                         if (dataFileInfo == null)
@@ -590,8 +584,6 @@ namespace MZ21_ADCTester.Page
                     string errorPath = "";
                     foreach (string fileName in dlg.FileNames)
                     {
-                        LbFileName.Content += fileName + "\n";
-
                         var dataFileInfo = DataParser.ParseDataFile(fileName);
 
                         if (dataFileInfo == null)
@@ -664,8 +656,6 @@ namespace MZ21_ADCTester.Page
                     string errorPath = "";
                     foreach (string fileName in dlg.FileNames)
                     {
-                        LbFileName.Content += fileName + "\n";
-
                         var dataFileInfo = DataParser.ParseDataFile(fileName);
 
                         if (dataFileInfo == null)
@@ -718,8 +708,6 @@ namespace MZ21_ADCTester.Page
                     LvDiff.ItemsSource = CalCulRate.HzDiffFunc(_dataFileInfos);
                 }
             }
-
-            
         }
 
         private void BtnFileClear_Click(object sender, RoutedEventArgs e)

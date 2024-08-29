@@ -46,8 +46,6 @@
             </ListView>
 
             <!-- ListView 아래에 RadioButton을 추가하는 StackPanel -->
-            <Label x:Name="LbFileName" Content="FileName: " VerticalAlignment="Top" HorizontalAlignment="Left" Grid.Row="1" Height="89" Margin="2,24,0,0" Width="127" />
-            <Button x:Name="BtnCalcul" Content="CalCul" VerticalAlignment="Top" HorizontalAlignment="Left" Height="22" Width="58" Margin="130,26,0,0" Click="BtnCalcul_Click" Grid.Row="1"/>
             <RadioButton x:Name="Rbtn_R" Content="Ref" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="3,2,0,0" IsChecked="True" Height="22" Width="36" Tag="0" Click="Rbtn_Ref_Click" Grid.Row="1" />
             <RadioButton x:Name="Rbtn_SS" Content="Set/Set" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="56,2,0,0" Height="22" Width="57" Tag="1" Click="Rbtn_Ref_Click" Grid.Row="1"/>
             <RadioButton x:Name="Rbtn_RS" Content="Ref/Set" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="131,2,0,0" Height="22" Width="57" Tag="2" Click="Rbtn_Ref_Click" Grid.Row="1"/>

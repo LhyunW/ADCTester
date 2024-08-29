@@ -11,7 +11,11 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition/>
         </Grid.RowDefinitions>
-        <WpfPlot x:Name="Plot" Grid.Row="1" MouseMove="Plot_MouseMove" MouseLeftButtonDown="Plot_MouseLeftButtonDown" LeftClicked="Plot_LeftClicked"/>
+        <StackPanel Orientation="Horizontal">
+            <CheckBox x:Name="CbAutoScale" Content="AutoScale" IsChecked="True" Click="CbAutoScale_Click"/>
+            <CheckBox x:Name="CbLine" Content="Line" Margin="5,0,0,0" Click="CbLine_Click"/>
+        </StackPanel>
+        <WpfPlot x:Name="Plot" IsEnabled="False" Grid.Row="1" MouseLeftButtonDown="Plot_MouseLeftButtonDown" LeftClicked="Plot_LeftClicked"/>
         <Label x:Name="LbMouse" Content="[4000.000Hz] 2.200Ω, 3.300Ω C:\path\datafile.csv" HorizontalAlignment="Left" VerticalAlignment="Top" Visibility="Hidden"/>
     </Grid>
 </UserControl>

@@ -219,6 +219,15 @@ namespace MZ21_ADCTester.Page
 
                 TbTestType.Text = Util.GetEnumDescription((TestType)tStat.Type);
                 TbTestStat.Text = Util.GetEnumDescription((State)tStat.Test);
+
+                if(TbTestStat.Text.Equals("Ready") && BtnStartTest.Content.Equals("START") ||
+                   TbTestStat.Text.Equals("Testing") && BtnStartTest.Content.Equals("STOP"))
+                {
+                    BtnStartTest.IsEnabled = true;
+                }
+                else BtnStartTest.IsEnabled = false;
+
+
                 TbTestStep.Text = Util.GetEnumDescription((TestState)tStat.Step);
 
                 if (_isTesting)
@@ -281,23 +290,27 @@ namespace MZ21_ADCTester.Page
                     {
                         //Test 정지
                         _mxzComm.CmdStopMeasurement();
+                        Console.WriteLine(string.Format("lhw!!!:  Stop!!! / Current: {0} / Loop : {1} / StopFlag: {2}", LoopCount, TbLoop.Text, bStopFlag));
 
                         //lhw
                         //저장 안되게 막음 24.08.08 - H/W 이승준 대리요청
                         //Util.WriteEisDataFile(_testResult, _mxzComm.HostName); 
-                        Util.WriteMBTEisDataFile(_testResult, _mxzComm.HostName);
+                        Util.WriteMBTEisDataFile(_testResult, _mxzComm.HostName, TbAuxTemp.Text);
+
+                        Console.WriteLine(string.Format("lhw!!!: Excel Create"));
 
                         //Time Stop Watch Stop - lhw
                         TimeWatch.Stop();
+
+                        Console.WriteLine(string.Format("lhw!!!: Excel Create"));
 
                         //Loop Cnt 만큼 반복 횟수 확인. lhw
                         if (LoopCount != Convert.ToInt16(TbLoop.Text) && !bStopFlag)
                         {
                             StartLoopFunc();
+                            Console.WriteLine(string.Format("lhw!!!: Start!!! / {0}", LoopCount));
                             return;
                         }
-
-                        
 
                         bStopFlag = false;
                         AllTimeWatch.Stop();
@@ -640,6 +653,8 @@ namespace MZ21_ADCTester.Page
 
             //lhw
             LoopCount = 1;
+            LbLoop.Content = string.Format("{0}/{1}", LoopCount, TbLoop.Text);
+
             TimeWatch = Stopwatch.StartNew();
             AllTimeWatch = Stopwatch.StartNew();
             _StartTimer.Start();
@@ -695,6 +710,8 @@ namespace MZ21_ADCTester.Page
             }
 
             LoopCount++;
+            LbLoop.Content = string.Format("{0}/{1}", LoopCount, TbLoop.Text);
+
             //Time Watch 재측정 시작
             TimeWatch = Stopwatch.StartNew();
 
@@ -756,6 +773,8 @@ namespace MZ21_ADCTester.Page
 
         private void UserControl_Unloaded(object sender, RoutedEventArgs e)
         {
+            //Test 정지
+            _mxzComm.CmdStopMeasurement();
             _mxzComm?.Disconnect();
             _timer.Stop();
         }

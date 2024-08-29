@@ -339,7 +339,7 @@ namespace MZ21_ADCTester.Common
             file.Dispose();
         }
 
-        public static void WriteMBTEisDataFile(TestResult tRes, string hostName)
+        public static void WriteMBTEisDataFile(TestResult tRes, string hostName, string Temp)
         {
             var targForderPath = string.Format("{0}Data\\", AppDomain.CurrentDomain.BaseDirectory);
             var filePath = string.Format("{0}MBTEIS_[{1}]_{2}.csv", targForderPath, hostName.Replace('.', '_'), DateTime.Now.ToString("yyyyMMddHHmmss"));
@@ -393,7 +393,7 @@ namespace MZ21_ADCTester.Common
                     step.ZMagnitude * 1000,
                     step.ZPhaseDegree,
                     step.VDCRms,
-                    9999);
+                    Temp);
             }
 
             //freq_list = freq.ToArray();

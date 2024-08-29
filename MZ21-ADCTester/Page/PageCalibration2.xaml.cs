@@ -192,7 +192,9 @@ namespace MZ21_ADCTester.Page
             setting.GainCalcFreqMin = _calibGainFreqMin;
             setting.ResultThreshold = _calibResultThreashold;
 
+            
             setting.TestResist4A = double.Parse(TbRefResist4A.Text);
+
             setting.InputInduct4A = double.Parse(TbInputL4A.Text);
             setting.TestResist2A = double.Parse(TbRefResist2A.Text);
             setting.InputInduct2A = double.Parse(TbInputL2A.Text);
@@ -453,7 +455,8 @@ namespace MZ21_ADCTester.Page
                     break;
             }
 
-            if (!double.TryParse(tbRefResist.Text, out resist) || resist <= 0.0)
+            //mΩ -> Ω 단위 변경 계산 - lhw
+            if (!double.TryParse(tbRefResist.Text, out resist) || (resist/=1000) <= 0.0)
             {
                 MessageBox.Show(string.Format("올바른 {0} Test R값을 입력하세요. (Test R > 0)", Util.GetEnumDescription(range)));
                 return null;
@@ -468,8 +471,8 @@ namespace MZ21_ADCTester.Page
             var reference = new List<MZItem>();
             for (int i = 0; i < _checkFreq.Count; i++)
             {
-                //mΩ -> Ω 단위 변경 계산 - lhw
-                reference.Add(new MZItem(_checkFreq[i], resist / 1000, 0));
+                
+                reference.Add(new MZItem(_checkFreq[i], resist, 0));
             }
 
             return new CalibCondition(range, resist, induct, reference);
