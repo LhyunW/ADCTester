@@ -23,5 +23,13 @@ namespace MZ21_ADCTester
         {
             InitializeComponent();
         }
+
+        private void Window_KeyDown(object sender, KeyEventArgs e)
+        {
+            if(e.Key == Key.M && Keyboard.Modifiers == (ModifierKeys.Control | ModifierKeys.Alt))
+            {
+                PageADCCalib.ButtonVisibility();
+            }
+        }
     }
 }

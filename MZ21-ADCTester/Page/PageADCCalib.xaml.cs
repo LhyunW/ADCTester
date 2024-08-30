@@ -782,5 +782,11 @@ namespace MZ21_ADCTester
                 BtnMux.IsEnabled = true;
             };
         }
+
+        public void ButtonVisibility()
+        {
+            if (BtnCalibration.IsVisible == true) BtnCalibration.Visibility = Visibility.Hidden;
+            else BtnCalibration.Visibility = Visibility.Visible;
+        }
     }
 }
