@@ -14,7 +14,7 @@ namespace Mintech.Device.MxZ.Interface
     public class MxZComTcp
     {
         #region Private variables
-
+        private Object _lock = new System.Object();
         private TcpClient tcpClient;
         private NetworkStream networkStream;
 
@@ -167,234 +167,244 @@ namespace Mintech.Device.MxZ.Interface
         {
             if (!isConnected)
                 return null;
-
-            byte[] temp = null;
-
-            try
+            lock (_lock)
             {
-                stCmdHeader sHeader = new stCmdHeader(command, address);
-                if (!Write(sHeader.ToByteArray()))
-                    return null;
+                byte[] temp = null;
 
-                sHeader = new stCmdHeader(SIFConstants.CMD_READ_DATA);
-                byte[] dbuff = sHeader.ToByteArray();
-                stPacket sPacket;
-                sPacket.Header.ID = SIFConstants.PACKET_ID;
-                sPacket.Header.FrameCount = 1;
-                sPacket.Header.FrameNumber = 0;
-                sPacket.Header.DataLength = dbuff.Length;
-                sPacket.Header.Reserved01 = 0;
-                sPacket.Header.Error = 0;
-                sPacket.Data = new byte[SIFConstants.DATA_LEN]; Array.Copy(dbuff, 0, sPacket.Data, 0, dbuff.Length);
-                sPacket.CheckSum = 0;
-
-                byte[] pktBuf = sPacket.ToByteArray();
-
-                int frameCount, frameNumber;
-                List<byte> dataList = new List<byte>();
-
-                do
+                try
                 {
-                    if (!WritePacket(pktBuf))
+                    stCmdHeader sHeader = new stCmdHeader(command, address);
+                    if (!Write(sHeader.ToByteArray()))
                         return null;
 
-                    byte[] rdBuf = new byte[SIFConstants.PACKET_SIZE];
+                    sHeader = new stCmdHeader(SIFConstants.CMD_READ_DATA);
+                    byte[] dbuff = sHeader.ToByteArray();
+                    stPacket sPacket;
+                    sPacket.Header.ID = SIFConstants.PACKET_ID;
+                    sPacket.Header.FrameCount = 1;
+                    sPacket.Header.FrameNumber = 0;
+                    sPacket.Header.DataLength = dbuff.Length;
+                    sPacket.Header.Reserved01 = 0;
+                    sPacket.Header.Error = 0;
+                    sPacket.Data = new byte[SIFConstants.DATA_LEN]; Array.Copy(dbuff, 0, sPacket.Data, 0, dbuff.Length);
+                    sPacket.CheckSum = 0;
 
-                    int read = ReadPacket(rdBuf, 0, SIFConstants.PACKET_SIZE);
-                    if (read == -1)
-                        return null;
-                    if (read != SIFConstants.PACKET_SIZE)
-                        return null;
+                    byte[] pktBuf = sPacket.ToByteArray();
 
-                    stPacket sRdPacket = rdBuf.ToPacket<stPacket>();
-                    if (sRdPacket.Header.ID != SIFConstants.PACKET_ID || sRdPacket.Header.Error != 0)
-                        return null;
+                    int frameCount, frameNumber;
+                    List<byte> dataList = new List<byte>();
 
-                    frameCount = sRdPacket.Header.FrameCount;
-                    frameNumber = sRdPacket.Header.FrameNumber + 1;
-                    for (int i = 0; i < sRdPacket.Header.DataLength; i++)
-                        dataList.Add(sRdPacket.Data[i]);
-                } while (frameCount > frameNumber);
+                    do
+                    {
+                        if (!WritePacket(pktBuf))
+                            return null;
 
-                if (dataList.Count > 0)
-                {
-                    temp = new byte[dataList.Count];
-                    for (int i = 0; i < dataList.Count; i++)
-                        temp[i] = dataList[i];
+                        byte[] rdBuf = new byte[SIFConstants.PACKET_SIZE];
+
+                        int read = ReadPacket(rdBuf, 0, SIFConstants.PACKET_SIZE);
+                        if (read == -1)
+                            return null;
+                        if (read != SIFConstants.PACKET_SIZE)
+                            return null;
+
+                        stPacket sRdPacket = rdBuf.ToPacket<stPacket>();
+                        if (sRdPacket.Header.ID != SIFConstants.PACKET_ID || sRdPacket.Header.Error != 0)
+                            return null;
+
+                        frameCount = sRdPacket.Header.FrameCount;
+                        frameNumber = sRdPacket.Header.FrameNumber + 1;
+                        for (int i = 0; i < sRdPacket.Header.DataLength; i++)
+                            dataList.Add(sRdPacket.Data[i]);
+                    } while (frameCount > frameNumber);
+
+                    if (dataList.Count > 0)
+                    {
+                        temp = new byte[dataList.Count];
+                        for (int i = 0; i < dataList.Count; i++)
+                            temp[i] = dataList[i];
+                    }
                 }
-            }
-            catch (Exception ex)
-            {
-                Debug.WriteLine(ex.StackTrace);
-                Debug.WriteLine(ex.Message);
-                return null;
-            }
+                catch (Exception ex)
+                {
+                    Debug.WriteLine(ex.StackTrace);
+                    Debug.WriteLine(ex.Message);
+                    return null;
+                }
 
-            return temp;
+                return temp;
+            }
         }
 
         public byte[] ReadFromDevice(byte command, int device, int slot)
         {
             if (!isConnected)
                 return null;
-
-            byte[] temp = null;
-
-            try
+            lock (_lock)
             {
-                stCmdHeader sHeader = new stCmdHeader(command, device, slot, 0, 0);
-                if (!Write(sHeader.ToByteArray()))
-                    return null;
+                byte[] temp = null;
 
-                sHeader = new stCmdHeader(SIFConstants.CMD_READ_DATA);
-                byte[] dbuff = sHeader.ToByteArray();
-                stPacket sPacket;
-                sPacket.Header.ID = SIFConstants.PACKET_ID;
-                sPacket.Header.FrameCount = 1;
-                sPacket.Header.FrameNumber = 0;
-                sPacket.Header.DataLength = dbuff.Length;
-                sPacket.Header.Reserved01 = 0;
-                sPacket.Header.Error = 0;
-                sPacket.Data = new byte[SIFConstants.DATA_LEN]; Array.Copy(dbuff, 0, sPacket.Data, 0, dbuff.Length);
-                sPacket.CheckSum = 0;
-
-                byte[] pktBuf = sPacket.ToByteArray();
-
-                int frameCount, frameNumber;
-                List<byte> dataList = new List<byte>();
-
-                do
+                try
                 {
-                    if (!WritePacket(pktBuf))
+                    stCmdHeader sHeader = new stCmdHeader(command, device, slot, 0, 0);
+                    if (!Write(sHeader.ToByteArray()))
                         return null;
 
-                    byte[] rdBuf = new byte[SIFConstants.PACKET_SIZE];
+                    sHeader = new stCmdHeader(SIFConstants.CMD_READ_DATA);
+                    byte[] dbuff = sHeader.ToByteArray();
+                    stPacket sPacket;
+                    sPacket.Header.ID = SIFConstants.PACKET_ID;
+                    sPacket.Header.FrameCount = 1;
+                    sPacket.Header.FrameNumber = 0;
+                    sPacket.Header.DataLength = dbuff.Length;
+                    sPacket.Header.Reserved01 = 0;
+                    sPacket.Header.Error = 0;
+                    sPacket.Data = new byte[SIFConstants.DATA_LEN]; Array.Copy(dbuff, 0, sPacket.Data, 0, dbuff.Length);
+                    sPacket.CheckSum = 0;
 
-                    int read = ReadPacket(rdBuf, 0, SIFConstants.PACKET_SIZE);
-                    if (read == -1)
-                        return null;
-                    if (read != SIFConstants.PACKET_SIZE)
-                        return null;
+                    byte[] pktBuf = sPacket.ToByteArray();
 
-                    stPacket sRdPacket = rdBuf.ToPacket<stPacket>();
-                    if (sRdPacket.Header.ID != SIFConstants.PACKET_ID || sRdPacket.Header.Error != 0)
-                        return null;
+                    int frameCount, frameNumber;
+                    List<byte> dataList = new List<byte>();
 
-                    frameCount = sRdPacket.Header.FrameCount;
-                    frameNumber = sRdPacket.Header.FrameNumber + 1;
-                    for (int i = 0; i < sRdPacket.Header.DataLength; i++)
-                        dataList.Add(sRdPacket.Data[i]);
-                } while (frameCount > frameNumber);
+                    do
+                    {
+                        if (!WritePacket(pktBuf))
+                            return null;
 
-                if (dataList.Count > 0)
-                {
-                    temp = new byte[dataList.Count];
-                    for (int i = 0; i < dataList.Count; i++)
-                        temp[i] = dataList[i];
+                        byte[] rdBuf = new byte[SIFConstants.PACKET_SIZE];
+
+                        int read = ReadPacket(rdBuf, 0, SIFConstants.PACKET_SIZE);
+                        if (read == -1)
+                            return null;
+                        if (read != SIFConstants.PACKET_SIZE)
+                            return null;
+
+                        stPacket sRdPacket = rdBuf.ToPacket<stPacket>();
+                        if (sRdPacket.Header.ID != SIFConstants.PACKET_ID || sRdPacket.Header.Error != 0)
+                            return null;
+
+                        frameCount = sRdPacket.Header.FrameCount;
+                        frameNumber = sRdPacket.Header.FrameNumber + 1;
+                        for (int i = 0; i < sRdPacket.Header.DataLength; i++)
+                            dataList.Add(sRdPacket.Data[i]);
+                    } while (frameCount > frameNumber);
+
+                    if (dataList.Count > 0)
+                    {
+                        temp = new byte[dataList.Count];
+                        for (int i = 0; i < dataList.Count; i++)
+                            temp[i] = dataList[i];
+                    }
                 }
-            }
-            catch (Exception ex)
-            {
-                Debug.WriteLine(ex.StackTrace);
-                Debug.WriteLine(ex.Message);
-                return null;
-            }
+                catch (Exception ex)
+                {
+                    Debug.WriteLine(ex.StackTrace);
+                    Debug.WriteLine(ex.Message);
+                    return null;
+                }
 
-            return temp;
+                return temp;
+            }
         }
 
         public bool WriteToDevice(byte command)
         {
             bool result = false;
-
-            try
+            lock (_lock)
             {
-                stCmdHeader sHeader = new stCmdHeader(command);
-                if (!Write(sHeader.ToByteArray()))
+                try
+                {
+                    stCmdHeader sHeader = new stCmdHeader(command);
+                    if (!Write(sHeader.ToByteArray()))
+                        return false;
+
+                    result = true;
+                }
+                catch (Exception ex)
+                {
+                    Debug.WriteLine(ex.StackTrace);
+                    Debug.WriteLine(ex.Message);
                     return false;
+                }
 
-                result = true;
+                return result;
             }
-            catch (Exception ex)
-            {
-                Debug.WriteLine(ex.StackTrace);
-                Debug.WriteLine(ex.Message);
-                return false;
-            }
-
-            return result;
         }
 
         public bool WriteToDevice(byte command, int address, byte[] buffer)
         {
             bool result = false;
-
-            try
+            lock (_lock)
             {
-                int bLen = (buffer == null) ? 0 : buffer.Length;
-                stCmdHeader sHeader = new stCmdHeader(command, address, bLen);
-                int headersize = Marshal.SizeOf(typeof(stCmdHeader));
-                int size = headersize + bLen;
+                try
+                {
+                    int bLen = (buffer == null) ? 0 : buffer.Length;
+                    stCmdHeader sHeader = new stCmdHeader(command, address, bLen);
+                    int headersize = Marshal.SizeOf(typeof(stCmdHeader));
+                    int size = headersize + bLen;
 
-                byte[] buff = new byte[size];
-                int index = 0;
-                IntPtr ptr = Marshal.AllocHGlobal(headersize);
-                Marshal.StructureToPtr(sHeader, ptr, false);
-                Marshal.Copy(ptr, buff, index, headersize);
-                index += headersize;
-                if (bLen > 0)
-                    Array.Copy(buffer, 0, buff, index, buffer.Length);
-                Marshal.FreeHGlobal(ptr);
+                    byte[] buff = new byte[size];
+                    int index = 0;
+                    IntPtr ptr = Marshal.AllocHGlobal(headersize);
+                    Marshal.StructureToPtr(sHeader, ptr, false);
+                    Marshal.Copy(ptr, buff, index, headersize);
+                    index += headersize;
+                    if (bLen > 0)
+                        Array.Copy(buffer, 0, buff, index, buffer.Length);
+                    Marshal.FreeHGlobal(ptr);
 
-                if (!Write(buff))
+                    if (!Write(buff))
+                        return false;
+
+                    result = true;
+                }
+                catch (Exception ex)
+                {
+                    Debug.WriteLine(ex.StackTrace);
+                    Debug.WriteLine(ex.Message);
                     return false;
+                }
 
-                result = true;
+                return result;
             }
-            catch (Exception ex)
-            {
-                Debug.WriteLine(ex.StackTrace);
-                Debug.WriteLine(ex.Message);
-                return false;
-            }
-
-            return result;
         }
 
         public bool WriteToDevice(byte command, int device, int slot, byte[] buffer)
         {
             bool result = false;
-
-            try
+            lock (_lock)
             {
-                int bLen = (buffer == null) ? 0 : buffer.Length;
-                stCmdHeader sHeader = new stCmdHeader(command, device, slot, 0, bLen);
-                int headersize = Marshal.SizeOf(typeof(stCmdHeader));
-                int size = headersize + bLen;
+                try
+                {
+                    int bLen = (buffer == null) ? 0 : buffer.Length;
+                    stCmdHeader sHeader = new stCmdHeader(command, device, slot, 0, bLen);
+                    int headersize = Marshal.SizeOf(typeof(stCmdHeader));
+                    int size = headersize + bLen;
 
-                byte[] buff = new byte[size];
-                int index = 0;
-                IntPtr ptr = Marshal.AllocHGlobal(headersize);
-                Marshal.StructureToPtr(sHeader, ptr, false);
-                Marshal.Copy(ptr, buff, index, headersize);
-                index += headersize;
-                if (bLen > 0)
-                    Array.Copy(buffer, 0, buff, index, buffer.Length);
-                Marshal.FreeHGlobal(ptr);
+                    byte[] buff = new byte[size];
+                    int index = 0;
+                    IntPtr ptr = Marshal.AllocHGlobal(headersize);
+                    Marshal.StructureToPtr(sHeader, ptr, false);
+                    Marshal.Copy(ptr, buff, index, headersize);
+                    index += headersize;
+                    if (bLen > 0)
+                        Array.Copy(buffer, 0, buff, index, buffer.Length);
+                    Marshal.FreeHGlobal(ptr);
 
-                if (!Write(buff))
+                    if (!Write(buff))
+                        return false;
+
+                    result = true;
+                }
+                catch (Exception ex)
+                {
+                    Debug.WriteLine(ex.StackTrace);
+                    Debug.WriteLine(ex.Message);
                     return false;
+                }
 
-                result = true;
+                return result;
             }
-            catch (Exception ex)
-            {
-                Debug.WriteLine(ex.StackTrace);
-                Debug.WriteLine(ex.Message);
-                return false;
-            }
-
-            return result;
         }
 
         private bool Write(byte[] data)
