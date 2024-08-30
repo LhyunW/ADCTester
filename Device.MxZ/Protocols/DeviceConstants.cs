@@ -13,6 +13,8 @@ namespace Mintech.Device.MxZ
         public const double ADC_FREQ_MAX = 20000.0; // Hz
         public const double ADC_FREQ_MIN = 0.01;
 
+        public const int MAX_EIS_FREQ_CNT = 200;
+
         public const double IMPEDANCE_FREQ_MAX = 20000.0; // Hz
         public const double IMPEDANCE_FREQ_MIN = 0.001;
 

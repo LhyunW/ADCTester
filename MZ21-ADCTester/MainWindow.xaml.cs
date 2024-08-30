@@ -110,5 +110,25 @@ namespace MZ21_ADCTester
                 Debug.WriteLine(ex.Message);
             }
         }
+
+        private void Window_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.Key == Key.M && Keyboard.Modifiers == (ModifierKeys.Control | ModifierKeys.Alt))
+            {
+                if (BtnCalibration.IsVisible == true)
+                {
+                    BtnCalibration.Visibility = Visibility.Hidden;
+                    BtnFWUpdate.Visibility = Visibility.Hidden;
+                    BtnCalibration2.Visibility = Visibility.Hidden;
+                    
+                }
+                else
+                {
+                    BtnCalibration.Visibility = Visibility.Visible;
+                    BtnFWUpdate.Visibility = Visibility.Visible;
+                    BtnCalibration2.Visibility = Visibility.Visible;
+                }
+            }
+        }
     }
 }
