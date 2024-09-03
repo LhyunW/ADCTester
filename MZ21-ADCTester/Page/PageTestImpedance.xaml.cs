@@ -243,6 +243,7 @@ namespace MZ21_ADCTester.Page
                         {
                             Debug.WriteLine("_lastFinStepIdx:{0}, status.TestLastFinStepIdx: {1}, i:{2}", _lastFinStepIdx, testRes.FinStepIdx, i);
                             Thread.Sleep(100);
+
                             st_adc_raw_data adc_raw_data = new st_adc_raw_data(0);
                             if (_mxzComm.ReadData(ref adc_raw_data, 2 + i))
                             {
@@ -395,6 +396,7 @@ namespace MZ21_ADCTester.Page
             else
             {
                 DisableConUI(false);
+                _mxzComm.CmdStopMeasurement();
                 _mxzComm.Disconnect();
             }
         }
@@ -774,7 +776,9 @@ namespace MZ21_ADCTester.Page
         private void UserControl_Unloaded(object sender, RoutedEventArgs e)
         {
             //Test 정지
-            _mxzComm.CmdStopMeasurement();
+            if(_mxzComm!= null)
+                _mxzComm.CmdStopMeasurement();
+
             _mxzComm?.Disconnect();
             _timer.Stop();
         }
