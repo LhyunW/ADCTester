@@ -46,7 +46,7 @@ namespace MZ21_ADCTester.Page
 
             set
             {
-                if (this._selectedDataInfosIndex != value)
+                //if (this._selectedDataInfosIndex != value)
                 {
                     this._selectedDataInfosIndex = value;
 
