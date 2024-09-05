@@ -2,7 +2,7 @@
 using System.Runtime.InteropServices;
 using System.Text;
 
-namespace Mintech.Device.MxZ.Packets
+namespace Mintech.Device.MxZ.LegacyPackets
 {
     [Serializable]
     [StructLayout(LayoutKind.Sequential, Pack = 1)]

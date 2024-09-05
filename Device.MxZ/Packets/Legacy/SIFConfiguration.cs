@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Runtime.InteropServices;
 
-namespace Mintech.Device.MxZ.Packets
+namespace Mintech.Device.MxZ.LegacyPackets
 {
     public struct stConnTargetCfg // rename to SIFConfiguration
     {

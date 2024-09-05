@@ -2,6 +2,7 @@
 {
     public static class CommandSet
     {
+        #region Legacy Commands
         public const byte CMD_GET_RDNAND = 0x05;
 
         public const byte CMD_ERASE_NAND = 0x30;
@@ -56,6 +57,7 @@
         public const byte GET_STAT_EIS = 0xC2;
         public const byte GET_RAWVAL_EIS = 0xC3;
         public const byte GET_DATA_EIS = 0xC4;
+        #endregion Legacy Commands
 
         public const byte GET_ACIA_INFORMATION                  = 0xD0;
 	    public const byte GET_ACIA_STATUS                       = 0xD1;

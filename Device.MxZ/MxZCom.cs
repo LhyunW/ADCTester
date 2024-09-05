@@ -9,6 +9,7 @@ using System.Text;
 using System.Windows.Forms;
 using Mintech.Device.MxZ.Interface;
 using Mintech.Device.MxZ.Packets;
+using Mintech.Device.MxZ.LegacyPackets;
 using Mintech.Device.MxZ.Utilities;
 
 namespace Mintech.Device.MxZ

@@ -1,13 +1,50 @@
 ﻿using System.ComponentModel;
 
 namespace Mintech.Device.MxZ
-{
+{    
+    // st_test_status: Type
+    public enum TestType
+    {
+        [Description("None")]
+        None = 0,
+        [Description("Procedure")]
+        Procedure = 1,
+        [Description("Single")]
+        Single = 2,
+        [Description("Other")]
+        Other = 3
+    }
+
+    // st_test_status: Test
+    public enum State
+    {
+        [Description("Ready")]
+        None = 0,
+        [Description("Testing")]
+        Run = 1,
+        [Description("Finishing")]
+        Finishing = 2,
+        [Description("Stopping")]
+        Stopping = 3,
+        [Description("NoiseChecking")]
+        NCRun = 4,
+        [Description("OverTemp")]
+        OverTemp = 5,
+        [Description("Fail")]
+        Fail = 6,
+        [Description("NotReady")]
+        NotReady = 7,
+        [Description("ControlFail")]
+        ContFail = 18
+    }
+
+    // Test Status: Step
     public enum TestState
     {
         [Description("None")]
         None = 0,
-        [Description("Ready")]
-        Idle = 1,
+        [Description("Begin")]
+        Begin = 1,
         [Description("Load On")]
         LoadOn = 2,
         [Description("DC On")]
@@ -24,50 +61,19 @@ namespace Mintech.Device.MxZ
         DoFFT = 8,
         [Description("EisStop")]
         EisStop = 9,
-        [Description("Stopping")]
-        Stopping = 9,
         [Description("Load Off")]
         LoadOff = 10,
         [Description("Finished")]
         Finished = 11,
-        [Description("Stopped")]
-        Stopped = 12,
-        [Description("Error")]
-        Error = 13,
     }
 
-    public enum TestType
+    // Test Status Error
+    public enum TestError
     {
         [Description("None")]
         None = 0,
-        [Description("Procedure")]
-        Procedure = 1,
-        [Description("Single")]
-        Single = 2,
-        [Description("Other")]
-        Other = 3
-    }
-
-    public enum State
-    {
-        [Description("Ready")]
-        None = 0,
-        [Description("Testing")]
-        Procedure = 1,
-        [Description("Finishing")]
-        Finishing = 2,
-        [Description("Stopping")]
-        Stopping = 3,
-        [Description("NoiseChecking")]
-        NCRun = 4,
-        [Description("OverTemp")]
-        OverTemp = 5,
-        [Description("Fail")]
-        Faile = 6,
-        [Description("NotReady")]
-        NotReady = 7,
-        [Description("ControlFail")]
-        ContFail = 18
+        [Description("Unknown Error")]
+        Unknown = 255,
     }
 
     public enum CurrentRange
