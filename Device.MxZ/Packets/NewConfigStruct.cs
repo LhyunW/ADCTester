@@ -131,7 +131,7 @@ namespace Mintech.Device.MxZ.Packets
         public byte[] Commit;           // HEX       Commit ID
         [MarshalAs(UnmanagedType.ByValArray, SizeConst = 292)]
         public byte[] Memo;             // UTF-8     기타 정보
-        // 향후 사용(1024 byte)
+
         [MarshalAs(UnmanagedType.ByValArray, SizeConst = 1024)]
         public byte[] Padding;
         // 체크섬(4 byte)
@@ -156,7 +156,9 @@ namespace Mintech.Device.MxZ.Packets
             ReleaseDate = 0;
             Commit = new byte[40];
             Memo = new byte[292];
+
             Padding = new byte[1024];
+
             HeaderCheckSum = 0;
         }
 

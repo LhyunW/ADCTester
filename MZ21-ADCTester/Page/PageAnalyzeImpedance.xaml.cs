@@ -23,6 +23,12 @@ using ScottPlot.Drawing.Colormaps;
 using System.Diagnostics.Eventing.Reader;
 using System.Runtime.ConstrainedExecution;
 using DevExpress.XtraReports.Diagnostics;
+using ScottPlot.Plottable;
+using MZ21_ADCTester.Panel;
+using DevExpress.Xpf.Core.Native;
+using DevExpress.Mvvm.Native;
+using Mintech.Device;
+using System.IO;
 namespace MZ21_ADCTester.Page
 {
     /// <summary>
@@ -30,6 +36,7 @@ namespace MZ21_ADCTester.Page
     /// </summary>
     public partial class PageAnalyzeImpedance : UserControl
     {
+        SampleData NewSampleData;
         List<DataFileInfo> _CalculdataFileInfos = new List<DataFileInfo>();
         List<DataFileInfo> _dataFileInfos = new List<DataFileInfo>();
 
@@ -37,6 +44,7 @@ namespace MZ21_ADCTester.Page
 
         bool _isRefreshing = false;
         private int _selectedDataInfosIndex = -1;
+        private int _MoveAvgValueIndex = 0;
         public int SelectedDataInfosIndex
         {
             get
@@ -64,6 +72,7 @@ namespace MZ21_ADCTester.Page
         }
 
         private int _selectedStepIndex = -1;
+        private int SampleDataCount;
         public int SelectedStepIndex
         {
             get
@@ -87,13 +96,51 @@ namespace MZ21_ADCTester.Page
                 try
                 {
                     PnSignalInfo.Values = _dataFileInfos[SelectedDataInfosIndex].EisData.SignalInfos[_selectedStepIndex].ToKeyValuePairs();
-                    PnSignalPlot.SampleData = _dataFileInfos[SelectedDataInfosIndex].EisData.SignalInfos[_selectedStepIndex].SampleData;
+                    PnSignalPlot.SampleData = NewSampleDataFunc(_dataFileInfos[SelectedDataInfosIndex].EisData.SignalInfos[_selectedStepIndex].SampleData);
+                    SampleDataCount = _dataFileInfos[SelectedDataInfosIndex].EisData.SignalInfos.Count;
                 }
                 catch (Exception ex)
                 {
                     Debug.WriteLine(ex.StackTrace);
                     Debug.WriteLine(ex.Message);
                 }
+            }
+        }
+
+        private SampleData NewSampleDataFunc(SampleData OriSample)
+        {
+            double[] NewVac = new double[OriSample.VAC.Length];
+            double[] NewIac = new double[OriSample.IAC.Length];
+
+            try
+            {
+                NewSampleData = new SampleData(OriSample);
+
+                if (_MoveAvgValueIndex == 0) return OriSample;
+                else
+                {
+                    for (int i = 0; i < OriSample.VAC.Length; i++)
+                    {
+                        double VacSum = 0;
+                        double IacSum = 0;
+
+                        for (int j = 0; j < _MoveAvgValueIndex; j++)
+                        {
+                            VacSum += OriSample.VAC[(i + j) % OriSample.VAC.Length];
+                            IacSum += OriSample.IAC[(i + j) % OriSample.IAC.Length];
+                        }
+
+                        NewSampleData.VAC[i] = VacSum / _MoveAvgValueIndex;
+                        NewSampleData.IAC[i] = IacSum / _MoveAvgValueIndex;
+                    }
+                    Console.WriteLine(string.Format("{0} // {1}", NewSampleData.VAC[1023], NewSampleData.IAC[1023]));
+                    return NewSampleData;
+                }
+            }
+            catch(Exception ex)
+            {
+                MessageBox.Show("NewSampleDataFunc Exception: " + ex);
+                return OriSample;
             }
         }
 
@@ -148,6 +195,33 @@ namespace MZ21_ADCTester.Page
             List<Data> list = new List<Data>();
             list.Add(new Data { name = "Mag.diff(%)", value = "4.12" });
             list.Add(new Data { name = "Phase(degree)", value = "5.55" });
+
+            var WaveChartView  = PnSignalPlot.WaveChartControl;
+
+            if (WaveChartView != null)
+            {
+                WaveChartView.TbMoveAvgChanged += Chart_TbMoveValueChanged;
+                WaveChartView.BtnCsvCreateClick += Chart_BtnCsvCreateClick;
+            }
+        }
+
+        private void Chart_BtnCsvCreateClick(object sender, RoutedEventArgs e)
+        {
+            WriteCsvFile();
+        }
+
+        private void Chart_TbMoveValueChanged(object sender, EventArgs e)
+        {
+            if (!(sender is TextBox tb)) return;
+
+            if (tb.Text == "") return;
+            if(_selectedStepIndex < 0) return;
+
+            _MoveAvgValueIndex = Convert.ToInt16(tb.Text);
+            PnSignalPlot.SampleData = NewSampleDataFunc(_dataFileInfos[SelectedDataInfosIndex].EisData.SignalInfos[_selectedStepIndex].SampleData);
+            
+            var SignalInfo2 = new SignalInfo2(PnSignalPlot.SampleData);
+            PnSignalInfo.Values = SignalInfo2.ToKeyValuePairs();
         }
 
         private void init()
@@ -484,8 +558,8 @@ namespace MZ21_ADCTester.Page
 
         private void BtnCalcul_Click(object sender, RoutedEventArgs e)
         {
-            
-            
+
+
             if (Rbtn_R.IsChecked == true)
             {
                 double[] Value = CalCulRate.CalculRator(_dataFileInfos, RbtnSelectIndex);
@@ -502,7 +576,7 @@ namespace MZ21_ADCTester.Page
                 UICreate(Value);
             }
 
-           
+
         }
 
         string RefFileName;
@@ -602,7 +676,7 @@ namespace MZ21_ADCTester.Page
                                                       : @"파일 '" + errorPath + "'외 " + errorCnt + "개의 파일에 문제가있어 불러오지 못했습니다.");
                     }
 
-                    CalCulRate.ChannelAvgCreate(_CalculdataFileInfos, nChannel-1);
+                    CalCulRate.ChannelAvgCreate(_CalculdataFileInfos, nChannel - 1);
                     LoadDataInfos();
                 }
                 else
@@ -625,7 +699,7 @@ namespace MZ21_ADCTester.Page
                 }
                 else if (InforMessage == MessageBoxResult.No)
                 {
-                    double[,] Value  = CalCulRate.ChannelResultCreate(nChannel);
+                    double[,] Value = CalCulRate.ChannelResultCreate(nChannel);
                     UICreate(Value);
 
                     LvDiff.ItemsSource = CalCulRate.HzDiffFunc(_dataFileInfos);
@@ -674,14 +748,14 @@ namespace MZ21_ADCTester.Page
                                                       : @"파일 '" + errorPath + "'외 " + errorCnt + "개의 파일에 문제가있어 불러오지 못했습니다.");
                     }
 
-                    if(Loop == 0)
+                    if (Loop == 0)
                     {
                         CalCulRate.RefAvgCreate(_CalculdataFileInfos);
                         Loop++;
                     }
                     else
                     {
-                        CalCulRate.RefOrgCreate(_CalculdataFileInfos , nChannel);
+                        CalCulRate.RefOrgCreate(_CalculdataFileInfos, nChannel);
                         nChannel++;
                     }
                     LoadDataInfos();
@@ -714,8 +788,93 @@ namespace MZ21_ADCTester.Page
         {
             LvDataInfos.ItemsSource = null;
             LvZData.ItemsSource = null;
-            LvDiff.ItemsSource= null;
+            LvDiff.ItemsSource = null;
             PnNyquistPlot.Clear();
+        }
+
+        public void WriteCsvFile()
+        {
+            var targForderPath = string.Format("{0}Data\\MovAvgTest\\", AppDomain.CurrentDomain.BaseDirectory);
+            var filePath = string.Format("{0}MoveAvgEISData_{1}.csv", targForderPath,DateTime.Now.ToString("yyyyMMdd_HHmmss"));
+
+            var di = new DirectoryInfo(targForderPath);
+            if (!di.Exists)
+            {
+                di.Create();
+            }
+
+            StreamWriter file;
+            try
+            {
+                file = new StreamWriter(filePath, false, Encoding.UTF8);
+            }
+            catch (Exception e)
+            {
+                Debug.WriteLine(e.StackTrace);
+                Debug.WriteLine(e.Message);
+                return;
+            }
+
+            file.WriteLine("Measurement Result,");
+            file.WriteLine(",No.,Time(s),Freq(Hz),Z_re(mΩ),Z_im(mΩ),Z_mag(mΩ),Z_phase(°),Vdc(V),Temp(℃),");
+
+            for (int i = 0; i < SampleDataCount; i++)
+            {
+                var sigInfo = new SignalInfo2(NewSampleDataFunc(_dataFileInfos[SelectedDataInfosIndex].EisData.SignalInfos[i].SampleData));
+
+                file.WriteLine(",{0},{1},{2},{3},{4},{5},{6},{7},{8},",
+                    (i + 1),
+                    0,
+                    sigInfo.SampleData.Frequency.ToString("F3"),
+                    sigInfo.Impedance.Real,
+                    sigInfo.Impedance.Imaginary,
+                    sigInfo.Impedance.Magnitude,
+                    sigInfo.Impedance.Phase,
+                    "000",
+                    "9999");
+            }
+
+            file.WriteLine("");
+            file.WriteLine("Values of Circuit Elements,");
+            file.WriteLine(",Rs[mΩ],Rct[mΩ],Cdl[F],Approximation Start,Approximation End,");
+            file.WriteLine(",{0:G6},{1:G6},{2:G6},{3},{4},", 0, 0, 0, 0, 0);
+
+            file.WriteLine("SampleRawData");
+
+            for (int i = 0; i < SampleDataCount; i++)
+            {
+                var sample = new SampleData(NewSampleDataFunc(_dataFileInfos[SelectedDataInfosIndex].EisData.SignalInfos[i].SampleData));
+                var sigInfo = new SignalInfo(sample.VAC, sample.PointsInCycle, sample.Frequency);
+                var sigInfo2 = new SignalInfo2(sample);
+
+
+                file.Write(0.0 + ","); // AuxTemperature
+                file.Write(0.0 + ","); // AuxVoltage
+                file.Write(0.0 + ","); //CurrentRange
+                file.Write(sigInfo.Cycles + ",");
+                file.Write(sigInfo.Frequency + ",");
+                file.Write(sigInfo2.Impedance.Real + ",");
+                file.Write(sigInfo2.Impedance.Imaginary + ",");
+                file.Write(sigInfo.SamplingRate.ToString() + ",");
+                file.Write(0.0 + ","); // Time
+
+
+                foreach (var iac in sample.IAC)
+                {
+                    file.Write(iac + ",");
+                }
+
+                foreach (var vac in sample.VAC)
+                {
+                    file.Write(vac + ",");
+                }
+
+                file.WriteLine();
+            }
+
+            file.Flush();
+            file.Close();
+            file.Dispose();
         }
     }
 }

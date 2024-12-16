@@ -21,6 +21,9 @@ namespace MZ21_ADCTester.Panel
     /// </summary>
     public partial class WaveChartWithControl : UserControl
     {
+        public event EventHandler TbMoveAvgChanged;
+        public event RoutedEventHandler BtnCsvCreateClick;
+
         SampleData _sampleData;
         public SampleData SampleData
         {
@@ -38,6 +41,19 @@ namespace MZ21_ADCTester.Panel
         public WaveChartWithControl()
         {
             InitializeComponent();
+
+            TbMoveAvg.TextChanged += TbMoveAvg_TextChanged;
+            BtnCsvCreate.Click += BtnCsvCreate_Click;
+        }
+
+        private void TbMoveAvg_TextChanged(object sender, TextChangedEventArgs e)
+        {
+            TbMoveAvgChanged?.Invoke(TbMoveAvg, EventArgs.Empty);
+        }
+
+        private void BtnCsvCreate_Click(object sender, RoutedEventArgs e)
+        {
+            BtnCsvCreateClick?.Invoke(this, e);
         }
 
         private void CbAutoScale_Click(object sender, RoutedEventArgs e)
@@ -56,5 +72,7 @@ namespace MZ21_ADCTester.Panel
             bool isChecked = (bool)CbViewIAC.IsChecked;
             Chart.IsVisibleIAC = isChecked;
         }
+
+
     }
 }

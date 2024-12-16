@@ -10,7 +10,8 @@ namespace MZ21_ADCTester.EIS
 {
     public class SampleData
     {
-        const int SampleLen = 1024;
+        //24.12.16 1024 -> 262144 변경 lhw
+        const int SampleLen = 262144;
         public double[] VAC;
         public double[] IAC;
         public double Frequency;

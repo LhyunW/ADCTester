@@ -35,7 +35,7 @@ namespace Mintech.Device.MxZ
         public const double ADC_IAC_RNG0_MIN = -1.024;
         public const double ADC_IAC_RNG0_FACTOR = ((ADC_IAC_RNG0_MAX - ADC_IAC_RNG0_MIN) / 16777216.0); //24bit
 
-        public const double ADC_IAC_RNG1_MAX = -0.1024;
+        public const double ADC_IAC_RNG1_MAX = 0.1024;
         public const double ADC_IAC_RNG1_MIN = -0.1024;
         public const double ADC_IAC_RNG1_FACTOR = ((ADC_IAC_RNG1_MAX - ADC_IAC_RNG1_MIN) / 16777216.0); //24bit
 
@@ -46,7 +46,7 @@ namespace Mintech.Device.MxZ
         public const double ADC_IAC_RNG3_MAX = 0.001024;
         public const double ADC_IAC_RNG3_MIN = -0.001024;
         public const double ADC_IAC_RNG3_FACTOR = ((ADC_IAC_RNG3_MAX - ADC_IAC_RNG3_MIN) / 16777216.0); //24bit
-
+        
         public const double ADC_VAC_RNG_MAX = 0.1024;
         public const double ADC_VAC_RNG_MIN = -0.1024;
         public const double ADC_VAC_RNG_FACTOR = ((ADC_VAC_RNG_MAX - ADC_VAC_RNG_MIN) / 16777216.0); //24bit
@@ -78,6 +78,7 @@ namespace Mintech.Device.MxZ
         public const double MAX_EIS_FREQUENCY = 4000.0;
         public const double MIN_EIS_FREQUENCY = 0.05;        // 최소값 0.05에서 시작 가능
         public const int MAX_EIS_DENSITY = 20;
+
         public const int MAX_EIS_POINT = 1024;
         public const int MAX_EIS_CYC_POINT = 512;
         public const int MIN_EIS_CYC_POINT = 16;

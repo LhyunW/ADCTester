@@ -13,9 +13,14 @@
         </Grid.RowDefinitions>
         <StackPanel Orientation="Horizontal">
             <CheckBox x:Name="CbAutoScale" Content="AutoScale" VerticalContentAlignment="Center" Click="CbAutoScale_Click"/>
-            <CheckBox x:Name="CbViewVAC" Content="VAC" VerticalContentAlignment="Center" IsChecked="True" Click="CbViewVAC_Click" Height="15" VerticalAlignment="Top"/>
+            <CheckBox x:Name="CbViewVAC" Content="VAC" VerticalContentAlignment="Center" IsChecked="True" Click="CbViewVAC_Click"/>
             <CheckBox x:Name="CbViewIAC" Content="IAC" VerticalContentAlignment="Center" IsChecked="True" Click="CbViewIAC_Click"/>
+
+            <Label Content="이동평균: "/>
+            <TextBox x:Name="TbMoveAvg" Width="30" TextAlignment="Center" VerticalAlignment="Center" Text="{Binding SharedText, UpdateSourceTrigger=PropertyChanged}"/>
+            <Button x:Name="BtnCsvCreate" Content="CSV Create" Margin="10,0,0,0" Click="BtnCsvCreate_Click"/>
         </StackPanel>
         <local:WaveChart x:Name="Chart"  Grid.Row="1"/>
     </Grid>
 </UserControl>
+ 

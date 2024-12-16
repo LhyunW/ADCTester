@@ -205,9 +205,11 @@ namespace Mintech.Device.MxZ.Packets
         public UInt16 SamplingCount;
         public UInt16 PointInCycle;
         public float DDSFrequency;
-        [MarshalAs(UnmanagedType.ByValArray, SizeConst = 1024)]
+
+        //24.12.16 1024 -> 262144 변경 lhw
+        [MarshalAs(UnmanagedType.ByValArray, SizeConst = 262144)]
         public float[] VACSamples;
-        [MarshalAs(UnmanagedType.ByValArray, SizeConst = 1024)]
+        [MarshalAs(UnmanagedType.ByValArray, SizeConst = 262144)]
         public float[] IACSamples;
 
         public st_adc_raw_data(byte init)
@@ -215,6 +217,7 @@ namespace Mintech.Device.MxZ.Packets
             SamplingCount = 0;
             PointInCycle = 0;
             DDSFrequency = 0;
+
             VACSamples = new float[1024];
             IACSamples = new float[1024];
         }
@@ -234,7 +237,37 @@ namespace Mintech.Device.MxZ.Packets
         public void ToWritePtr(byte[] Arr)
         {
             GCHandle pinnedArr = GCHandle.Alloc(Arr, GCHandleType.Pinned);
-            this = (st_adc_raw_data)Marshal.PtrToStructure(pinnedArr.AddrOfPinnedObject(), typeof(st_adc_raw_data));
+
+            //24.12.16 마샬에서 하위로 변경. lhw
+            //this = (st_adc_raw_data)Marshal.PtrToStructure(pinnedArr.AddrOfPinnedObject(), typeof(st_adc_raw_data));
+            //
+            int offset = 0;
+
+            SamplingCount = BitConverter.ToUInt16(Arr, offset);
+            offset += 2;
+
+            PointInCycle = BitConverter.ToUInt16(Arr, offset);
+            offset += 2;
+
+            DDSFrequency = BitConverter.ToSingle(Arr, offset);
+            offset += 4;
+
+            VACSamples = new float[SamplingCount];
+            IACSamples = new float[SamplingCount];
+
+            for (int i = 0; i < SamplingCount; i++)
+            {
+                VACSamples[i] = BitConverter.ToSingle(Arr, offset);
+                offset += 4;
+            }
+
+            for (int i = 0; i < SamplingCount; i++)
+            {
+                IACSamples[i] = BitConverter.ToSingle(Arr, offset);
+                offset += 4;
+            }
+            //
+
             pinnedArr.Free();
         }
     }

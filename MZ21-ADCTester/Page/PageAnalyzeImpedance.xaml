@@ -8,8 +8,8 @@
              d:DesignHeight="800" d:DesignWidth="1200">
     <Grid Margin="10">
         <Grid.RowDefinitions>
-            <RowDefinition Height="133*" />
-            <RowDefinition Height="23*"/>
+            <RowDefinition Height="133" />
+            <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="190"/>
@@ -105,11 +105,12 @@
             <TabItem Header="Sample">
                 <Grid>
                     <Grid.ColumnDefinitions>
-                        <ColumnDefinition/>
+                        <ColumnDefinition Width="197*"/>
+                        <ColumnDefinition Width="130*"/>
                         <ColumnDefinition Width="Auto"/>
                     </Grid.ColumnDefinitions>
-                    <Panels:PanelSignalPlot x:Name="PnSignalPlot"/>
-                    <GroupBox Margin="10,0,0,0" Grid.Column="1" Header="파형 정보">
+                    <Panels:PanelSignalPlot x:Name="PnSignalPlot" Grid.ColumnSpan="2"/>
+                    <GroupBox Margin="10,0,0,0" Grid.Column="2" Header="파형 정보">
                         <Panels:PanelSignalInfo x:Name="PnSignalInfo"/>
                     </GroupBox>
                 </Grid>

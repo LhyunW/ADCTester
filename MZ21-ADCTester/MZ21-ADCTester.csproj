@@ -98,6 +98,7 @@
     <Compile Include="EIS\SampleData.cs" />
     <Compile Include="EIS\SignalInfo.cs" />
     <Compile Include="EIS\SignalInfo2.cs" />
+    <Compile Include="ViewModel\MoveAvgValueResult.cs" />
     <Compile Include="Window\MuxConnectWindow.xaml.cs">
       <DependentUpon>MuxConnectWindow.xaml</DependentUpon>
     </Compile>

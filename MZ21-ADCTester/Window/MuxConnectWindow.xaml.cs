@@ -89,7 +89,8 @@ namespace MZ21_ADCTester
 
         private void ReceiveMessages()
         {
-            byte[] buffer = new byte[1024];
+            //24.12.16 1024 -> 262144 변경 lhw
+            byte[] buffer = new byte[262144];
             while (_breceiveThread)
             {
                 try

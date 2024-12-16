@@ -440,6 +440,7 @@ namespace MZ21_ADCTester.Common
                             var pointsInCycle = 1024 / cycle;
 
                             var startIdx = 9;
+
                             for (int i = startIdx; i < 1024 + startIdx; i++)
                             {
                                 currs.Add(double.Parse(line[i]));
@@ -452,6 +453,7 @@ namespace MZ21_ADCTester.Common
                             }
 
                             var vDCItems = new List<VDCItem>();
+                            
                             for (int i = 0; i < 1024; i++)
                             {
                                 var a = new VDCItem(i, volts[i], currs[i], (int)pointsInCycle, freq);

@@ -15,6 +15,7 @@ using System.Windows.Shapes;
 using System.Diagnostics;
 
 using Mintech.EIS;
+using MZ21_ADCTester.ViewModel;
 
 namespace MZ21_ADCTester.Panel
 {
@@ -24,6 +25,12 @@ namespace MZ21_ADCTester.Panel
     public partial class PanelSignalPlot : UserControl
     {
         SampleData _sample;
+
+        public WaveChartWithControl WaveChartControl
+        {
+            get { return ChartVI; }
+        }
+
         public SampleData SampleData
         {
             get => _sample;
@@ -42,9 +49,14 @@ namespace MZ21_ADCTester.Panel
             }
         }
 
+        public MoveAvgValueResult ViewModel { get; set; }
+
         public PanelSignalPlot()
         {
             InitializeComponent();
+
+            ViewModel = new MoveAvgValueResult();
+            this.DataContext = ViewModel;
         }
     }
 }

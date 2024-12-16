@@ -59,18 +59,7 @@ namespace MZ21_ADCTester.Panel
                     AxisAuto();
                 }
 
-                //if (!IsVisibleVAC)
-                //{
-                //    plt1.IsVisible = false;
-                //}
-
-                //if (!IsVisibleIAC)
-                //{
-                //    plt2.IsVisible = false;
-                //}
-
                 Chart.Refresh();
-
             }
         }
 

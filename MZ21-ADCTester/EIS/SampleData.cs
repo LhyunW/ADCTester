@@ -10,7 +10,10 @@ namespace Mintech.EIS
 {
     public class SampleData
     {
-        const int SampleLen = 1024;
+        //24.12.16 const 비활성 lhw
+        //const int SampleLen = 1024;
+        int SampleLen = 1024;
+
         public double[] VAC;
         public double[] IAC;
         public double Frequency;
@@ -18,6 +21,9 @@ namespace Mintech.EIS
 
         public SampleData(List<VDCItem> vdcItems)
         {
+            //24.12.16 SampleLen vdcItems.count할당 lhw
+            SampleLen = vdcItems.Count;
+
             PointsInCycle = vdcItems[0].PointsInCycle;
             Frequency = vdcItems[0].Frequency;
             VAC = new double[SampleLen];
@@ -29,6 +35,19 @@ namespace Mintech.EIS
                 VAC[i] = vdcItems[i].V;
                 IAC[i] = vdcItems[i].I;
             }
+        }
+
+        public SampleData(SampleData sampledata)
+        {
+            // 배열 복사
+            VAC = new double[SampleLen];
+            IAC = new double[SampleLen];
+            Array.Copy(sampledata.VAC, VAC, SampleLen);
+            Array.Copy(sampledata.IAC, IAC, SampleLen);
+
+            // 값 타입 복사
+            Frequency = sampledata.Frequency;
+            PointsInCycle = sampledata.PointsInCycle;
         }
     }
 }

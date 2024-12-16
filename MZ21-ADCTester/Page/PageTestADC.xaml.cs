@@ -418,7 +418,8 @@ namespace MZ21_ADCTester
 
         private void SetAxixLimitDefault()
         {
-            ChartVdc.AxisLimitXMax = 1024;
+            //24.12.16 1024 -> 262144 변경 lhw
+            ChartVdc.AxisLimitXMax = 262144;
             ChartVdc.AxisLimitXMin = 0;
             ChartVdc.AxisLimitYMax = 0.004;
             ChartVdc.AxisLimitYMin = -0.004;

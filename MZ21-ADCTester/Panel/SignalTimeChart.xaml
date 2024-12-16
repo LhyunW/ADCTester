@@ -10,6 +10,8 @@
         <StackPanel Orientation="Vertical">
             <StackPanel Orientation="Horizontal">
                 <CheckBox x:Name="CbSample" Content="Sample" VerticalContentAlignment="Center" IsChecked="True" Click="CbSample_Click"/>
+                <Label Content="이동평균: " Margin="5,0,0,0"/>
+                <TextBox x:Name="TbMoveAvg" Width="30" TextAlignment="Center" VerticalAlignment="Center" Text="{Binding SharedText, UpdateSourceTrigger=PropertyChanged}"/>
             </StackPanel>
             <WpfPlot x:Name="Chart" SizeChanged="Chart_SizeChanged" Height="427"/>
         </StackPanel>

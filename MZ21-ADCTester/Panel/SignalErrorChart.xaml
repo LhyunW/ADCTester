@@ -7,6 +7,14 @@
              mc:Ignorable="d"
              d:DesignHeight="450" d:DesignWidth="800">
     <Grid>
-        <WpfPlot x:Name="Chart" SizeChanged="Chart_SizeChanged"/>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+        <StackPanel Orientation="Horizontal">
+            <Label Content="이동평균: "/>
+            <TextBox x:Name="TbMoveAvg" Width="30" TextAlignment="Center" VerticalAlignment="Center" Text="{Binding SharedText, UpdateSourceTrigger=PropertyChanged}"/>
+        </StackPanel>
+        <WpfPlot x:Name="Chart" SizeChanged="Chart_SizeChanged" Grid.Row="2"/>
     </Grid>
 </UserControl>

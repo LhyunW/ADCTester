@@ -135,6 +135,7 @@ namespace MZ21_ADCTester.Panel
             InitPlot();
         }
 
+
         public void InitPlot()
         {
             Chart.Plot.Title("");
@@ -189,6 +190,8 @@ namespace MZ21_ADCTester.Panel
             var sigInfoV = new SignalInfo(_sampleData.VAC, _sampleData.PointsInCycle, _sampleData.Frequency);
             var sigInfoI = new SignalInfo(_sampleData.IAC, _sampleData.PointsInCycle, _sampleData.Frequency);
 
+
+
             var powerData = IsCurrentChart ? sigInfoI.PowerIndB : sigInfoV.PowerIndB;
             var freqData = IsCurrentChart ? sigInfoI.Frequencies: sigInfoV.Frequencies;
 
@@ -224,6 +227,16 @@ namespace MZ21_ADCTester.Panel
             if (_plots == null || _plots.Count == 0)
             {
                 return;
+            }
+
+            for (int i = 0; i < _plots[0].Ys.Length; i++)
+            {
+                if (double.IsInfinity(_plots[0].Ys[i]) || double.IsNaN(_plots[0].Ys[i]))
+                {
+                    // 로그 출력 또는 기본값으로 대체
+                    Console.WriteLine($"Invalid data at index {i}: {_plots[0].Ys[i]}");
+                    _plots[0].Ys[i] = 0;  // 기본값으로 대체 (필요에 따라 다른 값으로 설정 가능)
+                }
             }
 
             var lim = _plots[0].GetAxisLimits();
