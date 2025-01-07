@@ -217,7 +217,7 @@ namespace Mintech.Device.MxZ.Interface
                             dataList.Add(sRdPacket.Data[i]);
                     } while (frameCount > frameNumber);
 
-                    if (dataList.Count > 0)
+                     if (dataList.Count > 0)
                     {
                         temp = new byte[dataList.Count];
                         for (int i = 0; i < dataList.Count; i++)
@@ -426,11 +426,11 @@ namespace Mintech.Device.MxZ.Interface
                 sPacket.Data = new byte[SIFConstants.DATA_LEN];
 
                 sPacket.Header.ID = SIFConstants.PACKET_ID;
-                sPacket.Header.FrameCount = (short)((data.Length / SIFConstants.DATA_LEN) + 1);
+                sPacket.Header.FrameCount = (ushort)((data.Length / SIFConstants.DATA_LEN) + 1);
 
                 while (dlen > 0)
                 {
-                    sPacket.Header.FrameNumber = (short)frameno;
+                    sPacket.Header.FrameNumber = (ushort)frameno;
                     tr = (dlen > SIFConstants.DATA_LEN) ? SIFConstants.DATA_LEN : dlen;
                     sPacket.Header.DataLength = tr;
                     sPacket.Header.Reserved01 = 0;

@@ -456,7 +456,7 @@ namespace MZ21_ADCTester.Common
                             
                             for (int i = 0; i < 1024; i++)
                             {
-                                var a = new VDCItem(i, volts[i], currs[i], (int)pointsInCycle, freq);
+                                var a = new VDCItem(i, volts[i], currs[i], (uint)pointsInCycle, freq);
                                 vDCItems.Add(a);
                             }
 

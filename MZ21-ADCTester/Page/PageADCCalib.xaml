@@ -38,8 +38,9 @@
                 <StackPanel Orientation="Horizontal">
                     <StackPanel VerticalAlignment="Center">
                         <RadioButton x:Name="RBTestModeSingle" Content="Single" IsChecked="True" />
-                        <RadioButton x:Name="RBTestModeAuto" Content="Auto" Margin="0,5,0,0"/>
-                        <CheckBox x:Name="CbWriteFile" Content="Write File" Click="CbWriteFile_Click" VerticalContentAlignment="Center" Margin="0,10,0,0"/>
+                        <RadioButton x:Name="RBTestModeAuto" Content="Auto" Margin="0,0,0,0"/>
+                        <CheckBox x:Name="CbWriteFile" Content="Write File" Click="CbWriteFile_Click" VerticalContentAlignment="Center" Margin="0,0,0,0"/>
+                        <CheckBox x:Name="CbSample4byte" Content="Sample 4byte" VerticalContentAlignment="Center" Margin="0,0,0,0"/>
                     </StackPanel>
                     <Button x:Name="BtnStartTest" Content="START" Margin="5,0,0,0" HorizontalAlignment="Center" Width="90" IsEnabled="False" Click="BtnStartTest_Click"/>
                     <StackPanel VerticalAlignment="Center" Margin="5,0,0,0">
@@ -180,8 +181,9 @@
                             <TextBox x:Name="TBADCDataRate" Width="100"/>
                         </StackPanel>
                     </StackPanel>
+                    
                     <Button x:Name="BtnCalibration" Content="Calibration" Width="100" IsEnabled="False" Click="BtnCalibration_Click" Margin="5,0,0,0" Visibility="Hidden"/>
-                    <Button x:Name="BtnConfiguration" Content="Config" Width="100" IsEnabled="False" Click="BtnConfiguration_Click" Margin="5,0,0,0"/>
+                    <Button x:Name="BtnConfiguration" Content="Config" Width="100" IsEnabled="False" Click="BtnConfiguration_Click" Margin="0,0,0,0"/>
                     <StackPanel>
                         <Label x:Name="LBCurIdx" Content="" VerticalAlignment="Center"/>
                         <TextBlock x:Name="tbRecv" TextWrapping="Wrap" Text="Recv: " Padding="10,0,0,0" VerticalAlignment="Center"/>

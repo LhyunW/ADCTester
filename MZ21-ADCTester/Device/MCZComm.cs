@@ -145,7 +145,7 @@ namespace Mintech.Device
 
                     var resSplit = res.Split(',');
                     var idx = int.Parse(resSplit[0]);
-                    var ptInCycle = int.Parse(resSplit[1]);
+                    var ptInCycle = uint.Parse(resSplit[1]);
                     var freq = double.Parse(resSplit[2]);
                     var vdc1 = double.Parse(resSplit[3]);
                     var vdc2 = double.Parse(resSplit[4]);

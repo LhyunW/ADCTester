@@ -159,6 +159,44 @@ namespace MZ21_ADCTester
                 }
             }
         }
+        public void ReadData2(bool byteFlag = false)
+        {
+            if (_mxzComm != null && _mxzComm.IsConnected)
+            {
+                if (!byteFlag)
+                {
+                    st_adc_raw_data adc_raw_data = new st_adc_raw_data(0);
+
+                    if (_mxzComm.ReadData(ref adc_raw_data, 0))
+                    {
+                        var vdcItems = new List<VDCItem>();
+                        for (int i = 0; i < adc_raw_data.SamplingCount; i++)
+                        {
+                            var vac = adc_raw_data.VACSamples[i];
+                            var iac = adc_raw_data.IACSamples[i];
+                            vdcItems.Add(new VDCItem(i, vac, iac, adc_raw_data.PointInCycle, adc_raw_data.DDSFrequency));
+                        }
+                        OnDataRead(vdcItems);
+                    }
+                }
+                else
+                {
+                    st_adc_raw_data2 adc_raw_data = new st_adc_raw_data2(0);
+
+                    if (_mxzComm.ReadData2(ref adc_raw_data, 0))
+                    {
+                        var vdcItems = new List<VDCItem>();
+                        for (int i = 0; i < adc_raw_data.SamplingCount; i++)
+                        {
+                            var vac = adc_raw_data.VACSamples[i];
+                            var iac = adc_raw_data.IACSamples[i];
+                            vdcItems.Add(new VDCItem(i, vac, iac, adc_raw_data.PointInCycle, adc_raw_data.DDSFrequency));
+                        }
+                        OnDataRead(vdcItems);
+                    }
+                }
+            }
+        }
 
         int recvCnt = 0;
         int outCnt = 0;
@@ -185,8 +223,9 @@ namespace MZ21_ADCTester
 
             if (Properties.Settings.Default.IsWriteFile)
             {
-                WriteDataFile2(vdcItems);
+                WriteDataFile5(vdcItems);
             }
+            
 
             //2024.09.03 lhw WrtieFile 체크 시 
             if((VDCEisList.Count >=200) || (!Properties.Settings.Default.IsWriteFile && VDCEisList.Count >= 1))
@@ -456,6 +495,80 @@ namespace MZ21_ADCTester
             file.Dispose();
         }
 
+        public void WriteDataFile5(List<VDCItem> vdcItems)  //Write File Check 시 저장 형시 변경 -> 팀장님 요청 25.01.03 lhw
+        {
+            var targForderPath = string.Format("{0}Data\\", AppDomain.CurrentDomain.BaseDirectory);
+            var filePath = string.Format("{0}ADCData_[{1}]_{2}.csv", targForderPath, _mxzComm.HostName.Replace('.', '_'), DateTime.Now.ToString("yyyyMMddHHmmss"));
+
+            var di = new DirectoryInfo(targForderPath);
+
+            if (!File.Exists(filePath))
+            {
+                VDCEisList.Add(vdcItems);
+                TestSampleData.Add(new SampleData(vdcItems));
+                ListCount++;
+            }
+            else
+            {
+                VDCEisList[ListCount] = vdcItems;
+                TestSampleData[ListCount] = new SampleData(vdcItems);
+            }
+
+            if (!di.Exists)
+            {
+                di.Create();
+            }
+
+            StreamWriter file;
+            try
+            {
+                file = new StreamWriter(filePath, false);
+            }
+            catch (Exception e)
+            {
+                Debug.WriteLine(e.StackTrace);
+                Debug.WriteLine(e.Message);
+                return;
+            }
+
+            var sample = new SampleData(vdcItems);
+            var sigInfo = new SignalInfo(sample.VAC, sample.PointsInCycle, sample.Frequency);
+            var sigInfo2 = new SignalInfo2(sample);
+
+            file.WriteLine("SampleRawData");
+
+            file.WriteLine("Number" + "," + "V" + "," + "I");
+
+            for (int i = 0; i < vdcItems.Count; i++)
+            {
+                file.WriteLine(i + "," + vdcItems[i].V + "," + vdcItems[i].I);
+            }
+
+            //file.Write(0.0 + ","); // AuxTemperature
+            //file.Write(0.0 + ","); // AuxVoltage
+            //file.Write(0.0 + ","); //CurrentRange
+            //file.Write(sigInfo.Cycles + ",");
+            //file.Write(sigInfo.Frequency + ",");
+            //file.Write(sigInfo2.Impedance.Real + ",");
+            //file.Write(sigInfo2.Impedance.Imaginary + ",");
+            //file.Write(sigInfo.SamplingRate.ToString() + ",");
+            //file.Write(0.0 + ","); // Time
+
+            //foreach (VDCItem item in vdcItems)
+            //{
+            //    file.Write(item.I + ",");
+            //}
+            //foreach (VDCItem item in vdcItems)
+            //{
+            //    file.Write(item.V + ",");
+            //}
+            file.WriteLine();
+
+            file.Flush();
+            file.Close();
+            file.Dispose();
+        }
+
         private void CbWriteFile_Click(object sender, RoutedEventArgs e)
         {
             if(CbWriteFile.IsChecked == true)
@@ -639,7 +752,8 @@ namespace MZ21_ADCTester
             }
             else
             {
-                ReadData();
+              if(CbSample4byte.IsChecked == true)   ReadData2(true);
+                else ReadData2();
             }
         }
 

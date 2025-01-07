@@ -768,6 +768,24 @@ namespace Mintech.Device.MxZ
             data.ToWritePtr(buf);
             return true;
         }
+
+        // 0xF9 GET_ADC_RAW_DATA2
+        public bool ReadData2(ref st_adc_raw_data2 data, int idx) //Sampling Count 4byte lhw
+        {
+            byte[] buf;
+
+            buf = mComm.ReadFromDevice(CommandSet.GET_ADC_RAW_DATA2, idx);
+
+            if (buf == null)
+            {
+                //Connect();
+                return false;
+            }
+
+            data.ToWritePtr(buf, true);
+            return true;
+        }
+
         // 0xDA SET_DDS_COND
         public bool WriteData(st_dds_cond data)
         {

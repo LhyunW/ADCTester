@@ -13,9 +13,9 @@ namespace Mintech.Device
         public double V;
         public double I;
         public double Frequency;
-        public int PointsInCycle;
+        public uint PointsInCycle;
 
-        public VDCItem(int index, double v, double i, int pointsInCycle, double freq)
+        public VDCItem(int index, double v, double i, uint pointsInCycle, double freq)
         {
             this.Index = index;
             this.V = v;
@@ -24,6 +24,7 @@ namespace Mintech.Device
             this.PointsInCycle = pointsInCycle;
         }
     }
+
 
     //public delegate void ConnectEventHandler();
     //public delegate void DisconnectEventHandler();

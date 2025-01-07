@@ -91,5 +91,6 @@
         public const byte GET_CALIBRATION_EIS                   = 0xED;
 		public const byte SET_FIRMWARE_UPDATE_IMAGE             = 0xEE;
 		public const byte ACTION_FIRMWARE_UPDATE_METHOD         = 0xEF;
+        public const byte GET_ADC_RAW_DATA2                     = 0xF9;
     }
 }

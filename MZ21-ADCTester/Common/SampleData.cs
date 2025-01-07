@@ -15,7 +15,7 @@ namespace MZ21_ADCTester.EIS
         public double[] VAC;
         public double[] IAC;
         public double Frequency;
-        public int PointsInCycle;
+        public uint PointsInCycle;
 
         public SampleData(List<VDCItem> vdcItems)
         {

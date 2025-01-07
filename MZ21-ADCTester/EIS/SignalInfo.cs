@@ -79,7 +79,7 @@ namespace Mintech.EIS
         //    ErrorAnalysis();
         //}
 
-        public SignalInfo(double[] samples, int pointsInCycle, double frequency)
+        public SignalInfo(double[] samples, uint pointsInCycle, double frequency)
         {
             Samples = samples;
 

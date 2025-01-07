@@ -206,6 +206,12 @@ namespace Mintech.Device.MxZ.Packets
         public UInt16 PointInCycle;
         public float DDSFrequency;
 
+        ////24.12.16 1024 -> 262144 변경 lhw
+        //[MarshalAs(UnmanagedType.ByValArray, SizeConst = 262144)]
+        //public float[] VACSamples;
+        //[MarshalAs(UnmanagedType.ByValArray, SizeConst = 262144)]
+        //public float[] IACSamples;
+
         //24.12.16 1024 -> 262144 변경 lhw
         [MarshalAs(UnmanagedType.ByValArray, SizeConst = 262144)]
         public float[] VACSamples;
@@ -234,7 +240,7 @@ namespace Mintech.Device.MxZ.Packets
             return arr;
         }
 
-        public void ToWritePtr(byte[] Arr)
+        public void ToWritePtr(byte[] Arr, bool byteFlag = false)
         {
             GCHandle pinnedArr = GCHandle.Alloc(Arr, GCHandleType.Pinned);
 
@@ -243,10 +249,10 @@ namespace Mintech.Device.MxZ.Packets
             //
             int offset = 0;
 
-            SamplingCount = BitConverter.ToUInt16(Arr, offset);
+            SamplingCount = BitConverter.ToUInt16(Arr, offset); //Sampling Number 2byte
             offset += 2;
 
-            PointInCycle = BitConverter.ToUInt16(Arr, offset);
+            PointInCycle = BitConverter.ToUInt16(Arr, offset);  //Sampling Count
             offset += 2;
 
             DDSFrequency = BitConverter.ToSingle(Arr, offset);
@@ -267,6 +273,77 @@ namespace Mintech.Device.MxZ.Packets
                 offset += 4;
             }
             //
+
+            pinnedArr.Free();
+        }
+    }
+
+    public struct st_adc_raw_data2 // 0xD9
+    {
+        public uint SamplingCount;
+        public uint PointInCycle;
+        public float DDSFrequency;
+
+        //24.12.16 1024 -> 262144 변경 lhw
+        [MarshalAs(UnmanagedType.ByValArray, SizeConst = 262144)]
+        public float[] VACSamples;
+        [MarshalAs(UnmanagedType.ByValArray, SizeConst = 262144)]
+        public float[] IACSamples;
+
+        public st_adc_raw_data2(byte init)
+        {
+            SamplingCount = 0;
+            PointInCycle = 0;
+            DDSFrequency = 0;
+
+            VACSamples = new float[1024];
+            IACSamples = new float[1024];
+        }
+
+        public byte[] ToByteArray()
+        {
+            int Size = Marshal.SizeOf(this);
+            byte[] arr;
+            arr = new byte[Size];
+            IntPtr Ptr = Marshal.AllocHGlobal(Size);
+            Marshal.StructureToPtr(this, Ptr, false);
+            Marshal.Copy(Ptr, arr, 0, Size);
+            Marshal.FreeHGlobal(Ptr);
+            return arr;
+        }
+
+        public void ToWritePtr(byte[] Arr, bool byteFlag = false)
+        {
+            GCHandle pinnedArr = GCHandle.Alloc(Arr, GCHandleType.Pinned);
+
+            //24.12.16 마샬에서 하위로 변경. lhw
+            //this = (st_adc_raw_data2)Marshal.PtrToStructure(pinnedArr.AddrOfPinnedObject(), typeof(st_adc_raw_data2));
+
+            int offset = 0;
+
+            SamplingCount = BitConverter.ToUInt32(Arr, offset); //Sampling Number 2byte
+            offset += 4;
+
+            PointInCycle = BitConverter.ToUInt32(Arr, offset);  //Sampling Count
+            offset += 4;
+
+            DDSFrequency = BitConverter.ToSingle(Arr, offset);
+            offset += 4;
+
+            VACSamples = new float[SamplingCount];
+            IACSamples = new float[SamplingCount];
+
+            for (int i = 0; i < SamplingCount; i++)
+            {
+                VACSamples[i] = BitConverter.ToSingle(Arr, offset);
+                offset += 4;
+            }
+
+            for (int i = 0; i < SamplingCount; i++)
+            {
+                IACSamples[i] = BitConverter.ToSingle(Arr, offset);
+                offset += 4;
+            }
 
             pinnedArr.Free();
         }

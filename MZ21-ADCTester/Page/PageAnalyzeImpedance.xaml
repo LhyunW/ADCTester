@@ -60,7 +60,7 @@
                         <ColumnDefinition Width="56*"/>
                         <ColumnDefinition Width="333*"/>
                     </Grid.ColumnDefinitions>
-                    <Panels:NyquistPlotFilePanel  x:Name="PnNyquistPlot" IsAutoScale="True" PointClick="PnNyquistPlot_PointClick" Grid.ColumnSpan="5"/>
+                    <Panels:NyquistPlotFilePanel  x:Name="PnNyquistPlot" PointClick="PnNyquistPlot_PointClick" Grid.ColumnSpan="5"/>
                 </Grid>
             </TabItem>
             <TabItem Header="Data">

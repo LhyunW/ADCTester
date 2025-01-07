@@ -7,13 +7,13 @@ namespace Mintech.Device.MxZ.Interface
     public struct stPacketHeader
     {
         public byte ID;
-        public short FrameCount;
-        public short FrameNumber;
+        public ushort FrameCount;
+        public ushort FrameNumber;
         public int DataLength;
         public byte Reserved01;
         public byte Error;
 
-        public stPacketHeader(byte id, short frameCount, short frameNumber, int dataLength)
+        public stPacketHeader(byte id, ushort frameCount, ushort frameNumber, int dataLength)
         {
             ID = id;
             FrameCount = frameCount;
