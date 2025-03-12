@@ -141,7 +141,7 @@ namespace MZ21_ADCTester.Panel
         public void InitPlot()
         {
             Plot.Plot.Title("");
-            //Plot.Plot.AxisScaleLock(true, EqualScaleMode.PreserveSmallest);
+            Plot.Plot.AxisScaleLock(true, EqualScaleMode.PreserveSmallest);
             Plot.Plot.XAxis.Label("Z_re(mΩ)");
 
             Plot.Plot.YAxis.Label("-Z_im(mΩ)");

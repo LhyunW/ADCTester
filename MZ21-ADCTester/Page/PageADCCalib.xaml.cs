@@ -81,7 +81,10 @@ namespace MZ21_ADCTester
             //{
             //    LBCurrIdx.Content = "IDX: " + _mxzComm.VDCDataList.Last().Index;
             //}
-            ReadData();
+
+            if (CbSample4byte.IsChecked == true) ReadData2(true);
+            else ReadData2();
+            //ReadData();
         }
 
         private void BtnConnect_Click(object sender, RoutedEventArgs e)
