@@ -19,15 +19,15 @@
         </Grid.ColumnDefinitions>
         <StackPanel Orientation="Horizontal" Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="3">
 
-            <Image x:Name="TestImg" Source="pack://application:,,,/Resources/BlackBlub.png" Width="100" Height="100"/>
+            <Image x:Name="TestImg" Source="pack://application:,,,/Resources/face.png" Width="100" Height="100"/>
             <Button Content="Refresh" Width="150" Height="70" Margin="100,0,0,0" Click="Refresh_Click"/>
             <CheckBox x:Name="CbAutoScale" Content="AutoScale" VerticalContentAlignment="Center" Click="CbAutoScale_Click" Margin="100,0,0,0"/>
             <GroupBox Header="Range" Margin="30,0,0,0" VerticalAlignment="Center">
                 <StackPanel Orientation="Horizontal" Margin="0,10,0,10">
-                    <Button x:Name="RBRange4A"  Content="4A"   Margin="30,0,0,0" Width="50" Height="30" Click="RBSettingRange_Click"/>
-                    <Button x:Name="RBRange2A"  Content="2A"   Margin="30,0,0,0" Width="50" Height="30" Click="RBSettingRange_Click"/>
-                    <Button x:Name="RBRange04A" Content="0.4A" Margin="30,0,0,0" Width="50" Height="30" Click="RBSettingRange_Click"/>
-                    <Button x:Name="RBRange02A" Content="0.2A" Margin="30,0,30,0" Width="50" Height="30" Click="RBSettingRange_Click"/>
+                    <Button x:Name="BtnRange4A"  Content="4A"   Margin="30,0,0,0"  Width="50" Height="30" Click="RBSettingRange_Click" Background="LightGray"/>
+                    <Button x:Name="BtnRange2A"  Content="2A"   Margin="30,0,0,0"  Width="50" Height="30" Click="RBSettingRange_Click" Background="Transparent"/>
+                    <Button x:Name="BtnRange04A" Content="0.4A" Margin="30,0,0,0"  Width="50" Height="30" Click="RBSettingRange_Click" Background="Transparent"/>
+                    <Button x:Name="BtnRange02A" Content="0.2A" Margin="30,0,30,0" Width="50" Height="30" Click="RBSettingRange_Click" Background="Transparent"/>
                 </StackPanel>
             </GroupBox>
 

@@ -24,6 +24,7 @@ using MathNet.Numerics;
 
 using Mintech.EIS;
 using Mintech.Device;
+
 using Mintech.Device.MxZ;
 using Mintech.Device.MxZ.Packets;
 using SampleData = Mintech.EIS.SampleData;
@@ -42,6 +43,9 @@ namespace MZ21_ADCTester
 
         bool _isPossibleRefresh;
         bool _isChkErrStarted;
+
+        Button[] RangeBtn = new Button[4];
+
         public PageADCCalib()
         {
             InitializeComponent();
@@ -52,6 +56,12 @@ namespace MZ21_ADCTester
 
             IpAddress = "169.254.17.2";
             PortNo = 2000;
+
+            RangeBtn[0] = BtnRange4A;
+            RangeBtn[1] = BtnRange2A;
+            RangeBtn[2] = BtnRange02A;
+            RangeBtn[3] = BtnRange04A;
+
         }
 
         private void UserControl_Loaded(object sender, RoutedEventArgs e)
@@ -162,7 +172,7 @@ namespace MZ21_ADCTester
 
             if (RepeatCnt >= maxRepeatCnt)
             {
-                TestImg.Source = new BitmapImage(new Uri("pack://application:,,,/Resources/RedBlub.png"));
+                TestImg.Source = new BitmapImage(new Uri("pack://application:,,,/Resources/angry.png"));
                 this.Cursor = Cursors.Arrow;
                 return;
             }
@@ -185,7 +195,7 @@ namespace MZ21_ADCTester
 
                         RBTestModeAuto.IsChecked = true;
 
-                        TestImg.Source = new BitmapImage(new Uri("pack://application:,,,/Resources/BlueBlub.png"));
+                        TestImg.Source = new BitmapImage(new Uri("pack://application:,,,/Resources/smile.png"));
 
                         this.Cursor = Cursors.Arrow;
 
@@ -928,8 +938,6 @@ namespace MZ21_ADCTester
             RefrashLimitValues();
         }
 
-        
-
         double _errChkLimitVMax;
         double _errChkLimitVMin;
         double _errChkLimitIMax;
@@ -1152,6 +1160,14 @@ namespace MZ21_ADCTester
 
         private void RBSettingRange_Click(object sender, RoutedEventArgs e)
         {
+            Button btn = sender as Button;
+
+            for(int i = 0; i < RangeBtn.Length; i++)
+            {
+                if(RangeBtn[i].Name == btn.Name) RangeBtn[i].Background = Brushes.LightGray;
+                else RangeBtn[i].Background = Brushes.Transparent;
+            }
+            
             if (_mxzComm == null || !_mxzComm.IsConnected)
             {
                 return;
@@ -1160,9 +1176,9 @@ namespace MZ21_ADCTester
             if (_mxzComm.IsConnected)
             {
                 var name = ((Button)sender).Name;
-                int range = name == "RBSettingRange4A" ? 1
-                    : name == "RBSettingRange2A" ? 2
-                    : name == "RBSettingRange02A" ? 3 : 4;
+                int range = name == "BtnSettingRange4A"  ? 1
+                          : name == "BtnSettingRange2A"  ? 2
+                          : name == "BtnSettingRange02A" ? 3 : 4;
 
                 var ddsCond = new st_range_cond(0);
             }
@@ -1170,6 +1186,7 @@ namespace MZ21_ADCTester
 
         private void RBSettingRange_Checked(object sender, RoutedEventArgs e)
         {
+
             if (_mxzComm == null || !_mxzComm.IsConnected)
             {
                 return;
@@ -1179,8 +1196,8 @@ namespace MZ21_ADCTester
             {
                 var name = ((RadioButton)sender).Name;
                 int range = name == "RBSettingRange4A" ? 1
-                    : name == "RBSettingRange2A" ? 2
-                    : name == "RBSettingRange02A" ? 3 : 4;
+                          : name == "RBSettingRange2A" ? 2
+                          : name == "RBSettingRange02A" ? 3 : 4;
 
                 var ddsCond = new st_range_cond(0);
                 //ddsCond.Range = range;
