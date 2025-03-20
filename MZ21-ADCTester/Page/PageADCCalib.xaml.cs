@@ -930,6 +930,11 @@ namespace MZ21_ADCTester
 
         private void RBSettingRange_Checked(object sender, RoutedEventArgs e)
         {
+            if(_mxzComm == null || !_mxzComm.IsConnected)
+            {
+                return;
+            }
+
             if (_mxzComm.IsConnected)
             {
                 var name = ((RadioButton)sender).Name;

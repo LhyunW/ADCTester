@@ -24,10 +24,10 @@
             <CheckBox x:Name="CbAutoScale" Content="AutoScale" VerticalContentAlignment="Center" Click="CbAutoScale_Click" Margin="100,0,0,0"/>
             <GroupBox Header="Range" Margin="30,0,0,0" Height="70">
                 <StackPanel Orientation="Horizontal">
-                    <RadioButton x:Name="RBRange4A"  Content="4A"  IsChecked="True"/>
-                    <RadioButton x:Name="RBRange2A"  Content="2A" />
-                    <RadioButton x:Name="RBRange04A" Content="0.4A" />
-                    <RadioButton x:Name="RBRange02A" Content="0.2A" />
+                    <RadioButton x:Name="RBRange4A"  Content="4A"   Checked="RBSettingRange_Checked" IsChecked="True"/>
+                    <RadioButton x:Name="RBRange2A"  Content="2A"   Checked="RBSettingRange_Checked"/>
+                    <RadioButton x:Name="RBRange04A" Content="0.4A" Checked="RBSettingRange_Checked"/>
+                    <RadioButton x:Name="RBRange02A" Content="0.2A" Checked="RBSettingRange_Checked"/>
                 </StackPanel>
             </GroupBox>
 
