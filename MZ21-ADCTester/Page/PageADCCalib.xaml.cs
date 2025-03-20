@@ -66,6 +66,10 @@ namespace MZ21_ADCTester
 
         private void UserControl_Loaded(object sender, RoutedEventArgs e)
         {
+            bool isChecked = (bool)CbAutoScale.IsChecked;
+            ChartVdc.AutoScale = isChecked;
+            SetTBLimitsEnable(!isChecked);
+
             this.Cursor = Cursors.Wait;
             Dispatcher.BeginInvoke(new Action(async () =>
             {
@@ -198,7 +202,7 @@ namespace MZ21_ADCTester
                         TestImg.Source = new BitmapImage(new Uri("pack://application:,,,/Resources/smile.png"));
 
                         this.Cursor = Cursors.Arrow;
-
+                        BtnRefresh.IsEnabled = false;
                         StartTest();
                     }
                     else
@@ -303,6 +307,25 @@ namespace MZ21_ADCTester
                         OnDataRead(vdcItems);
                     }
                 }
+            }
+            else
+            {
+                TestImg.Source = new BitmapImage(new Uri("pack://application:,,,/Resources/angry.png"));
+                _isTesting = false;
+                BtnStartTest.Content = "START";
+                timer.Stop();
+                timer = null;
+                RBTestModeSingle.IsEnabled = true;
+                RBTestModeAuto.IsEnabled = true;
+
+                if (VDCEisList.Count >= 1)
+                {
+                    WriteDataFile4(VDCEisList);
+                    VDCEisList.Clear();
+                    ListCount = -1;
+                }
+
+                BtnRefresh.IsEnabled = true;
             }
         }
 
@@ -1217,13 +1240,14 @@ namespace MZ21_ADCTester
             }
 
             var Btn = (Button)sender;
-            var rangeNum = (byte)(Btn.Name == "BtnSettingRange4A" ? 1
-                                : Btn.Name == "BtnSettingRange2A" ? 2
-                                : Btn.Name == "BtnSettingRange02A" ? 3 : 4);
+            var rangeNum = (byte)(Btn.Name == "BtnRange4A" ? 1
+                                : Btn.Name == "BtnRange2A" ? 2
+                                : Btn.Name == "BtnRange02A" ? 3 : 4);
 
             var rangeCond = new st_range_cond(0);
             rangeCond.Range = rangeNum;
             _mxzComm.WriteData(rangeCond);
+
         }
     }
 }

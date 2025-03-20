@@ -14,8 +14,8 @@
         </Grid.ColumnDefinitions>
         <StackPanel Grid.ColumnSpan="2">
             <Button x:Name="BtnTestADC" Content="Test ADC" Margin="10,10,10,0" Height="30" Click="BtnTestADC_Click"/>
-            <Button x:Name="BtnTestImpedance" Content="Test Impedance" Margin="10,10,10,0" Height="30" Click="BtnTestImpedance_Click"/>
-            <Button x:Name="BtnAnalyzeImpedance" Content="Analyze Impedance" Margin="10,10,10,0" Height="30" Click="BtnAnalyzeImpedance_Click"/>
+            <Button x:Name="BtnTestImpedance" Content="Test Impedance" Margin="10,10,10,0" Height="30" Click="BtnTestImpedance_Click" Visibility="Collapsed"/>
+            <Button x:Name="BtnAnalyzeImpedance" Content="Analyze Impedance" Margin="10,10,10,0" Height="30" Click="BtnAnalyzeImpedance_Click" Visibility="Collapsed"/>
             <Button x:Name="BtnAnalyzeError" Content="Analyze Error" Margin="10,10,10,0" Height="30" Click="BtnAnalyzeError_Click" Visibility="Hidden"/>
 
             <Button x:Name="BtnCalibration" Content="Calibration" Margin="10,10,10,0" Height="30" Click="BtnCalibration_Click" Visibility="Hidden"/>
