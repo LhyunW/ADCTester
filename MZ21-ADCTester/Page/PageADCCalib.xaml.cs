@@ -928,25 +928,7 @@ namespace MZ21_ADCTester
             RefrashLimitValues();
         }
 
-        private void RBSettingRange_Checked(object sender, RoutedEventArgs e)
-        {
-            if(_mxzComm == null || !_mxzComm.IsConnected)
-            {
-                return;
-            }
-
-            if (_mxzComm.IsConnected)
-            {
-                var name = ((RadioButton)sender).Name;
-                int range = name == "RBSettingRange4A" ? 1
-                    : name == "RBSettingRange2A" ? 2
-                    : name == "RBSettingRange02A" ? 3 : 4;
-
-                var ddsCond = new st_range_cond(0);
-                //ddsCond.Range = range;
-                //_mxzComm.WriteData( DDSMode)
-            }
-        }
+        
 
         double _errChkLimitVMax;
         double _errChkLimitVMin;
@@ -1166,6 +1148,44 @@ namespace MZ21_ADCTester
             this.Cursor = Cursors.Wait;
             AutoConnect();
 
+        }
+
+        private void RBSettingRange_Click(object sender, RoutedEventArgs e)
+        {
+            if (_mxzComm == null || !_mxzComm.IsConnected)
+            {
+                return;
+            }
+
+            if (_mxzComm.IsConnected)
+            {
+                var name = ((Button)sender).Name;
+                int range = name == "RBSettingRange4A" ? 1
+                    : name == "RBSettingRange2A" ? 2
+                    : name == "RBSettingRange02A" ? 3 : 4;
+
+                var ddsCond = new st_range_cond(0);
+            }
+        }
+
+        private void RBSettingRange_Checked(object sender, RoutedEventArgs e)
+        {
+            if (_mxzComm == null || !_mxzComm.IsConnected)
+            {
+                return;
+            }
+
+            if (_mxzComm.IsConnected)
+            {
+                var name = ((RadioButton)sender).Name;
+                int range = name == "RBSettingRange4A" ? 1
+                    : name == "RBSettingRange2A" ? 2
+                    : name == "RBSettingRange02A" ? 3 : 4;
+
+                var ddsCond = new st_range_cond(0);
+                //ddsCond.Range = range;
+                //_mxzComm.WriteData( DDSMode)
+            }
         }
     }
 }
