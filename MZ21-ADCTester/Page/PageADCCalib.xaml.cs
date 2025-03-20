@@ -1160,13 +1160,7 @@ namespace MZ21_ADCTester
 
         private void RBSettingRange_Click(object sender, RoutedEventArgs e)
         {
-            Button btn = sender as Button;
-
-            for(int i = 0; i < RangeBtn.Length; i++)
-            {
-                if(RangeBtn[i].Name == btn.Name) RangeBtn[i].Background = Brushes.LightGray;
-                else RangeBtn[i].Background = Brushes.Transparent;
-            }
+            
             
             if (_mxzComm == null || !_mxzComm.IsConnected)
             {
@@ -1182,6 +1176,8 @@ namespace MZ21_ADCTester
 
                 var ddsCond = new st_range_cond(0);
             }
+
+            
         }
 
         private void RBSettingRange_Checked(object sender, RoutedEventArgs e)
@@ -1203,6 +1199,31 @@ namespace MZ21_ADCTester
                 //ddsCond.Range = range;
                 //_mxzComm.WriteData( DDSMode)
             }
+        }
+
+        private void BtnSettingRange_Click(object sender, RoutedEventArgs e)
+        {
+            if (_mxzComm == null || !_mxzComm.IsConnected)
+            {
+                return;
+            }
+
+            Button btn = sender as Button;
+
+            for (int i = 0; i < RangeBtn.Length; i++)
+            {
+                if (RangeBtn[i].Name == btn.Name) RangeBtn[i].Background = Brushes.LightGray;
+                else RangeBtn[i].Background = Brushes.Transparent;
+            }
+
+            var Btn = (Button)sender;
+            var rangeNum = (byte)(Btn.Name == "BtnSettingRange4A" ? 1
+                                : Btn.Name == "BtnSettingRange2A" ? 2
+                                : Btn.Name == "BtnSettingRange02A" ? 3 : 4);
+
+            var rangeCond = new st_range_cond(0);
+            rangeCond.Range = rangeNum;
+            _mxzComm.WriteData(rangeCond);
         }
     }
 }
