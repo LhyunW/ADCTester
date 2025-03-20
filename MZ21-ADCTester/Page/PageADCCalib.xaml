@@ -6,7 +6,7 @@
              xmlns:local="clr-namespace:MZ21_ADCTester"
              xmlns:properties="clr-namespace:MZ21_ADCTester.Properties"
              xmlns:dx="http://schemas.devexpress.com/winfx/2008/xaml/core" x:Class="MZ21_ADCTester.PageADCCalib"
-             mc:Ignorable="d" d:DesignHeight="800" d:DesignWidth="1362" Background="White" Unloaded="UserControl_Unloaded">
+             mc:Ignorable="d" d:DesignHeight="800" d:DesignWidth="1362" Background="White" Unloaded="UserControl_Unloaded" Loaded="UserControl_Loaded">
     <Grid Margin="10,0,10,10 ">
         <Grid.RowDefinitions>
             <RowDefinition Height="120" />
@@ -14,11 +14,24 @@
         </Grid.RowDefinitions>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="235"/>
-            <ColumnDefinition Width="1125*" />
+            <ColumnDefinition Width="1125" />
             <ColumnDefinition/>
         </Grid.ColumnDefinitions>
         <StackPanel Orientation="Horizontal" Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="3">
-            <GroupBox Header="접속" Width="190">
+
+            <Image x:Name="TestImg" Source="pack://application:,,,/Resources/BlackBlub.png" Width="100" Height="100"/>
+            <Button Content="Refresh" Width="150" Height="70" Margin="100,0,0,0" Click="Refresh_Click"/>
+            <CheckBox x:Name="CbAutoScale" Content="AutoScale" VerticalContentAlignment="Center" Click="CbAutoScale_Click" Margin="100,0,0,0"/>
+            <GroupBox Header="Range" Margin="30,0,0,0" Height="70">
+                <StackPanel Orientation="Horizontal">
+                    <RadioButton x:Name="RBRange4A"  Content="4A"  IsChecked="True"/>
+                    <RadioButton x:Name="RBRange2A"  Content="2A" />
+                    <RadioButton x:Name="RBRange04A" Content="0.4A" />
+                    <RadioButton x:Name="RBRange02A" Content="0.2A" />
+                </StackPanel>
+            </GroupBox>
+
+            <GroupBox Header="접속" Width="190" Visibility="Collapsed">
                 <StackPanel>
                     <StackPanel Orientation="Horizontal"/>
                     <StackPanel x:Name="PNTcp" Orientation="Horizontal" Margin="0,0,0,-5">
@@ -34,7 +47,7 @@
                     </StackPanel>
                 </StackPanel>
             </GroupBox>
-            <GroupBox Header="측정" Margin="10,0,0,0" >
+            <GroupBox Header="측정" Margin="10,0,0,0" Visibility="Collapsed">
                 <StackPanel Orientation="Horizontal">
                     <StackPanel VerticalAlignment="Center">
                         <RadioButton x:Name="RBTestModeSingle" Content="Single" IsChecked="True" />
@@ -63,10 +76,10 @@
                     </StackPanel>
                 </StackPanel>
             </GroupBox>
-            <GroupBox Header="그래프" Margin="10,0,0,0" >
+            <GroupBox Header="그래프" Margin="10,0,0,0" Visibility="Collapsed" >
                 <StackPanel Orientation="Horizontal">
                     <StackPanel>
-                        <CheckBox x:Name="CbAutoScale" Content="AutoScale" VerticalContentAlignment="Center" Click="CbAutoScale_Click"/>
+                        <!--<CheckBox x:Name="CbAutoScale" Content="AutoScale" VerticalContentAlignment="Center" Click="CbAutoScale_Click"/>-->
                         <CheckBox x:Name="CbViewVAC" Content="VAC" VerticalContentAlignment="Center" IsChecked="True" Click="CbViewVAC_Click"/>
                         <CheckBox x:Name="CbViewIAC" Content="IAC" VerticalContentAlignment="Center" IsChecked="True" Click="CbViewIAC_Click"/>
                     </StackPanel>
@@ -113,7 +126,7 @@
                     <Button x:Name="BtnDefaultLimits" Content="Default" Margin="5,0,0,0" Click="BtnAxixLimitsDefault_Click"/>
                 </StackPanel>
             </GroupBox>
-            <GroupBox Header="설정" Margin="10,0,0,0" >
+            <GroupBox Header="설정" Margin="10,0,0,0" Visibility="Collapsed">
                 <StackPanel Orientation="Horizontal">
                     <Border BorderThickness="1">
                         <Border.BorderBrush>
@@ -210,7 +223,7 @@
                 <WpfPlot Grid.Row="1" x:Name="ChartVdc2" />
             </Grid>
         </Border>
-        <GroupBox Margin="0,10,0,0" Grid.Row="1" Header="파형 정보">
+        <GroupBox Margin="0,10,0,0" Grid.Row="1" Header="파형 정보" >
             <Panels:PanelSignalInfo x:Name="PnSignalInfo"/>
         </GroupBox>
     </Grid>

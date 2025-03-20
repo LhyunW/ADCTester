@@ -27,6 +27,7 @@ using Mintech.Device;
 using Mintech.Device.MxZ;
 using Mintech.Device.MxZ.Packets;
 using SampleData = Mintech.EIS.SampleData;
+using System.Threading;
 namespace MZ21_ADCTester
 {
     /// <summary>
@@ -38,7 +39,7 @@ namespace MZ21_ADCTester
 
         List<List<VDCItem>> VDCEisList = new List<List<VDCItem>>();
         List<SampleData> TestSampleData = new List<SampleData>();
-        
+
         bool _isPossibleRefresh;
         bool _isChkErrStarted;
         public PageADCCalib()
@@ -48,8 +49,46 @@ namespace MZ21_ADCTester
 
             SetAxixLimitDefault();
             SetTBLimitsEnable(!(bool)CbAutoScale.IsChecked);
+
+            IpAddress = "169.254.17.2";
+            PortNo = 2000;
         }
 
+        private void UserControl_Loaded(object sender, RoutedEventArgs e)
+        {
+            this.Cursor = Cursors.Wait;
+            Dispatcher.BeginInvoke(new Action(async () =>
+            {
+                await Task.Delay(1000); // UI가 렌더링될 시간을 줌
+                AutoConnect(); // UI가 표시된 후 실행
+                
+            }), System.Windows.Threading.DispatcherPriority.Background);
+
+            //AutoConnect();
+
+            //Thread.Sleep(1000);
+
+            //StartTest();
+        }
+
+        private string _ipAddress;
+        public string IpAddress
+        {
+            get { return _ipAddress; }
+            set
+            {
+                _ipAddress = value;
+            }
+        }
+        private int _portNo;
+        public int PortNo
+        {
+            get { return _portNo; }
+            set
+            {
+                _portNo = value;
+            }
+        }
 
         //private async void MainUITimerTick(object sender, EventArgs e)
         //{
@@ -117,9 +156,65 @@ namespace MZ21_ADCTester
             }
         }
 
+        private void AutoConnect(int RepeatCnt = 0)
+        {
+            int maxRepeatCnt = 5; // 최대 재시도 횟수
+
+            if (RepeatCnt >= maxRepeatCnt)
+            {
+                TestImg.Source = new BitmapImage(new Uri("pack://application:,,,/Resources/RedBlub.png"));
+                this.Cursor = Cursors.Arrow;
+                return;
+            }
+
+            try
+            {
+                if (_mxzComm == null || !_mxzComm.IsConnected)
+                {
+                    _mxzComm = new MxZCom();
+
+                    if (_mxzComm.Connect(IpAddress, PortNo))
+                    {
+                        Properties.Settings.Default.TCPHostName = IpAddress;
+                        Properties.Settings.Default.TCPPort = PortNo;
+                        Properties.Settings.Default.Save();
+
+                        DisableConUI(true);
+                        _isPossibleRefresh = true;
+                        _mxzComm.WriteData(st_rtc_t.Now);
+
+                        RBTestModeAuto.IsChecked = true;
+
+                        TestImg.Source = new BitmapImage(new Uri("pack://application:,,,/Resources/BlueBlub.png"));
+
+                        this.Cursor = Cursors.Arrow;
+
+                        StartTest();
+                    }
+                    else
+                    {
+                        Thread.Sleep(1000);
+                        AutoConnect(RepeatCnt + 1);
+                    }
+                }
+                else
+                {
+                    DisableConUI(false);
+                    _mxzComm.Disconnect();
+                }
+                
+            }
+            catch (Exception ex)
+            {
+
+                MessageBox.Show("연결 실패");
+            }
+
+        }
+
         private void DisableConUI(bool disable)
         {
-            if(disable)
+            if (disable)
             {
                 BtnConnect.Content = "Disconnect";
                 TBHostName.IsEnabled = false;
@@ -228,10 +323,10 @@ namespace MZ21_ADCTester
             {
                 WriteDataFile5(vdcItems);
             }
-            
+
 
             //2024.09.03 lhw WrtieFile 체크 시 
-            if((VDCEisList.Count >=200) || (!Properties.Settings.Default.IsWriteFile && VDCEisList.Count >= 1))
+            if ((VDCEisList.Count >= 200) || (!Properties.Settings.Default.IsWriteFile && VDCEisList.Count >= 1))
             {
                 WriteDataFile4(VDCEisList);
                 VDCEisList.Clear();
@@ -271,15 +366,15 @@ namespace MZ21_ADCTester
                     {
                         ChartVdc.ADC = _sample;
 
-                         var sigInfo = new SignalInfo2(_sample);
-                         PnSignalInfo.Values = sigInfo.ToKeyValuePairs();
+                        var sigInfo = new SignalInfo2(_sample);
+                        PnSignalInfo.Values = sigInfo.ToKeyValuePairs();
                     }
                     catch (Exception ex)
                     {
                         Debug.WriteLine(ex.Message);
                         Debug.WriteLine(ex.StackTrace);
                     }
-                outCnt = (outCnt + 1) % (int.MaxValue - 1);
+                    outCnt = (outCnt + 1) % (int.MaxValue - 1);
                     tbOut.Text = "Out: " + outCnt;
                     tbRecv.Text = "Recv: " + recvCnt;
                     _isPossibleRefresh = true;
@@ -293,7 +388,7 @@ namespace MZ21_ADCTester
             var filePath = string.Format("{0}ADCData_{1}.csv", targForderPath, DateTime.Now.ToString("yyyyMMddHHmmss"));
 
             var di = new DirectoryInfo(targForderPath);
-            if(!di.Exists)
+            if (!di.Exists)
             {
                 di.Create();
             }
@@ -323,7 +418,7 @@ namespace MZ21_ADCTester
         public void WriteDataFile2(List<VDCItem> vdcItems)
         {
             var targForderPath = string.Format("{0}Data\\", AppDomain.CurrentDomain.BaseDirectory);
-            var filePath = string.Format("{0}ADCData_[{1}]_{2}.csv",targForderPath, _mxzComm.HostName.Replace('.','_'), DateTime.Now.ToString("yyyyMMddHHmmss"));
+            var filePath = string.Format("{0}ADCData_[{1}]_{2}.csv", targForderPath, _mxzComm.HostName.Replace('.', '_'), DateTime.Now.ToString("yyyyMMddHHmmss"));
 
             var di = new DirectoryInfo(targForderPath);
 
@@ -471,7 +566,7 @@ namespace MZ21_ADCTester
                 var sigInfo = new SignalInfo(sample.VAC, sample.PointsInCycle, sample.Frequency);
                 var sigInfo2 = new SignalInfo2(sample);
 
-                
+
                 file.Write(0.0 + ","); // AuxTemperature
                 file.Write(0.0 + ","); // AuxVoltage
                 file.Write(0.0 + ","); //CurrentRange
@@ -574,11 +669,11 @@ namespace MZ21_ADCTester
 
         private void CbWriteFile_Click(object sender, RoutedEventArgs e)
         {
-            if(CbWriteFile.IsChecked == true)
+            if (CbWriteFile.IsChecked == true)
             {
                 Properties.Settings.Default.IsWriteFile = true;
             }
-            else if(CbWriteFile.IsChecked == false)
+            else if (CbWriteFile.IsChecked == false)
             {
                 Properties.Settings.Default.IsWriteFile = false;
             }
@@ -723,7 +818,7 @@ namespace MZ21_ADCTester
         DispatcherTimer timer;
         private void BtnStartTest_Click(object sender, RoutedEventArgs e)
         {
-            if((bool)RBTestModeAuto.IsChecked)
+            if ((bool)RBTestModeAuto.IsChecked)
             {
                 if (_isTesting)
                 {
@@ -755,7 +850,46 @@ namespace MZ21_ADCTester
             }
             else
             {
-              if(CbSample4byte.IsChecked == true)   ReadData2(true);
+                if (CbSample4byte.IsChecked == true) ReadData2(true);
+                else ReadData2();
+            }
+        }
+
+        private void StartTest()
+        {
+            if ((bool)RBTestModeAuto.IsChecked)
+            {
+                if (_isTesting)
+                {
+                    _isTesting = false;
+                    BtnStartTest.Content = "START";
+                    timer.Stop();
+                    timer = null;
+                    RBTestModeSingle.IsEnabled = true;
+                    RBTestModeAuto.IsEnabled = true;
+
+                    if (VDCEisList.Count >= 1)
+                    {
+                        WriteDataFile4(VDCEisList);
+                        VDCEisList.Clear();
+                        ListCount = -1;
+                    }
+                }
+                else
+                {
+                    _isTesting = true;
+                    BtnStartTest.Content = "STOP";
+                    RBTestModeSingle.IsEnabled = false;
+                    RBTestModeAuto.IsEnabled = false;
+                    timer = new DispatcherTimer();      //객체생성
+                    timer.Interval = TimeSpan.FromMilliseconds(100);    //시간간격 설정
+                    timer.Tick += new EventHandler(MainUITimerTick);    //이벤트 추가
+                    timer.Start();
+                }
+            }
+            else
+            {
+                if (CbSample4byte.IsChecked == true) ReadData2(true);
                 else ReadData2();
             }
         }
@@ -763,7 +897,7 @@ namespace MZ21_ADCTester
         CalibrationFactorWindow _cbWindow;
         private void BtnCalibration_Click(object sender, RoutedEventArgs e)
         {
-            if(_mxzComm != null && _mxzComm.IsConnected)
+            if (_mxzComm != null && _mxzComm.IsConnected)
             {
                 _cbWindow = new CalibrationFactorWindow(_mxzComm);
                 _cbWindow.Show();
@@ -796,7 +930,7 @@ namespace MZ21_ADCTester
 
         private void RBSettingRange_Checked(object sender, RoutedEventArgs e)
         {
-            if(_mxzComm.IsConnected)
+            if (_mxzComm.IsConnected)
             {
                 var name = ((RadioButton)sender).Name;
                 int range = name == "RBSettingRange4A" ? 1
@@ -860,7 +994,7 @@ namespace MZ21_ADCTester
                 }
                 _errChkLimitIMin = limit;
 
-                if(_errChkLimitVMin >= _errChkLimitVMax
+                if (_errChkLimitVMin >= _errChkLimitVMax
                     || _errChkLimitIMin >= _errChkLimitIMax)
                 {
                     MessageBox.Show("Max값은 Min값보다 커야합니다.");
@@ -905,13 +1039,13 @@ namespace MZ21_ADCTester
         double _adcFrequency;
         private void TbDDSFreq_LostFocus(object sender, RoutedEventArgs e)
         {
-            if(_mxzComm == null || !_mxzComm.IsConnected)
+            if (_mxzComm == null || !_mxzComm.IsConnected)
             {
                 return;
             }
 
             float res;
-            if(!float.TryParse(TbDDSFreq.Text, out res)
+            if (!float.TryParse(TbDDSFreq.Text, out res)
                 || res < DeviceConstants.DDS_FREQ_MIN || res > DeviceConstants.DDS_FREQ_MAX)
             {
                 TbDDSFreq.Text = _ddsFrequency.ToString("F4");
@@ -1020,6 +1154,13 @@ namespace MZ21_ADCTester
         {
             if (BtnCalibration.IsVisible == true) BtnCalibration.Visibility = Visibility.Hidden;
             else BtnCalibration.Visibility = Visibility.Visible;
+        }
+
+        private void Refresh_Click(object sender, RoutedEventArgs e)
+        {
+            this.Cursor = Cursors.Wait;
+            AutoConnect();
+
         }
     }
 }

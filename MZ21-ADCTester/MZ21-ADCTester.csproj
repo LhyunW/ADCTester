@@ -358,6 +358,7 @@
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
     </EmbeddedResource>
     <None Include="packages.config">
       <SubType>Designer</SubType>
@@ -383,6 +384,15 @@
       <Project>{1297c0e9-5170-48cd-a37a-9a23022f0013}</Project>
       <Name>Device.MxZ</Name>
     </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\BlackBlub.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\BlueBlub.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\RedBlub.png" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
