@@ -99,6 +99,9 @@
     <Compile Include="EIS\SignalInfo.cs" />
     <Compile Include="EIS\SignalInfo2.cs" />
     <Compile Include="ViewModel\MoveAvgValueResult.cs" />
+    <Compile Include="ADCWindow.xaml.cs">
+      <DependentUpon>ADCWindow.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Window\MuxConnectWindow.xaml.cs">
       <DependentUpon>MuxConnectWindow.xaml</DependentUpon>
     </Compile>
@@ -206,6 +209,10 @@
     <Compile Include="Window\TestImpedanceWindow.xaml.cs">
       <DependentUpon>TestImpedanceWindow.xaml</DependentUpon>
     </Compile>
+    <Page Include="ADCWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="Window\MuxConnectWindow.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
