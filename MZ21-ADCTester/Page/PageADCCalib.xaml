@@ -9,31 +9,50 @@
              mc:Ignorable="d" d:DesignHeight="800" d:DesignWidth="1362" Background="White" Unloaded="UserControl_Unloaded" Loaded="UserControl_Loaded">
     <Grid Margin="10,0,10,10 ">
         <Grid.RowDefinitions>
-            <RowDefinition Height="120" />
-            <RowDefinition />
+            <RowDefinition Height="500*" />
+            <RowDefinition Height="900*"/>
         </Grid.RowDefinitions>
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="235"/>
-            <ColumnDefinition Width="1125" />
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="1125*" />
             <ColumnDefinition/>
         </Grid.ColumnDefinitions>
-        <StackPanel Orientation="Horizontal" Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="3">
+        <Grid  Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="3">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="1*"/>
+                    <ColumnDefinition Width="2*"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
 
-            <Image x:Name="TestImg" Source="pack://application:,,,/Resources/face.png" Width="100" Height="100"/>
-            <Button x:Name="BtnRefresh" Content="Refresh" Width="150" Height="70" Margin="100,0,0,0" Click="Refresh_Click"/>
-            <CheckBox x:Name="CbAutoScale" Content="AutoScale" VerticalContentAlignment="Center" Click="CbAutoScale_Click" Margin="100,0,0,0" FontSize="20" IsChecked="True">
-                <CheckBox.LayoutTransform>
-                    <ScaleTransform ScaleX="2" ScaleY="2"/>
-                </CheckBox.LayoutTransform>
-            </CheckBox>
-            <GroupBox Header="Range" Margin="30,0,0,0" VerticalAlignment="Center">
-                <StackPanel Orientation="Horizontal" Margin="0,10,0,10">
-                    <Button x:Name="BtnRange4A"  Content="4A"   Margin="30,0,0,0"  Width="100" Height="60" Click="BtnSettingRange_Click" Background="Transparent"/>
-                    <Button x:Name="BtnRange2A"  Content="2A"   Margin="30,0,0,0"  Width="100" Height="60" Click="BtnSettingRange_Click" Background="Transparent"/>
-                    <Button x:Name="BtnRange04A" Content="0.4A" Margin="30,0,0,0"  Width="100" Height="60" Click="BtnSettingRange_Click" Background="Transparent"/>
-                    <Button x:Name="BtnRange02A" Content="0.2A" Margin="30,0,30,0" Width="100" Height="60" Click="BtnSettingRange_Click" Background="Transparent"/>
-                </StackPanel>
-            </GroupBox>
+                <Image x:Name="TestImg" Source="pack://application:,,,/Resources/face.png"  VerticalAlignment="Center" Grid.Column="0"/>
+                <Button x:Name="BtnRefresh" Content="Refresh" Width="150" Height="70" Margin="100,0,0,0" Click="Refresh_Click" Visibility="Collapsed"/>
+                <CheckBox x:Name="CbAutoScale" Content="AutoScale" Visibility="Collapsed" VerticalContentAlignment="Center" Click="CbAutoScale_Click" Margin="10,0,0,0" FontSize="20"  Grid.Column="1" IsChecked="True" VerticalAlignment="Center">
+                    <CheckBox.LayoutTransform>
+                        <ScaleTransform ScaleX="2" ScaleY="2"/>
+                    </CheckBox.LayoutTransform>
+                </CheckBox>
+                <GroupBox Header="Range" Grid.Column="1" HorizontalAlignment="Stretch" Height="150" Margin="30,0,0,0">
+                    <Grid HorizontalAlignment="Stretch">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <Button x:Name="BtnRange4A" FontSize="30" Content="4A"   Margin="30,0,0,0"  HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Click="BtnSettingRange_Click" Background="LightGray" Grid.Column="0"/>
+                        <Button x:Name="BtnRange2A" FontSize="30"  Content="2A"   Margin="30,0,0,0"  HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Click="BtnSettingRange_Click" Background="Transparent" Grid.Column="1"/>
+                        <Button x:Name="BtnRange04A"  FontSize="30" Content="0.4A" Margin="30,0,0,0"  HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Click="BtnSettingRange_Click" Background="Transparent" Grid.Column="2"/>
+                        <Button x:Name="BtnRange02A" FontSize="30" Content="0.2A" Margin="30,0,30,0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Click="BtnSettingRange_Click" Background="Transparent" Grid.Column="3"/>
+                    </Grid>
+
+                </GroupBox>
+            </Grid>
+
+
 
             <GroupBox Header="접속" Width="190" Visibility="Collapsed">
                 <StackPanel>
@@ -198,7 +217,7 @@
                             <TextBox x:Name="TBADCDataRate" Width="100"/>
                         </StackPanel>
                     </StackPanel>
-                    
+
                     <Button x:Name="BtnCalibration" Content="Calibration" Width="100" IsEnabled="False" Click="BtnCalibration_Click" Margin="5,0,0,0" Visibility="Hidden"/>
                     <Button x:Name="BtnConfiguration" Content="Config" Width="100" IsEnabled="False" Click="BtnConfiguration_Click" Margin="0,0,0,0"/>
                     <StackPanel>
@@ -208,7 +227,7 @@
                     </StackPanel>
                 </StackPanel>
             </GroupBox>
-        </StackPanel>
+        </Grid>
         <Border Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2">
             <Grid>
                 <Panels:WaveChart x:Name="ChartVdc" AxesChanged="ChartVdc1_AxesChanged" Margin="0,0,0,-10"/>

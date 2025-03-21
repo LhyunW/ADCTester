@@ -29,6 +29,8 @@ using Mintech.Device.MxZ;
 using Mintech.Device.MxZ.Packets;
 using SampleData = Mintech.EIS.SampleData;
 using System.Threading;
+using System.Drawing.Drawing2D;
+using System.Net.Sockets;
 namespace MZ21_ADCTester
 {
     /// <summary>
@@ -56,6 +58,9 @@ namespace MZ21_ADCTester
 
             IpAddress = "169.254.17.2";
             PortNo = 2000;
+
+            MuxIpAddress = "169.254.17.2";
+            MuxPortNo = 54321;
 
             RangeBtn[0] = BtnRange4A;
             RangeBtn[1] = BtnRange2A;
@@ -104,6 +109,25 @@ namespace MZ21_ADCTester
             }
         }
 
+        private string _muxipAddress;
+        public string MuxIpAddress
+        {
+            get { return _muxipAddress; }
+            set
+            {
+                _muxipAddress = value;
+            }
+        }
+        private int _muxportNo;
+        public int MuxPortNo
+        {
+            get { return _muxportNo; }
+            set
+            {
+                _muxportNo = value;
+            }
+        }
+
         //private async void MainUITimerTick(object sender, EventArgs e)
         //{
         //    //if(_mxzComm != null && _mxzComm.VDCDataList != null && _mxzComm.VDCDataList.Count > 0)
@@ -125,7 +149,7 @@ namespace MZ21_ADCTester
         //            vdcItems.Add(new VDCItem(i, vac, iac, adc_raw_data.PointInCycle, adc_raw_data.DDSFrequency));
         //        }
         //        OnDataRead(vdcItems);
-        //        //}
+        //        //}  
         //    }
         //}
         private void MainUITimerTick(object sender, EventArgs e)
@@ -170,17 +194,8 @@ namespace MZ21_ADCTester
             }
         }
 
-        private void AutoConnect(int RepeatCnt = 0)
+        private void AutoConnect()
         {
-            int maxRepeatCnt = 5; // 최대 재시도 횟수
-
-            if (RepeatCnt >= maxRepeatCnt)
-            {
-                TestImg.Source = new BitmapImage(new Uri("pack://application:,,,/Resources/angry.png"));
-                this.Cursor = Cursors.Arrow;
-                return;
-            }
-
             try
             {
                 if (_mxzComm == null || !_mxzComm.IsConnected)
@@ -201,14 +216,18 @@ namespace MZ21_ADCTester
 
                         TestImg.Source = new BitmapImage(new Uri("pack://application:,,,/Resources/smile.png"));
 
-                        this.Cursor = Cursors.Arrow;
                         BtnRefresh.IsEnabled = false;
+                        MuxAutoConnect();
+                        Thread.Sleep(500);
                         StartTest();
+
+                        this.Cursor = Cursors.Arrow;
                     }
                     else
                     {
-                        Thread.Sleep(1000);
-                        AutoConnect(RepeatCnt + 1);
+                        this.Cursor = Cursors.Wait;
+                        Thread.Sleep(500);
+                        AutoConnect();
                     }
                 }
                 else
@@ -271,7 +290,7 @@ namespace MZ21_ADCTester
                 }
             }
         }
-        public void ReadData2(bool byteFlag = false)
+        public async void ReadData2(bool byteFlag = false)
         {
             if (_mxzComm != null && _mxzComm.IsConnected)
             {
@@ -310,7 +329,7 @@ namespace MZ21_ADCTester
             }
             else
             {
-                TestImg.Source = new BitmapImage(new Uri("pack://application:,,,/Resources/angry.png"));
+                
                 _isTesting = false;
                 BtnStartTest.Content = "START";
                 timer.Stop();
@@ -324,8 +343,12 @@ namespace MZ21_ADCTester
                     VDCEisList.Clear();
                     ListCount = -1;
                 }
+                TestImg.Source = new BitmapImage(new Uri("pack://application:,,,/Resources/angry.png"));
 
-                BtnRefresh.IsEnabled = true;
+                await Task.Delay(500);
+
+                this.Cursor = Cursors.Wait;
+                AutoConnect();
             }
         }
 
@@ -1195,7 +1218,7 @@ namespace MZ21_ADCTester
                 var name = ((Button)sender).Name;
                 int range = name == "BtnSettingRange4A"  ? 1
                           : name == "BtnSettingRange2A"  ? 2
-                          : name == "BtnSettingRange02A" ? 3 : 4;
+                          : name == "BtnSettingRange04A" ? 3 : 4;
 
                 var ddsCond = new st_range_cond(0);
             }
@@ -1216,7 +1239,7 @@ namespace MZ21_ADCTester
                 var name = ((RadioButton)sender).Name;
                 int range = name == "RBSettingRange4A" ? 1
                           : name == "RBSettingRange2A" ? 2
-                          : name == "RBSettingRange02A" ? 3 : 4;
+                          : name == "RBSettingRange04A" ? 3 : 4;
 
                 var ddsCond = new st_range_cond(0);
                 //ddsCond.Range = range;
@@ -1242,12 +1265,54 @@ namespace MZ21_ADCTester
             var Btn = (Button)sender;
             var rangeNum = (byte)(Btn.Name == "BtnRange4A" ? 1
                                 : Btn.Name == "BtnRange2A" ? 2
-                                : Btn.Name == "BtnRange02A" ? 3 : 4);
+                                : Btn.Name == "BtnRange04A" ? 3 : 4);
 
             var rangeCond = new st_range_cond(0);
             rangeCond.Range = rangeNum;
             _mxzComm.WriteData(rangeCond);
 
+        }
+
+        //---
+        private TcpClient _client;
+        private NetworkStream _stream;
+        private void MuxAutoConnect()
+        {
+            try
+            {
+                if (_mxzComm == null || !_mxzComm.IsConnected)
+                    return;
+
+                else
+                {
+                    _client = new TcpClient(MuxIpAddress, MuxPortNo);
+                    _stream = _client.GetStream();
+                }
+
+                if(_client.Connected)
+                {
+                    DataSend($"TEST 10\n");
+                    Thread.Sleep(500);
+                    DataSend("MUX 1" + "\n");
+                }
+
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Mux Connected Exception: " + ex);
+            }
+        }
+
+        private void DataSend(string Messagge)
+        {
+            if (_client != null && _client.Connected)
+            {
+                if (!string.IsNullOrEmpty(Messagge))
+                {
+                    byte[] data = Encoding.UTF8.GetBytes(Messagge);
+                    _stream.Write(data, 0, data.Length);
+                }
+            }
         }
     }
 }
