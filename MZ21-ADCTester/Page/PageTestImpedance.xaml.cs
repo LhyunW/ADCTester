@@ -244,8 +244,24 @@ namespace MZ21_ADCTester.Page
                             Debug.WriteLine("_lastFinStepIdx:{0}, status.TestLastFinStepIdx: {1}, i:{2}", _lastFinStepIdx, testRes.FinStepIdx, i);
                             Thread.Sleep(100);
 
-                            st_adc_raw_data adc_raw_data = new st_adc_raw_data(0);
-                            if (_mxzComm.ReadData(ref adc_raw_data, 2 + i))
+
+                            //st_adc_raw_data adc_raw_data = new st_adc_raw_data(0);
+                            //if (_mxzComm.ReadData(ref adc_raw_data, 2 + i))
+                            //{
+                            //    var vdcItems = new List<VDCItem>();
+                            //    for (int j = 0; j < adc_raw_data.SamplingCount; j++)
+                            //    {
+                            //        var vac = adc_raw_data.VACSamples[j];
+                            //        var iac = adc_raw_data.IACSamples[j];
+                            //        vdcItems.Add(new VDCItem(j, vac, iac, adc_raw_data.PointInCycle, adc_raw_data.DDSFrequency));
+                            //    }
+                            //    if (_testResult.RawData == null)
+                            //        _testResult.RawData = new List<List<VDCItem>>();
+                            //    _testResult.RawData.Add(vdcItems);
+                            //}
+
+                            st_adc_raw_data2 adc_raw_data = new st_adc_raw_data2(0);
+                            if (_mxzComm.ReadData2(ref adc_raw_data, 2 + i))
                             {
                                 var vdcItems = new List<VDCItem>();
                                 for (int j = 0; j < adc_raw_data.SamplingCount; j++)
