@@ -59,8 +59,13 @@ namespace MZ21_ADCTester.Page
 
         ObservableCollection<ListItemZData> _zDataListItems { get; set; }
         ObservableCollection<ListItemFreq> _freqListItems { get; set; }
-        List<double> _freqList = new List<double>() { 4000, 3162.2776601683795, 2154.4346900318847,1467.799267622069, 1000,
-            681.2920690579615,464.15888336127773,316.22776601683796,215.44346900318845,146.77992676220691,100,
+        List<double> _freqList = new List<double>() { 4000, 
+            3162.2776601683795, 
+            2154.4346900318847,
+            1467.799267622069, 
+            1000,
+            681.2920690579615,
+            464.15888336127773,316.22776601683796,215.44346900318845,146.77992676220691,100,
             68.12920690579611,46.4158883361278,31.622776601683793,21.544346900318832,14.677992676220699,10,
             6.8129206905796131,4.6415888336127784,3.1622776601683795,2.1544346900318838,1.4677992676220695,1,
             0.68129206905796125,0.46415888336127792,0.31622776601683794,0.21544346900318839,0.14677992676220694,0.1 };
@@ -220,25 +225,31 @@ namespace MZ21_ADCTester.Page
                 TbTestType.Text = Util.GetEnumDescription((TestType)tStat.Type);
                 TbTestStat.Text = Util.GetEnumDescription((State)tStat.Test);
 
-                if(TbTestStat.Text.Equals("Ready") && BtnStartTest.Content.Equals("START") ||
-                   TbTestStat.Text.Equals("Testing") && BtnStartTest.Content.Equals("STOP"))
-                {
-                    BtnStartTest.IsEnabled = true;
-                }
-                else BtnStartTest.IsEnabled = false;
-
+                //Stop / Start 임시 주석 처리 - lhw
+                //if(TbTestStat.Text.Equals("Ready") && BtnStartTest.Content.Equals("START") ||
+                //   TbTestStat.Text.Equals("Testing") && BtnStartTest.Content.Equals("STOP"))
+                //{
+                //    BtnStartTest.IsEnabled = true;
+                //}
+                //else BtnStartTest.IsEnabled = false;
 
                 TbTestStep.Text = Util.GetEnumDescription((TestState)tStat.Step);
 
                 if (_isTesting)
                 {
                     Debug.WriteLine("{0}/{1} LastFinIdx:{2}", status.TestLastFinStepIdx, status.TestStepCnt, _lastFinStepIdx);
-                    if (status.TestLastFinStepIdx > _lastFinStepIdx)
+
+                    var testRes = new st_eis_test_procedure_result(0);
+                    _mxzComm.ReadData(ref testRes);
+
+                    //if (status.TestLastFinStepIdx > _lastFinStepIdx)
+                    if (testRes.FinStepIdx > _lastFinStepIdx)
                     {
-                        var testRes = new st_eis_test_procedure_result(0);
-                        _mxzComm.ReadData(ref testRes);
+                        //var testRes = new st_eis_test_procedure_result(0);
+                        //_mxzComm.ReadData(ref testRes);
                         Debug.WriteLine("Stat:{0}/{1}, TRes:{2}/{3}", status.TestLastFinStepIdx, status.TestStepCnt, testRes.FinStepIdx, testRes.StepCount);
                         _zDataListItems = new ObservableCollection<ListItemZData>();
+                        
                         for (int i = _lastFinStepIdx + 1; i <= testRes.FinStepIdx; i++)
                         {
                             Debug.WriteLine("_lastFinStepIdx:{0}, status.TestLastFinStepIdx: {1}, i:{2}", _lastFinStepIdx, testRes.FinStepIdx, i);
@@ -303,7 +314,8 @@ namespace MZ21_ADCTester.Page
                         PnNyquistPlot.SetValues(zDatasList);
                     }
 
-                    if (status.TestLastFinStepIdx + 1 == status.TestStepCnt || bStopFlag)
+                    //if (status.TestLastFinStepIdx + 1 == status.TestStepCnt || bStopFlag)
+                    if (testRes.FinStepIdx + 1 == status.TestStepCnt || bStopFlag)
                     {
                         //Test 정지
                         _mxzComm.CmdStopMeasurement();
