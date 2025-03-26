@@ -28,6 +28,7 @@ using MZ21_ADCTester.Common;
 using MZ21_ADCTester.ViewModel;
 using MZ21_ADCTester.Panel;
 using DevExpress.Pdf.ContentGeneration.Interop;
+using Mintech.Device.MxZ.LegacyPackets;
 namespace MZ21_ADCTester.Page
 {
     /// <summary>
@@ -211,6 +212,8 @@ namespace MZ21_ADCTester.Page
         {
             try
             {
+                if (_mxzComm == null) return;
+
                 var status = new st_acia_status(0);
                 _mxzComm.ReadData(ref status);
                 var tStat = status.TestStatus;
@@ -690,13 +693,38 @@ namespace MZ21_ADCTester.Page
             _StartTimer.Start();
             //TimeThread = new Thread(TimeViewTimerTick);
             //bTimeThread = true;
-            //TimeThread.Start();
+            //TimeThread.Start(); 
 
             _mxzComm.WriteData(cond);
-
+            Thread.Sleep(3000);
             TbLoop.IsEnabled = false;
 
-            _isTesting = true;
+            if (_mxzComm.IsConnected)
+            {
+                TimeWatch = Stopwatch.StartNew();
+                while (true)
+                {
+                    var status = new st_acia_status(0);
+                    _mxzComm.ReadData(ref status);
+                    var tStat = status.TestStatus;
+                    TbTestType.Text = Util.GetEnumDescription((TestType)tStat.Type);
+                    if (Util.GetEnumDescription((State)tStat.Test).Equals("Testing"))
+                    {
+                        _isTesting = true;
+                        break;
+                    }
+                    else if (TimeWatch.Elapsed.TotalSeconds > 30)
+                    {
+                        TimeWatch.Stop();
+                        Console.WriteLine("Test 시작 실패");
+                        return;
+                    }
+                    Console.WriteLine($"{TimeWatch.Elapsed.TotalSeconds} / {Util.GetEnumDescription((State)tStat.Test)}");
+                    Thread.Sleep(200);
+                }
+            }
+            TimeWatch = Stopwatch.StartNew();
+
             _lastFinStepIdx = -1;
             BtnStartTest.Content = "STOP";
         }
