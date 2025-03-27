@@ -437,24 +437,24 @@ namespace MZ21_ADCTester.Common
                             var currs = new List<double>();
                             var volts = new List<double>();
 
-                            var pointsInCycle = 1024 / cycle;
+                            var pointsInCycle = 8192 / cycle;
 
                             var startIdx = 9;
 
-                            for (int i = startIdx; i < 1024 + startIdx; i++)
+                            for (int i = startIdx; i < 8192 + startIdx; i++)
                             {
                                 currs.Add(double.Parse(line[i]));
                             }
 
-                            startIdx += 1024;
-                            for (int i = startIdx; i < 1024 + startIdx; i++)
+                            startIdx += 8192;
+                            for (int i = startIdx; i < 8192 + startIdx; i++)
                             {
                                 volts.Add(double.Parse(line[i]));
                             }
 
                             var vDCItems = new List<VDCItem>();
                             
-                            for (int i = 0; i < 1024; i++)
+                            for (int i = 0; i < 8192; i++)
                             {
                                 var a = new VDCItem(i, volts[i], currs[i], (uint)pointsInCycle, freq);
                                 vDCItems.Add(a);

@@ -29,6 +29,7 @@ using MZ21_ADCTester.ViewModel;
 using MZ21_ADCTester.Panel;
 using DevExpress.Pdf.ContentGeneration.Interop;
 using Mintech.Device.MxZ.LegacyPackets;
+using ScottPlot.Drawing.Colormaps;
 namespace MZ21_ADCTester.Page
 {
     /// <summary>
@@ -37,8 +38,11 @@ namespace MZ21_ADCTester.Page
     public partial class PageTestImpedance : UserControl
     {
         //lhw
+        DateTime LogTime;
+
         Stopwatch TimeWatch; 
         Stopwatch AllTimeWatch;
+        string LogFilePath;
 
         MxZCom _mxzComm;
         TestResult _testResult;
@@ -245,6 +249,14 @@ namespace MZ21_ADCTester.Page
                     var testRes = new st_eis_test_procedure_result(0);
                     _mxzComm.ReadData(ref testRes);
 
+                    LogTime = DateTime.Now;
+                    string msg = string.Format("StatusIdx: {0}, StatusCnt : {1}, ResultIdx : {2}, ResultCnt : {3}", status.TestLastFinStepIdx
+                                                                                                                  , status.TestStepCnt
+                                                                                                                  , testRes.FinStepIdx
+                                                                                                                  , testRes.StepCount
+                                                                                                                  );
+                    WriteLogFile(msg, LogFilePath, LogTime);
+
                     //if (status.TestLastFinStepIdx > _lastFinStepIdx)
                     if (testRes.FinStepIdx > _lastFinStepIdx)
                     {
@@ -256,6 +268,11 @@ namespace MZ21_ADCTester.Page
                         for (int i = _lastFinStepIdx + 1; i <= testRes.FinStepIdx; i++)
                         {
                             Debug.WriteLine("_lastFinStepIdx:{0}, status.TestLastFinStepIdx: {1}, i:{2}", _lastFinStepIdx, testRes.FinStepIdx, i);
+
+                            LogTime = DateTime.Now;
+                            msg = string.Format("_lastFinStepIdx:{0}, status.TestLastFinStepIdx: {1}, i:{2}", _lastFinStepIdx, testRes.FinStepIdx, i);
+                            WriteLogFile(msg, LogFilePath, LogTime);
+
                             Thread.Sleep(100);
 
 
@@ -320,7 +337,8 @@ namespace MZ21_ADCTester.Page
                     //if (status.TestLastFinStepIdx + 1 == status.TestStepCnt || bStopFlag)
                     if (testRes.FinStepIdx + 1 == status.TestStepCnt || bStopFlag)
                     {
-                        //Test 정지
+                        
+
                         _mxzComm.CmdStopMeasurement();
                         Console.WriteLine(string.Format("lhw!!!:  Stop!!! / Current: {0} / Loop : {1} / StopFlag: {2}", LoopCount, TbLoop.Text, bStopFlag));
 
@@ -356,6 +374,10 @@ namespace MZ21_ADCTester.Page
                         }
 
                         TbLoop.IsEnabled = true;
+
+                        //Test 정지
+                        LogTime = DateTime.Now;
+                        WriteLogFile($"Test End / isTesting : {_isTesting} / testRes.FinStepIdx : {testRes.FinStepIdx} / status.TestStepCnt : {status.TestStepCnt} / bStopFlag : {bStopFlag} ", LogFilePath, LogTime);
                     }
                 }
             }
@@ -427,7 +449,7 @@ namespace MZ21_ADCTester.Page
             else
             {
                 DisableConUI(false);
-                _mxzComm.CmdStopMeasurement();
+                //_mxzComm.CmdStopMeasurement();
                 _mxzComm.Disconnect();
             }
         }
@@ -691,9 +713,12 @@ namespace MZ21_ADCTester.Page
             TimeWatch = Stopwatch.StartNew();
             AllTimeWatch = Stopwatch.StartNew();
             _StartTimer.Start();
+            LogTime = DateTime.Now;
             //TimeThread = new Thread(TimeViewTimerTick);
             //bTimeThread = true;
-            //TimeThread.Start(); 
+            //TimeThread.Start(); u
+
+            
 
             _mxzComm.WriteData(cond);
             Thread.Sleep(3000);
@@ -702,25 +727,31 @@ namespace MZ21_ADCTester.Page
             if (_mxzComm.IsConnected)
             {
                 TimeWatch = Stopwatch.StartNew();
+                LogFilePath = CreateLogFile(_mxzComm.HostName, LogTime);
+                WriteLogFile("StartClick", LogFilePath, LogTime);
                 while (true)
                 {
+                    LogTime = DateTime.Now;
                     var status = new st_acia_status(0);
                     _mxzComm.ReadData(ref status);
                     var tStat = status.TestStatus;
-                    TbTestType.Text = Util.GetEnumDescription((TestType)tStat.Type);
+                    WriteLogFile(Util.GetEnumDescription((State)tStat.Test), LogFilePath, LogTime);
                     if (Util.GetEnumDescription((State)tStat.Test).Equals("Testing"))
                     {
                         _isTesting = true;
+                        
+                        WriteLogFile("Test Start", LogFilePath, LogTime);
                         break;
                     }
                     else if (TimeWatch.Elapsed.TotalSeconds > 30)
                     {
                         TimeWatch.Stop();
-                        Console.WriteLine("Test 시작 실패");
+
+                        WriteLogFile("Test 시작 실패", LogFilePath, LogTime);
                         return;
                     }
                     Console.WriteLine($"{TimeWatch.Elapsed.TotalSeconds} / {Util.GetEnumDescription((State)tStat.Test)}");
-                    Thread.Sleep(200);
+                    Thread.Sleep(1000);
                 }
             }
             TimeWatch = Stopwatch.StartNew();
@@ -728,7 +759,6 @@ namespace MZ21_ADCTester.Page
             _lastFinStepIdx = -1;
             BtnStartTest.Content = "STOP";
         }
-
 
         //Loop 반복용 Start Func
         int LoopCount = 0;
@@ -832,8 +862,8 @@ namespace MZ21_ADCTester.Page
         private void UserControl_Unloaded(object sender, RoutedEventArgs e)
         {
             //Test 정지
-            if(_mxzComm!= null)
-                _mxzComm.CmdStopMeasurement();
+            //if(_mxzComm!= null)
+            //    _mxzComm.CmdStopMeasurement();
 
             _mxzComm?.Disconnect();
             _timer.Stop();
@@ -865,6 +895,54 @@ namespace MZ21_ADCTester.Page
         private void BtnNextZData_Click(object sender, RoutedEventArgs e)
         {
             SelectedFreqIdx++;
+        }
+
+        public string CreateLogFile(string hostName, DateTime fileName)
+        {
+            var targForderPath = string.Format("{0}Data\\Log\\", AppDomain.CurrentDomain.BaseDirectory);
+            var filePath = string.Format("{0}MBTEIS_[{1}]_{2}.txt", targForderPath, hostName.Replace('.', '_'), fileName.ToString("yyyyMMddHHmmss"));
+
+            if (!Directory.Exists(targForderPath))
+            {
+                Directory.CreateDirectory(targForderPath);
+            }
+
+            StreamWriter file;
+            try
+            {
+                file = new StreamWriter(filePath, false, Encoding.UTF8);
+
+                file.Flush();
+                file.Close();
+                return filePath;
+            }
+            catch (Exception e)
+            {
+                Debug.WriteLine(e.StackTrace);
+                return null;
+            }
+        }
+
+        public static void WriteLogFile(string Msg, string filePath, DateTime logTime)
+        {
+            StreamWriter file;
+            try
+            {
+                if (File.Exists(filePath))
+                {
+                    file = new StreamWriter(filePath, true, Encoding.UTF8);
+
+                    file.WriteLine(logTime.ToString("[HH:mm:ss]") + Msg);
+
+                    file.Flush();
+                    file.Close();
+                }
+            }
+            catch (Exception e)
+            {
+                Debug.WriteLine(e.StackTrace);
+                return;
+            }
         }
     }
 }

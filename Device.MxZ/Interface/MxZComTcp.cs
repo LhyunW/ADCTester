@@ -68,8 +68,8 @@ namespace Mintech.Device.MxZ.Interface
             {
                 tcpClient = new TcpClient();
 
-                tcpClient.SendTimeout = 2000;
-                tcpClient.ReceiveTimeout = 10000;
+                tcpClient.SendTimeout = 20000;
+                tcpClient.ReceiveTimeout = 100000;
                 tcpClient.NoDelay = true;
 
                 IAsyncResult ar = tcpClient.BeginConnect(HostName, Port, null, null);
