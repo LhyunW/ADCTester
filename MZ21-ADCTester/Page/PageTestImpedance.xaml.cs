@@ -354,13 +354,18 @@ namespace MZ21_ADCTester.Page
 
                         Console.WriteLine(string.Format("lhw!!!: Excel Create"));
 
+                        WriteLogFile($"LoopCount : {LoopCount} / bStopFlag : {bStopFlag} / TbLoop.Text : {TbLoop.Text}", LogFilePath, LogTime);
+
                         //Loop Cnt 만큼 반복 횟수 확인. lhw
                         if (LoopCount != Convert.ToInt16(TbLoop.Text) && !bStopFlag)
                         {
+                            _isTesting = false;
                             StartLoopFunc();
                             Console.WriteLine(string.Format("lhw!!!: Start!!! / {0}", LoopCount));
                             return;
                         }
+
+                        WriteLogFile($"LoopCount : {LoopCount} / bStopFlag : {bStopFlag} / TbLoop.Text : {TbLoop.Text}", LogFilePath, LogTime);
 
                         bStopFlag = false;
                         AllTimeWatch.Stop();
@@ -372,12 +377,11 @@ namespace MZ21_ADCTester.Page
                         {
                             CbTestRange.SelectedIndex = (CbTestRange.SelectedIndex + 1) % 4;
                         }
-
                         TbLoop.IsEnabled = true;
 
                         //Test 정지
                         LogTime = DateTime.Now;
-                        WriteLogFile($"Test End / isTesting : {_isTesting} / testRes.FinStepIdx : {testRes.FinStepIdx} / status.TestStepCnt : {status.TestStepCnt} / bStopFlag : {bStopFlag} ", LogFilePath, LogTime);
+                        WriteLogFile($"Test End / isTesting : {_isTesting} / testRes.FinStepIdx : {testRes.FinStepIdx} / status.TestStepCnt : {status.TestStepCnt} / bStopFlag : {bStopFlag} / _isTesting : {_isTesting} ", LogFilePath, LogTime);
                     }
                 }
             }
@@ -716,9 +720,7 @@ namespace MZ21_ADCTester.Page
             LogTime = DateTime.Now;
             //TimeThread = new Thread(TimeViewTimerTick);
             //bTimeThread = true;
-            //TimeThread.Start(); u
-
-            
+            //TimeThread.Start(); 
 
             _mxzComm.WriteData(cond);
             Thread.Sleep(3000);
@@ -805,6 +807,7 @@ namespace MZ21_ADCTester.Page
 
             _mxzComm.WriteData(cond);
 
+            _isTesting = true;
             _lastFinStepIdx = -1;
         }
 
@@ -926,6 +929,8 @@ namespace MZ21_ADCTester.Page
         public static void WriteLogFile(string Msg, string filePath, DateTime logTime)
         {
             StreamWriter file;
+
+            Console.WriteLine(Msg);
             try
             {
                 if (File.Exists(filePath))
