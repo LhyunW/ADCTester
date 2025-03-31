@@ -6,7 +6,7 @@
         xmlns:local="clr-namespace:MZ21_ADCTester"
         xmlns:Page="clr-namespace:MZ21_ADCTester.Page" x:Class="MZ21_ADCTester.MainWindow"
         mc:Ignorable="d"
-        Title="MZ-21 ADCTester v0.1.1.5_전고체" Height="330" Width="350" ResizeMode="CanMinimize" KeyDown="Window_KeyDown">
+        Title="MZ-21 ADCTester v0.1.1.6_전고체" Height="330" Width="350" ResizeMode="CanMinimize" KeyDown="Window_KeyDown">
     <Grid>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="149*"/>
