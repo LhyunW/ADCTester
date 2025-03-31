@@ -419,6 +419,7 @@ namespace MZ21_ADCTester.Common
                     if (isSampleData)
                     {
                         string[] line = s.Split(',');
+                        int LineLimit = (line.Length - 10) / 2;
                         if (line.Length < 2 || !double.TryParse(line[1], out double result))
                             continue;
 
@@ -437,24 +438,24 @@ namespace MZ21_ADCTester.Common
                             var currs = new List<double>();
                             var volts = new List<double>();
 
-                            var pointsInCycle = 8192 / cycle;
+                            var pointsInCycle = LineLimit / cycle;
 
                             var startIdx = 9;
 
-                            for (int i = startIdx; i < 8192 + startIdx; i++)
+                            for (int i = startIdx; i < LineLimit + startIdx; i++)
                             {
                                 currs.Add(double.Parse(line[i]));
                             }
 
-                            startIdx += 8192;
-                            for (int i = startIdx; i < 8192 + startIdx; i++)
+                            startIdx += LineLimit;
+                            for (int i = startIdx; i < LineLimit + startIdx; i++)
                             {
                                 volts.Add(double.Parse(line[i]));
                             }
 
                             var vDCItems = new List<VDCItem>();
                             
-                            for (int i = 0; i < 8192; i++)
+                            for (int i = 0; i < LineLimit; i++)
                             {
                                 var a = new VDCItem(i, volts[i], currs[i], (uint)pointsInCycle, freq);
                                 vDCItems.Add(a);
