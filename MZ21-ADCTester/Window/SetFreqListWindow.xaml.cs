@@ -16,6 +16,8 @@ using System.Collections.ObjectModel;
 using Mintech.Device.MxZ;
 
 using MZ21_ADCTester.ViewModel;
+using System.IO;
+using System.Windows.Forms;
 namespace MZ21_ADCTester
 {
     /// <summary>
@@ -64,20 +66,20 @@ namespace MZ21_ADCTester
             double result;
             if (!double.TryParse(TbStartFreq.Text, out result))
             {
-                MessageBox.Show("올바른 Start Frequency값을 입력하여야합니다.");
+                System.Windows.MessageBox.Show("올바른 Start Frequency값을 입력하여야합니다.");
             }
             startFreq = result;
 
             if (!double.TryParse(TbEndFreq.Text, out result))
             {
-                MessageBox.Show("올바른 End Frequency값을 입력하여야합니다.");
+                System.Windows.MessageBox.Show("올바른 End Frequency값을 입력하여야합니다.");
             }
             endFreq = result;
 
             int resInt;
             if (!int.TryParse(TbDensity.Text, out resInt))
             {
-                MessageBox.Show("올바른 Density 값을 입력하여야합니다.");
+                System.Windows.MessageBox.Show("올바른 Density 값을 입력하여야합니다.");
             }
             density = resInt;
 
@@ -92,7 +94,7 @@ namespace MZ21_ADCTester
             double result;
             if (!double.TryParse(TbInsertFreq.Text, out result))
             {
-                MessageBox.Show("올바른 주파수를 입력하여야합니다.");
+                System.Windows.MessageBox.Show("올바른 주파수를 입력하여야합니다.");
             }
 
             int selectedIndex = LvTestFreq.SelectedIndex;
@@ -296,6 +298,68 @@ namespace MZ21_ADCTester
             }
             ret.Add(endFreq);
             return ret;
+        }
+
+        private void BtnSave_Click(object sender, RoutedEventArgs e)
+        {
+            SaveFileDialog saveDlg = new SaveFileDialog();
+            saveDlg.InitialDirectory = AppDomain.CurrentDomain.BaseDirectory;
+            saveDlg.Filter = "freq 파일 (*.freq)|*.freq";
+
+            if (saveDlg.ShowDialog() == System.Windows.Forms.DialogResult.Cancel)
+            {
+                return;
+            
+            }
+            
+            
+            FileStream fs = new FileStream(saveDlg.FileName, FileMode.Create, FileAccess.Write);
+            StreamWriter sw = new StreamWriter(fs, Encoding.UTF8);
+
+            for (int i = 0; i < freqList.Count; i++)
+            {
+                sw.WriteLine("," + freqList[i].Frequency.ToString() + ", 0,");
+            }
+
+            sw.Close();
+            fs.Close();
+
+            System.Windows.MessageBox.Show(saveDlg.FileName + "의 저장이 완료되었습니다.", "파일 저장 완료");
+        }
+
+        private void BtnLoad_Click(object sender, RoutedEventArgs e)
+        {
+            OpenFileDialog openDlg = new OpenFileDialog();
+            openDlg.InitialDirectory = AppDomain.CurrentDomain.BaseDirectory; 
+            openDlg.Filter = "freq 파일 (*.freq)|*.freq";
+            openDlg.FilterIndex = 2;
+            openDlg.RestoreDirectory = true;
+            openDlg.Multiselect = false;
+
+            freqList.Clear();
+
+            if (openDlg.ShowDialog() == System.Windows.Forms.DialogResult.OK)
+            {
+                List<double> tmp = new List<double>();
+                StreamReader sr = new StreamReader(openDlg.FileName);
+                int lineCnt = 0;
+                while (!sr.EndOfStream)
+                {
+
+                    //pse TO DO : 측정 결과 파일에 result항목 추가 하면 파싱 로직에 관련 항목 파싱 부분 변경
+                    string s = sr.ReadLine();
+                    string[] line = s.Split(',');
+                    _freqList.Add(double.Parse(line[1]));
+                    
+                    //tmp.Add(double.Parse(line[1]));
+                    lineCnt++;
+
+                }
+
+                RefreshFrequencyList();
+            }
+            //printListview_frequency(freqList);
+            //isListMod = true;
         }
 
 
