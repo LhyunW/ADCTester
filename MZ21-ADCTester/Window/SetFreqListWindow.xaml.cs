@@ -336,7 +336,7 @@ namespace MZ21_ADCTester
             openDlg.RestoreDirectory = true;
             openDlg.Multiselect = false;
 
-            freqList.Clear();
+            _freqList.Clear();
 
             if (openDlg.ShowDialog() == System.Windows.Forms.DialogResult.OK)
             {
