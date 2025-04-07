@@ -194,14 +194,68 @@ namespace MZ21_ADCTester
             }
         }
 
-        private void AutoConnect()
+        //private void AutoConnect()
+        //{
+        //    try
+        //    {
+        //        if (_mxzComm == null || !_mxzComm.IsConnected)
+        //        {
+        //            _mxzComm = new MxZCom();
+
+        //            if (_mxzComm.Connect(IpAddress, PortNo))
+        //            {
+        //                Properties.Settings.Default.TCPHostName = IpAddress;
+        //                Properties.Settings.Default.TCPPort = PortNo;
+        //                Properties.Settings.Default.Save();
+
+        //                DisableConUI(true);
+        //                _isPossibleRefresh = true;
+        //                _mxzComm.WriteData(st_rtc_t.Now);
+
+        //                RBTestModeAuto.IsChecked = true;
+
+        //                TestImg.Source = new BitmapImage(new Uri("pack://application:,,,/Resources/smile.png"));
+
+        //                BtnRefresh.IsEnabled = false;
+        //                MuxAutoConnect();
+        //                Thread.Sleep(500);
+        //                StartTest();
+
+        //                this.Cursor = Cursors.Arrow;
+        //            }
+        //            else
+        //            {
+        //                this.Cursor = Cursors.Wait;
+        //                Thread.Sleep(500);
+        //                AutoConnect();
+        //            }
+        //        }
+        //        else
+        //        {
+        //            DisableConUI(false);
+        //            _mxzComm.Disconnect();
+        //        }
+
+        //    }
+        //    catch (Exception ex)
+        //    {
+
+        //        MessageBox.Show("연결 실패");
+        //    }
+
+        //}
+
+        private async void AutoConnect()
         {
             try
             {
-                if (_mxzComm == null || !_mxzComm.IsConnected)
+                this.Cursor = Cursors.Wait;
+
+                const int retryDelay = 1000; // 1초 대기
+
+                while ((_mxzComm == null || !_mxzComm.IsConnected))
                 {
                     _mxzComm = new MxZCom();
-
                     if (_mxzComm.Connect(IpAddress, PortNo))
                     {
                         Properties.Settings.Default.TCPHostName = IpAddress;
@@ -213,36 +267,28 @@ namespace MZ21_ADCTester
                         _mxzComm.WriteData(st_rtc_t.Now);
 
                         RBTestModeAuto.IsChecked = true;
-
                         TestImg.Source = new BitmapImage(new Uri("pack://application:,,,/Resources/smile.png"));
-
                         BtnRefresh.IsEnabled = false;
+
                         MuxAutoConnect();
-                        Thread.Sleep(500);
+                        await Task.Delay(500);
                         StartTest();
 
                         this.Cursor = Cursors.Arrow;
+                        return;
                     }
-                    else
-                    {
-                        this.Cursor = Cursors.Wait;
-                        Thread.Sleep(500);
-                        AutoConnect();
-                    }
+
+                    await Task.Delay(retryDelay);
                 }
-                else
-                {
-                    DisableConUI(false);
-                    _mxzComm.Disconnect();
-                }
-                
+
+                MessageBox.Show("연결 실패");
+                this.Cursor = Cursors.Arrow;
             }
             catch (Exception ex)
             {
-
-                MessageBox.Show("연결 실패");
+                MessageBox.Show("예외 발생: " + ex.Message);
+                this.Cursor = Cursors.Arrow;
             }
-
         }
 
         private void DisableConUI(bool disable)
