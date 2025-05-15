@@ -24,28 +24,38 @@ namespace MZ21_ADCTester.Page
     /// </summary>
     public partial class PagePhase : UserControl
     {
-        public event EventHandler<List<KeyValuePair<string, string>>> keyVauePairEvent;
-
         MxZCom _mxzComm;
-
+        bool bKeyCheck;
+        string bKeyValue;
         public PagePhase()
         {
             InitializeComponent();
+            bKeyCheck = false;
+            bKeyValue = string.Empty;
 
-            
         }
 
         public void KeyPairEvetnFunc(List<KeyValuePair<string, string>> data)
         {
-            foreach (var pair in data)
+            if (!bKeyCheck)
+                return;
+
+            if (bKeyValue == "")
+                bKeyValue = data[36].Value;
+
+            if (bKeyValue != data[36].Value)
             {
-                if (pair.Key == "Phase")
-                {
-                    TbPhaseValue.AppendText(pair.Value+"\n");
-                }
+                bKeyValue = data[36].Value;
+                TbPhaseValue.AppendText(bKeyValue + "\n");
+                TbPhaseValue.ScrollToEnd();
             }
         }
 
+        public void DisConnectActionFunc(bool conntectFlag)
+        {
+            if(conntectFlag)   ImConnectState.Source = new BitmapImage(new Uri("Pack://application:,,,/Resources/Smile.png"));
+            else ImConnectState.Source = new BitmapImage(new Uri("Pack://application:,,,/Resources/angry.png"));
+        }
 
         private void MuxAutoConnect()
         {
@@ -86,9 +96,20 @@ namespace MZ21_ADCTester.Page
             }
         }
 
-        private void UserControl_Loaded(object sender, RoutedEventArgs e)
+
+        private void UserControl_IsVisibleChanged(object sender, DependencyPropertyChangedEventArgs e)
         {
-            MuxAutoConnect();
+            if((bool)e.NewValue)
+            {
+                MuxAutoConnect();
+                TbPhaseValue.Clear();
+                bKeyCheck = true;
+            }
+            else
+            {
+                bKeyCheck = false;
+            }
+           
         }
 
         //private void MuxAutoConnect()

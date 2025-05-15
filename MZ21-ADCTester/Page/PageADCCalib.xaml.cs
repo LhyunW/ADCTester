@@ -40,7 +40,7 @@ namespace MZ21_ADCTester
     public partial class PageADCCalib : UserControl
     {
         public event EventHandler<List<KeyValuePair<string, string>>> keyVauePairEvent;
-
+        public event EventHandler<bool> disConntectActionEvent;
         
 
         List<List<VDCItem>> VDCEisList = new List<List<VDCItem>>();
@@ -292,6 +292,7 @@ namespace MZ21_ADCTester
 
                         RBTestModeAuto.IsChecked = true;
                         TestImg.Source = new BitmapImage(new Uri("pack://application:,,,/Resources/smile.png"));
+                        disConntectActionEvent.Invoke(this, true);
                         BtnRefresh.IsEnabled = false;
 
                         MuxAutoConnect();
@@ -414,6 +415,7 @@ namespace MZ21_ADCTester
                     ListCount = -1;
                 }
                 TestImg.Source = new BitmapImage(new Uri("pack://application:,,,/Resources/angry.png"));
+                disConntectActionEvent.Invoke(this, false);
 
                 await Task.Delay(500);
 
