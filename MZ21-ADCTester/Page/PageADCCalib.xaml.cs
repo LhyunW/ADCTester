@@ -50,6 +50,10 @@ namespace MZ21_ADCTester
 
         public PageADCCalib()
         {
+            if (System.ComponentModel.DesignerProperties.GetIsInDesignMode(this))
+            {
+                return; // 디자인 타임에서는 빠져나간다
+            }
             InitializeComponent();
             CbWriteFile.IsChecked = Properties.Settings.Default.IsWriteFile;
 

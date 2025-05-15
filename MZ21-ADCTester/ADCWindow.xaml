@@ -1,12 +1,20 @@
-﻿<Window x:Class="MZ21_ADCTester.Window1"
+﻿<Window x:Class="MZ21_ADCTester.ADCWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:MZ21_ADCTester"
+        xmlns:page="clr-namespace:MZ21_ADCTester.Page"
         mc:Ignorable="d"
         Title="ADCTester_v0.1.1" Height="800" Width="1362">
     <Grid>
-        <local:PageADCCalib/>
+        <TabControl>
+            <TabItem Header="Basic" FontSize="50">
+                <local:PageADCCalib/>
+            </TabItem>
+            <TabItem Header="Phase" FontSize="50">
+                <page:PagePhase/>
+            </TabItem>
+        </TabControl>
     </Grid>
 </Window>

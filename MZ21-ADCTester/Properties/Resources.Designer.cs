@@ -103,9 +103,29 @@ namespace MZ21_ADCTester.Properties {
         /// <summary>
         ///   System.Drawing.Bitmap 형식의 지역화된 리소스를 찾습니다.
         /// </summary>
+        internal static System.Drawing.Bitmap LeftKnob {
+            get {
+                object obj = ResourceManager.GetObject("LeftKnob", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   System.Drawing.Bitmap 형식의 지역화된 리소스를 찾습니다.
+        /// </summary>
         internal static System.Drawing.Bitmap RedBulb {
             get {
                 object obj = ResourceManager.GetObject("RedBulb", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   System.Drawing.Bitmap 형식의 지역화된 리소스를 찾습니다.
+        /// </summary>
+        internal static System.Drawing.Bitmap RightKnob {
+            get {
+                object obj = ResourceManager.GetObject("RightKnob", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }

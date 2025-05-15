@@ -17,9 +17,9 @@ namespace MZ21_ADCTester
     /// <summary>
     /// Window1.xaml에 대한 상호 작용 논리
     /// </summary>
-    public partial class Window1 : Window
+    public partial class ADCWindow : Window
     {
-        public Window1()
+        public ADCWindow()
         {
             InitializeComponent();
         }

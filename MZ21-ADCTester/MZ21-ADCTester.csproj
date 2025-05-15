@@ -14,6 +14,7 @@
     <WarningLevel>4</WarningLevel>
     <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
     <Deterministic>true</Deterministic>
+    <EnableWpfDesigner>false</EnableWpfDesigner>
     <TargetFrameworkProfile />
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
@@ -98,6 +99,9 @@
     <Compile Include="EIS\SampleData.cs" />
     <Compile Include="EIS\SignalInfo.cs" />
     <Compile Include="EIS\SignalInfo2.cs" />
+    <Compile Include="Page\PagePhase.xaml.cs">
+      <DependentUpon>PagePhase.xaml</DependentUpon>
+    </Compile>
     <Compile Include="ViewModel\MoveAvgValueResult.cs" />
     <Compile Include="ADCWindow.xaml.cs">
       <DependentUpon>ADCWindow.xaml</DependentUpon>
@@ -210,6 +214,10 @@
       <DependentUpon>TestImpedanceWindow.xaml</DependentUpon>
     </Compile>
     <Page Include="ADCWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Page\PagePhase.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
@@ -409,6 +417,12 @@
   </ItemGroup>
   <ItemGroup>
     <Resource Include="Resources\smile.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\LeftKnob.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\RightKnob.png" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
