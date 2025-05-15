@@ -1,4 +1,5 @@
-﻿using System;
+﻿using DevExpress.XtraPrinting.Export;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -19,9 +20,15 @@ namespace MZ21_ADCTester
     /// </summary>
     public partial class ADCWindow : Window
     {
+        public event EventHandler<List<KeyValuePair<string, string>>> keyVauePairEvent;
         public ADCWindow()
         {
             InitializeComponent();
+
+            PageADCClib.keyVauePairEvent += (s, data) =>
+            {
+                PagePhase.KeyPairEvetnFunc(data);
+            };
         }
     }
 }

@@ -5,7 +5,7 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:MZ21_ADCTester.Page"
              mc:Ignorable="d" 
-             d:DesignHeight="800" d:DesignWidth="1200" Background="White">
+             d:DesignHeight="800" d:DesignWidth="1200" Background="White" Loaded="UserControl_Loaded" >
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="80"/>
@@ -30,7 +30,7 @@
                 <Label Content="Judgment" HorizontalContentAlignment="Center" VerticalContentAlignment="Top" FontSize="20"/>
             </Border>
             <Border Grid.Column="0" Grid.Row="1" BorderBrush="Gray" BorderThickness="1" Padding="10">
-                <TextBox x:Name="TbJudgment" Text="Pass" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="120" Foreground="Blue"/>
+                <TextBlock x:Name="TbJudgment" Text="Pass" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="120" Foreground="Blue"/>
             </Border>
 
             <Border Grid.Column="1" Grid.RowSpan="2" BorderThickness="1" BorderBrush="Black">
@@ -42,7 +42,7 @@
             </Border>
             
             <Border Grid.Column="2" Grid.Row="1" BorderBrush="Gray" BorderThickness="1" Padding="10">
-                <TextBox x:Name="TbPhaseValue"/>
+                <TextBox x:Name="TbPhaseValue" FontSize="15" ScrollViewer.CanContentScroll="True" ScrollViewer.VerticalScrollBarVisibility="Auto"/>
             </Border>
         </Grid>
         

@@ -92,6 +92,7 @@
     </ApplicationDefinition>
     <Compile Include="CalCul\CalCulRate.cs" />
     <Compile Include="Common\CalibResult.cs" />
+    <Compile Include="Common\KiwoomCommon.cs" />
     <Compile Include="EIS\Common.cs" />
     <Compile Include="Common\DataParser.cs" />
     <Compile Include="Common\Util.cs" />
