@@ -72,8 +72,8 @@ namespace MZ21_ADCTester
 
             BtnRange[0] = BtnRange4A;
             BtnRange[1] = BtnRange2A;
-            BtnRange[2] = BtnRange02A;
-            BtnRange[3] = BtnRange04A;
+            BtnRange[2] = BtnRange04A;
+            BtnRange[3] = BtnRange02A;
 
             
 

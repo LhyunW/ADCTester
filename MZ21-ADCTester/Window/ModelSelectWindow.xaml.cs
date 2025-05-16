@@ -41,8 +41,8 @@ namespace MZ21_ADCTester
         {
             KiwoomCommon.SelectModelName = "MCZ";
             KiwoomCommon.SelectModelIndex = 1;
-            KiwoomCommon.RangeMin = 0;
-            KiwoomCommon.RangeMax = 0;
+            KiwoomCommon.RangeMin = -0.1 ;
+            KiwoomCommon.RangeMax = 0.1;
 
             this.Close();
         }

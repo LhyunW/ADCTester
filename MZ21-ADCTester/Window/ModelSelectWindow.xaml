@@ -8,9 +8,9 @@
         Title="ModelSelect" Height="200" Width="350">
     <Grid>
         <StackPanel>
-            <Button x:Name="BtnMFZ" Content="MFZ" Margin="0,10,0,0" Width="200" Click="BtnMFZ_Click"/>
-            <Button x:Name="BtnMCZ" Content="MCZ" Margin="0,10,0,0" Width="200" Click="BtnMCZ_Click"/>
-            <Button x:Name="BtnMUZ" Content="MUZ" Margin="0,10,0,0" Width="200" Click="BtnMUZ_Click"/>
+            <Button x:Name="BtnMFZ" Content="MFZ" Margin="0,10,0,0" Width="200" Height="40" Click="BtnMFZ_Click"/>
+            <Button x:Name="BtnMCZ" Content="MCZ" Margin="0,10,0,0" Width="200" Height="40" Click="BtnMCZ_Click"/>
+            <Button x:Name="BtnMUZ" Content="MUZ" Margin="0,10,0,0" Width="200" Height="40" Click="BtnMUZ_Click"/>
         </StackPanel>
     </Grid>
 </Window>

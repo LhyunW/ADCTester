@@ -8,7 +8,7 @@
              d:DesignHeight="800" d:DesignWidth="1200" Background="White" IsVisibleChanged="UserControl_IsVisibleChanged" >
     <Grid>
         <Grid.RowDefinitions>
-            <RowDefinition Height="80"/>
+            <RowDefinition Height="auto"/>
             <RowDefinition Height="*"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
@@ -33,10 +33,10 @@
                 <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="*"/>
-                        <RowDefinition Height="20"/>
+                        <RowDefinition Height="50"/>
                     </Grid.RowDefinitions>
-                    <TextBlock x:Name="TbJudgment" Grid.Row="0" Text="Pass" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="120" Foreground="Blue"/>
-                    <TextBlock x:Name="TbRangeLv" Grid.Row="1" Text="Lv 5" HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="20" Foreground="Red"/>
+                    <TextBlock x:Name="TbJudgment" Grid.Row="0" Text="High" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="120" Foreground="Blue"/>
+                    <TextBlock x:Name="TbRangeLv" Grid.Row="1" Text="Lv 5" HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="40" Foreground="Red"/>
                 </Grid>
                 
             </Border>
@@ -54,6 +54,6 @@
             </Border>
         </Grid>
 
-        <Image x:Name="TestImg" Grid.Row="2" Source="pack://application:,,,/Resources/LeftKnob.png"  VerticalAlignment="Center"  Margin="0,50,0,0"/>
+        <Image x:Name="TestImg" Grid.Row="2"   VerticalAlignment="Center"  Margin="0,50,0,0"/>
     </Grid>
 </UserControl>
