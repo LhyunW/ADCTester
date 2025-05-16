@@ -1,4 +1,5 @@
 ﻿using DevExpress.XtraPrinting.Export;
+using MZ21_ADCTester.Common;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -23,6 +24,15 @@ namespace MZ21_ADCTester
     {
         public ADCWindow()
         {
+            new ModelSelectWindow().ShowDialog();
+
+            if (KiwoomCommon.SelectModelIndex == -1)
+                this.Close();
+
+            else if (KiwoomCommon.SelectModelIndex == 0) KiwoomCommon.SelectModelIndex = 0;
+            else if (KiwoomCommon.SelectModelIndex == 1) KiwoomCommon.SelectModelIndex = 1;
+            else if (KiwoomCommon.SelectModelIndex == 2) KiwoomCommon.SelectModelIndex = 2;
+
             InitializeComponent();
 
             PageADCClib.keyVauePairEvent += (s, data) =>

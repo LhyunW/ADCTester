@@ -1,0 +1,16 @@
+﻿<Window x:Class="MZ21_ADCTester.ModelSelectWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:MZ21_ADCTester"
+        mc:Ignorable="d"
+        Title="ModelSelect" Height="200" Width="350">
+    <Grid>
+        <StackPanel>
+            <Button x:Name="BtnMFZ" Content="MFZ" Margin="0,10,0,0" Width="200" Click="BtnMFZ_Click"/>
+            <Button x:Name="BtnMCZ" Content="MCZ" Margin="0,10,0,0" Width="200" Click="BtnMCZ_Click"/>
+            <Button x:Name="BtnMUZ" Content="MUZ" Margin="0,10,0,0" Width="200" Click="BtnMUZ_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>

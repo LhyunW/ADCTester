@@ -13,7 +13,7 @@
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <Label Grid.Row="0" Content="Result" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" FontSize="50"/>
+        <Label x:Name="LbTitle" Grid.Row="0" Content="Result" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" FontSize="50"/>
 
         <Grid Grid.Row="1">
             <Grid.ColumnDefinitions>
@@ -53,7 +53,7 @@
                 <TextBox x:Name="TbPhaseValue" FontSize="25" ScrollViewer.CanContentScroll="True" ScrollViewer.VerticalScrollBarVisibility="Auto" IsReadOnly="True"/>
             </Border>
         </Grid>
-        
-        <Image x:Name="TestImg" Grid.Row="2" VerticalAlignment="Center"  Margin="0,50,0,0"/>
+
+        <Image x:Name="TestImg" Grid.Row="2" Source="pack://application:,,,/Resources/LeftKnob.png"  VerticalAlignment="Center"  Margin="0,50,0,0"/>
     </Grid>
 </UserControl>

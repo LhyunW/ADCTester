@@ -107,6 +107,9 @@
     <Compile Include="ADCWindow.xaml.cs">
       <DependentUpon>ADCWindow.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Window\ModelSelectWindow.xaml.cs">
+      <DependentUpon>ModelSelectWindow.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Window\MuxConnectWindow.xaml.cs">
       <DependentUpon>MuxConnectWindow.xaml</DependentUpon>
     </Compile>
@@ -219,6 +222,10 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="Page\PagePhase.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Window\ModelSelectWindow.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

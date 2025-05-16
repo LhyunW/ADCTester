@@ -49,7 +49,7 @@ namespace MZ21_ADCTester
         bool _isPossibleRefresh;
         bool _isChkErrStarted;
 
-        Button[] RangeBtn = new Button[4];
+        Button[] BtnRange = new Button[4];
 
         public PageADCCalib()
         {
@@ -57,6 +57,7 @@ namespace MZ21_ADCTester
             {
                 return; // 디자인 타임에서는 빠져나간다
             }
+
             InitializeComponent();
             CbWriteFile.IsChecked = Properties.Settings.Default.IsWriteFile;
 
@@ -69,14 +70,15 @@ namespace MZ21_ADCTester
             MuxIpAddress = "169.254.17.2";
             MuxPortNo = 54321;
 
-            RangeBtn[0] = BtnRange4A;
-            RangeBtn[1] = BtnRange2A;
-            RangeBtn[2] = BtnRange02A;
-            RangeBtn[3] = BtnRange04A;
+            BtnRange[0] = BtnRange4A;
+            BtnRange[1] = BtnRange2A;
+            BtnRange[2] = BtnRange02A;
+            BtnRange[3] = BtnRange04A;
+
+            
 
             InitConnect();
         }
-
 
         private void InitConnect()
         {
@@ -294,6 +296,8 @@ namespace MZ21_ADCTester
                         TestImg.Source = new BitmapImage(new Uri("pack://application:,,,/Resources/smile.png"));
                         disConntectActionEvent.Invoke(this, true);
                         BtnRefresh.IsEnabled = false;
+
+                        ModelRangeSet();
 
                         MuxAutoConnect();
                         await Task.Delay(500);
@@ -1320,25 +1324,25 @@ namespace MZ21_ADCTester
             }
         }
 
-        private void BtnSettingRange_Click(object sender, RoutedEventArgs e)
+        private void CbSettingRange_Click(object sender, RoutedEventArgs e)
         {
             if (KiwoomCommon.MxzComm == null || !KiwoomCommon.MxzComm.IsConnected)
             {
                 return;
             }
 
-            Button btn = sender as Button;
+            CheckBox Cb = sender as CheckBox;
 
-            for (int i = 0; i < RangeBtn.Length; i++)
+            for (int i = 0; i < BtnRange.Length; i++)
             {
-                if (RangeBtn[i].Name == btn.Name) RangeBtn[i].Background = Brushes.LightGray;
-                else RangeBtn[i].Background = Brushes.Transparent;
+                if (BtnRange[i].Name == Cb.Name) BtnRange[i].Background = Brushes.LightGray;
+                else BtnRange[i].Background = Brushes.Transparent;
             }
 
-            var Btn = (Button)sender;
-            var rangeNum = (byte)(Btn.Name == "BtnRange4A" ? 1
-                                : Btn.Name == "BtnRange2A" ? 2
-                                : Btn.Name == "BtnRange04A" ? 3 : 4);
+            //var Cb = (CheckBox)sender;
+            var rangeNum = (byte)(Cb.Name == "CbRange4A" ? 1
+                                : Cb.Name == "CbRange2A" ? 2
+                                : Cb.Name == "CbRange04A" ? 3 : 4);
 
             var rangeCond = new st_range_cond(0);
             rangeCond.Range = rangeNum;
@@ -1384,6 +1388,62 @@ namespace MZ21_ADCTester
                     KiwoomCommon.MuxStream.Write(data, 0, data.Length);
                 }
             }
+        }
+
+        private void BtnSettingRange_Click(object sender, RoutedEventArgs e)
+        {
+            if (KiwoomCommon.MxzComm == null || !KiwoomCommon.MxzComm.IsConnected)
+            {
+                return;
+            }
+
+            Button Btn = sender as Button;
+
+            for (int i = 0; i < BtnRange.Length; i++)
+            {
+                if (BtnRange[i].Name == Btn.Name) BtnRange[i].Background = Brushes.LightGray;
+                else BtnRange[i].Background = Brushes.Transparent;
+            }
+
+            var rangeNum = (byte)(Btn.Name == "BtnRange4A" ? 1
+                                : Btn.Name == "BtnRange2A" ? 2
+                                : Btn.Name == "BtnRange04A" ? 3 : 4);
+
+            var rangeCond = new st_range_cond(0);
+            rangeCond.Range = rangeNum;
+            KiwoomCommon.MxzComm.WriteData(rangeCond);
+        }
+
+        private void ModelRangeSet()
+        {
+            int RangeSet = -1;
+
+            if (KiwoomCommon.SelectModelName == "MFZ")
+            {
+                RangeSet = 1;
+            }
+            else if (KiwoomCommon.SelectModelName == "MCZ" || KiwoomCommon.SelectModelName == "MUZ")
+            {
+                RangeSet = 3;
+            }
+            else RangeSet = 0;
+
+            if (KiwoomCommon.MxzComm == null || !KiwoomCommon.MxzComm.IsConnected)
+            {
+                return;
+            }
+
+            for (int i = 0; i < BtnRange.Length; i++)
+            {
+                if (RangeSet == i) BtnRange[i].Background = Brushes.LightGray;
+                else BtnRange[i].Background = Brushes.Transparent;
+            }
+
+            var rangeNum = (byte)(RangeSet + 1);
+
+            var rangeCond = new st_range_cond(0);
+            rangeCond.Range = rangeNum;
+            KiwoomCommon.MxzComm.WriteData(rangeCond);
         }
     }
 }

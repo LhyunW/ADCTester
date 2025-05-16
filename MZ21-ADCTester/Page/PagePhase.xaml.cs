@@ -26,10 +26,12 @@ namespace MZ21_ADCTester.Page
     {
         bool _bKeyCheck;
         string _bKeyValue;
-        int _phaseValue;
+        double _phaseValue;
         public PagePhase()
         {
             InitializeComponent();
+            LbTitle.Content = string.Format("Result ({0})",KiwoomCommon.SelectModelName);
+
             _bKeyCheck = false;
             _bKeyValue = string.Empty;
             _phaseValue = 0;
@@ -49,8 +51,8 @@ namespace MZ21_ADCTester.Page
             if (_bKeyValue != data[36].Value)
             {
                 _bKeyValue = data[36].Value;
-                
 
+                RangeCalFunc(_bKeyValue);
                 TbPhaseValue.AppendText(_bKeyValue + "\n");
                 TbPhaseValue.ScrollToEnd();
             }
@@ -58,10 +60,10 @@ namespace MZ21_ADCTester.Page
 
         private void RangeCalFunc(string val)
         {
-            int rangeMin = KiwoomCommon.RangeMin;
-            int rangeMax = KiwoomCommon.RangeMax;
+            double rangeMin = KiwoomCommon.RangeMin;
+            double rangeMax = KiwoomCommon.RangeMax;
 
-            _phaseValue = int.Parse(val);
+            _phaseValue = double.Parse(val.Substring(0, val.Length-1));
 
             if (rangeMin < _phaseValue && _phaseValue < rangeMax)
             {
@@ -76,26 +78,26 @@ namespace MZ21_ADCTester.Page
                 TbJudgment.Text = "Low";
                 TbJudgment.Foreground = new SolidColorBrush(Colors.Green);
 
-                if (Math.Abs(_phaseValue) - Math.Abs(rangeMin) < 10) TbPhaseValue.Text = "Lv1";
-                else if (Math.Abs(_phaseValue) - Math.Abs(rangeMin) < 20) TbPhaseValue.Text = "Lv2";
-                else if (Math.Abs(_phaseValue) - Math.Abs(rangeMin) < 30) TbPhaseValue.Text = "Lv3";
-                else if (Math.Abs(_phaseValue) - Math.Abs(rangeMin) < 40) TbPhaseValue.Text = "Lv4";
-                else if (Math.Abs(_phaseValue) - Math.Abs(rangeMin) < 50) TbPhaseValue.Text = "Lv5";
+                if (Math.Abs(_phaseValue) - Math.Abs(rangeMin) < 10) TbRangeLv.Text = "Lv1";
+                else if (Math.Abs(_phaseValue) - Math.Abs(rangeMin) < 20) TbRangeLv.Text = "Lv2";
+                else if (Math.Abs(_phaseValue) - Math.Abs(rangeMin) < 30) TbRangeLv.Text = "Lv3";
+                else if (Math.Abs(_phaseValue) - Math.Abs(rangeMin) < 40) TbRangeLv.Text = "Lv4";
+                else if (Math.Abs(_phaseValue) - Math.Abs(rangeMin) < 50) TbRangeLv.Text = "Lv5";
 
-                TestImg.Source = new BitmapImage(new Uri("Pack://application:,,,/Resources/RightKnob.png.png"));
+                TestImg.Source = new BitmapImage(new Uri("Pack://application:,,,/Resources/RightKnob.png"));
             }
             else if (_phaseValue > rangeMax)
             {
                 TbJudgment.Text = "High";
                 TbJudgment.Foreground = new SolidColorBrush(Colors.Red);
 
-                if (Math.Abs(_phaseValue) - Math.Abs(rangeMax) < 10) TbPhaseValue.Text = "Lv1";
-                else if (Math.Abs(_phaseValue) - Math.Abs(rangeMax) < 20) TbPhaseValue.Text = "Lv2";
-                else if (Math.Abs(_phaseValue) - Math.Abs(rangeMax) < 30) TbPhaseValue.Text = "Lv3";
-                else if (Math.Abs(_phaseValue) - Math.Abs(rangeMax) < 40) TbPhaseValue.Text = "Lv4";
-                else if (Math.Abs(_phaseValue) - Math.Abs(rangeMax) < 50) TbPhaseValue.Text = "Lv5";
+                if (Math.Abs(_phaseValue) - Math.Abs(rangeMax) < 10) TbRangeLv.Text = "Lv1";
+                else if (Math.Abs(_phaseValue) - Math.Abs(rangeMax) < 20) TbRangeLv.Text = "Lv2";
+                else if (Math.Abs(_phaseValue) - Math.Abs(rangeMax) < 30) TbRangeLv.Text = "Lv3";
+                else if (Math.Abs(_phaseValue) - Math.Abs(rangeMax) < 40) TbRangeLv.Text = "Lv4";
+                else if (Math.Abs(_phaseValue) - Math.Abs(rangeMax) < 50) TbRangeLv.Text = "Lv5";
 
-                TestImg.Source = new BitmapImage(new Uri("Pack://application:,,,/Resources/LeftKnob.png.png"));
+                TestImg.Source = new BitmapImage(new Uri("Pack://application:,,,/Resources/LeftKnob.png"));
             }
         }
 
@@ -151,8 +153,8 @@ namespace MZ21_ADCTester.Page
             {
                 MuxAutoConnect();
                 TbPhaseValue.Clear();
-                TbJudgment.Clear();
-                TbRangeLv.Clear();
+                TbJudgment.Text = string.Empty;
+                TbRangeLv.Text = string.Empty;
                 _bKeyCheck = true;
             }
             else
