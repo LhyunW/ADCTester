@@ -30,7 +30,15 @@
                 <Label Content="Judgment" HorizontalContentAlignment="Center" VerticalContentAlignment="Top" FontSize="20"/>
             </Border>
             <Border Grid.Column="0" Grid.Row="1" BorderBrush="Gray" BorderThickness="1" Padding="10">
-                <TextBlock x:Name="TbJudgment" Text="Pass" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="120" Foreground="Blue"/>
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="20"/>
+                    </Grid.RowDefinitions>
+                    <TextBlock x:Name="TbJudgment" Grid.Row="0" Text="Pass" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="120" Foreground="Blue"/>
+                    <TextBlock x:Name="TbRangeLv" Grid.Row="1" Text="Lv 5" HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="20" Foreground="Red"/>
+                </Grid>
+                
             </Border>
 
             <Border Grid.Column="1" Grid.RowSpan="2" BorderThickness="1" BorderBrush="Black">
@@ -46,6 +54,6 @@
             </Border>
         </Grid>
         
-        <Image x:Name="TestImg" Grid.Row="2" Source="pack://application:,,,/Resources/LeftKnob.png"  VerticalAlignment="Center"  Margin="0,50,0,0"/>
+        <Image x:Name="TestImg" Grid.Row="2" VerticalAlignment="Center"  Margin="0,50,0,0"/>
     </Grid>
 </UserControl>

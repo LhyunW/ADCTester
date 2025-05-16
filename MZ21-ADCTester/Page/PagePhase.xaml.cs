@@ -24,30 +24,78 @@ namespace MZ21_ADCTester.Page
     /// </summary>
     public partial class PagePhase : UserControl
     {
-        MxZCom _mxzComm;
-        bool bKeyCheck;
-        string bKeyValue;
+        bool _bKeyCheck;
+        string _bKeyValue;
+        int _phaseValue;
         public PagePhase()
         {
             InitializeComponent();
-            bKeyCheck = false;
-            bKeyValue = string.Empty;
+            _bKeyCheck = false;
+            _bKeyValue = string.Empty;
+            _phaseValue = 0;
 
         }
 
         public void KeyPairEvetnFunc(List<KeyValuePair<string, string>> data)
         {
-            if (!bKeyCheck)
+            _phaseValue = 0;
+
+            if (!_bKeyCheck)
                 return;
 
-            if (bKeyValue == "")
-                bKeyValue = data[36].Value;
+            if (_bKeyValue == "")
+                _bKeyValue = data[36].Value; //Impedance에 Phase 값 가져옴.
 
-            if (bKeyValue != data[36].Value)
+            if (_bKeyValue != data[36].Value)
             {
-                bKeyValue = data[36].Value;
-                TbPhaseValue.AppendText(bKeyValue + "\n");
+                _bKeyValue = data[36].Value;
+                
+
+                TbPhaseValue.AppendText(_bKeyValue + "\n");
                 TbPhaseValue.ScrollToEnd();
+            }
+        }
+
+        private void RangeCalFunc(string val)
+        {
+            int rangeMin = KiwoomCommon.RangeMin;
+            int rangeMax = KiwoomCommon.RangeMax;
+
+            _phaseValue = int.Parse(val);
+
+            if (rangeMin < _phaseValue && _phaseValue < rangeMax)
+            {
+                TbJudgment.Text = "Pass";
+                TbJudgment.Foreground = new SolidColorBrush(Colors.Blue);
+                TbRangeLv.Text = string.Empty;
+
+                TestImg.Source = null;
+            }
+            else if (_phaseValue < rangeMin)
+            {
+                TbJudgment.Text = "Low";
+                TbJudgment.Foreground = new SolidColorBrush(Colors.Green);
+
+                if (Math.Abs(_phaseValue) - Math.Abs(rangeMin) < 10) TbPhaseValue.Text = "Lv1";
+                else if (Math.Abs(_phaseValue) - Math.Abs(rangeMin) < 20) TbPhaseValue.Text = "Lv2";
+                else if (Math.Abs(_phaseValue) - Math.Abs(rangeMin) < 30) TbPhaseValue.Text = "Lv3";
+                else if (Math.Abs(_phaseValue) - Math.Abs(rangeMin) < 40) TbPhaseValue.Text = "Lv4";
+                else if (Math.Abs(_phaseValue) - Math.Abs(rangeMin) < 50) TbPhaseValue.Text = "Lv5";
+
+                TestImg.Source = new BitmapImage(new Uri("Pack://application:,,,/Resources/RightKnob.png.png"));
+            }
+            else if (_phaseValue > rangeMax)
+            {
+                TbJudgment.Text = "High";
+                TbJudgment.Foreground = new SolidColorBrush(Colors.Red);
+
+                if (Math.Abs(_phaseValue) - Math.Abs(rangeMax) < 10) TbPhaseValue.Text = "Lv1";
+                else if (Math.Abs(_phaseValue) - Math.Abs(rangeMax) < 20) TbPhaseValue.Text = "Lv2";
+                else if (Math.Abs(_phaseValue) - Math.Abs(rangeMax) < 30) TbPhaseValue.Text = "Lv3";
+                else if (Math.Abs(_phaseValue) - Math.Abs(rangeMax) < 40) TbPhaseValue.Text = "Lv4";
+                else if (Math.Abs(_phaseValue) - Math.Abs(rangeMax) < 50) TbPhaseValue.Text = "Lv5";
+
+                TestImg.Source = new BitmapImage(new Uri("Pack://application:,,,/Resources/LeftKnob.png.png"));
             }
         }
 
@@ -61,16 +109,16 @@ namespace MZ21_ADCTester.Page
         {
             try
             {
-                if (KiwoomCommon._mxzComm == null || !KiwoomCommon._mxzComm.IsConnected)
+                if (KiwoomCommon.MxzComm == null || !KiwoomCommon.MxzComm.IsConnected)
                     return;
 
-                else if (KiwoomCommon._muxClient == null)
+                else if (KiwoomCommon.MuxClient == null)
                 {
-                    KiwoomCommon._muxClient = new TcpClient("169.254.17.2", 54321);
-                    KiwoomCommon._muxStream = KiwoomCommon._muxClient.GetStream();
+                    KiwoomCommon.MuxClient = new TcpClient("169.254.17.2", 54321);
+                    KiwoomCommon.MuxStream = KiwoomCommon.MuxClient.GetStream();
                 }
 
-                if (KiwoomCommon._muxClient.Connected)
+                if (KiwoomCommon.MuxClient.Connected)
                 {
                     DataSend($"TEST 0.1\n");
                     Thread.Sleep(500);
@@ -86,12 +134,12 @@ namespace MZ21_ADCTester.Page
 
         private void DataSend(string Messagge)
         {
-            if (KiwoomCommon._muxClient != null && KiwoomCommon._muxClient.Connected)
+            if (KiwoomCommon.MuxClient != null && KiwoomCommon.MuxClient.Connected)
             {
                 if (!string.IsNullOrEmpty(Messagge))
                 {
                     byte[] data = Encoding.UTF8.GetBytes(Messagge);
-                    KiwoomCommon._muxStream.Write(data, 0, data.Length);
+                    KiwoomCommon.MuxStream.Write(data, 0, data.Length);
                 }
             }
         }
@@ -103,40 +151,15 @@ namespace MZ21_ADCTester.Page
             {
                 MuxAutoConnect();
                 TbPhaseValue.Clear();
-                bKeyCheck = true;
+                TbJudgment.Clear();
+                TbRangeLv.Clear();
+                _bKeyCheck = true;
             }
             else
             {
-                bKeyCheck = false;
+                _bKeyCheck = false;
             }
            
         }
-
-        //private void MuxAutoConnect()
-        //{
-        //    try
-        //    {
-        //        if (_mxzComm == null || !_mxzComm.IsConnected)
-        //            return;
-
-        //        else
-        //        {
-        //            _client = new TcpClient(MuxIpAddress, MuxPortNo);
-        //            _stream = _client.GetStream();
-        //        }
-
-        //        if (_client.Connected)
-        //        {
-        //            DataSend($"TEST 0.1\n");
-        //            Thread.Sleep(500);
-        //            DataSend("MUX 2" + "\n");
-        //        }
-
-        //    }
-        //    catch (Exception ex)
-        //    {
-        //        MessageBox.Show($"Mux Connected Exception: " + ex);
-        //    }
-        //}
     }
 }

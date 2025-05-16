@@ -10,9 +10,12 @@ namespace MZ21_ADCTester.Common
 {
     public static class KiwoomCommon
     {
-        public static MxZCom _mxzComm;
-        public static TcpClient _muxClient;
-        public static NetworkStream _muxStream;
+        public static MxZCom MxzComm;
+        public static TcpClient MuxClient;
+        public static NetworkStream MuxStream;
+
+        public static int RangeMin = -4;
+        public static int RangeMax = -2;
 
         static KiwoomCommon()
         {

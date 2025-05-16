@@ -197,10 +197,10 @@ namespace MZ21_ADCTester
                 return;
             }
 
-            if (KiwoomCommon._mxzComm == null || !KiwoomCommon._mxzComm.IsConnected)
+            if (KiwoomCommon.MxzComm == null || !KiwoomCommon.MxzComm.IsConnected)
             {
-                KiwoomCommon._mxzComm = new MxZCom();
-                if (KiwoomCommon._mxzComm.Connect(TBHostName.Text, port))
+                KiwoomCommon.MxzComm = new MxZCom();
+                if (KiwoomCommon.MxzComm.Connect(TBHostName.Text, port))
                 {
                     Properties.Settings.Default.TCPHostName = TBHostName.Text;
                     Properties.Settings.Default.TCPPort = port;
@@ -208,13 +208,13 @@ namespace MZ21_ADCTester
 
                     DisableConUI(true);
                     _isPossibleRefresh = true;
-                    KiwoomCommon._mxzComm.WriteData(st_rtc_t.Now);
+                    KiwoomCommon.MxzComm.WriteData(st_rtc_t.Now);
                 }
             }
             else
             {
                 DisableConUI(false);
-                KiwoomCommon._mxzComm.Disconnect();
+                KiwoomCommon.MxzComm.Disconnect();
             }
         }
 
@@ -277,10 +277,10 @@ namespace MZ21_ADCTester
 
                 const int retryDelay = 1000; // 1초 대기
 
-                while ((KiwoomCommon._mxzComm == null || !KiwoomCommon._mxzComm.IsConnected))
+                while ((KiwoomCommon.MxzComm == null || !KiwoomCommon.MxzComm.IsConnected))
                 {
-                    KiwoomCommon._mxzComm = new MxZCom();
-                    if (KiwoomCommon._mxzComm.Connect(IpAddress, PortNo))
+                    KiwoomCommon.MxzComm = new MxZCom();
+                    if (KiwoomCommon.MxzComm.Connect(IpAddress, PortNo))
                     {
                         Properties.Settings.Default.TCPHostName = IpAddress;
                         Properties.Settings.Default.TCPPort = PortNo;
@@ -288,7 +288,7 @@ namespace MZ21_ADCTester
 
                         DisableConUI(true);
                         _isPossibleRefresh = true;
-                        KiwoomCommon._mxzComm.WriteData(st_rtc_t.Now);
+                        KiwoomCommon.MxzComm.WriteData(st_rtc_t.Now);
 
                         RBTestModeAuto.IsChecked = true;
                         TestImg.Source = new BitmapImage(new Uri("pack://application:,,,/Resources/smile.png"));
@@ -345,10 +345,10 @@ namespace MZ21_ADCTester
 
         public void ReadData()
         {
-            if (KiwoomCommon._mxzComm != null && KiwoomCommon._mxzComm.IsConnected)
+            if (KiwoomCommon.MxzComm != null && KiwoomCommon.MxzComm.IsConnected)
             {
                 st_adc_raw_data adc_raw_data = new st_adc_raw_data(0);
-                if (KiwoomCommon._mxzComm.ReadData(ref adc_raw_data, 0))
+                if (KiwoomCommon.MxzComm.ReadData(ref adc_raw_data, 0))
                 {
                     var vdcItems = new List<VDCItem>();
                     for (int i = 0; i < adc_raw_data.SamplingCount; i++)
@@ -363,13 +363,13 @@ namespace MZ21_ADCTester
         }
         public async void ReadData2(bool byteFlag = false)
         {
-            if (KiwoomCommon._mxzComm != null && KiwoomCommon._mxzComm.IsConnected)
+            if (KiwoomCommon.MxzComm != null && KiwoomCommon.MxzComm.IsConnected)
             {
                 if (!byteFlag)
                 {
                     st_adc_raw_data adc_raw_data = new st_adc_raw_data(0);
 
-                    if (KiwoomCommon._mxzComm.ReadData(ref adc_raw_data, 0))
+                    if (KiwoomCommon.MxzComm.ReadData(ref adc_raw_data, 0))
                     {
                         var vdcItems = new List<VDCItem>();
                         for (int i = 0; i < adc_raw_data.SamplingCount; i++)
@@ -385,7 +385,7 @@ namespace MZ21_ADCTester
                 {
                     st_adc_raw_data2 adc_raw_data = new st_adc_raw_data2(0);
 
-                    if (KiwoomCommon._mxzComm.ReadData2(ref adc_raw_data, 0))
+                    if (KiwoomCommon.MxzComm.ReadData2(ref adc_raw_data, 0))
                     {
                         var vdcItems = new List<VDCItem>();
                         for (int i = 0; i < adc_raw_data.SamplingCount; i++)
@@ -547,7 +547,7 @@ namespace MZ21_ADCTester
         public void WriteDataFile2(List<VDCItem> vdcItems)
         {
             var targForderPath = string.Format("{0}Data\\", AppDomain.CurrentDomain.BaseDirectory);
-            var filePath = string.Format("{0}ADCData_[{1}]_{2}.csv", targForderPath, KiwoomCommon._mxzComm.HostName.Replace('.', '_'), DateTime.Now.ToString("yyyyMMddHHmmss"));
+            var filePath = string.Format("{0}ADCData_[{1}]_{2}.csv", targForderPath, KiwoomCommon.MxzComm.HostName.Replace('.', '_'), DateTime.Now.ToString("yyyyMMddHHmmss"));
 
             var di = new DirectoryInfo(targForderPath);
 
@@ -613,7 +613,7 @@ namespace MZ21_ADCTester
         public void WriteDataFile3(List<VDCItem> vdcItems)
         {
             var targForderPath = string.Format("{0}Data\\{1}\\", AppDomain.CurrentDomain.BaseDirectory, _chkErrDirName);
-            var filePath = string.Format("{0}ADCData_[{1}]_{2}.csv", targForderPath, KiwoomCommon._mxzComm.HostName.Replace('.', '_'), DateTime.Now.ToString("yyyyMMddHHmmss"));
+            var filePath = string.Format("{0}ADCData_[{1}]_{2}.csv", targForderPath, KiwoomCommon.MxzComm.HostName.Replace('.', '_'), DateTime.Now.ToString("yyyyMMddHHmmss"));
 
             var di = new DirectoryInfo(targForderPath);
             if (!di.Exists)
@@ -644,7 +644,7 @@ namespace MZ21_ADCTester
         public void WriteDataFile4(List<List<VDCItem>> vdcItems)
         {
             var targForderPath = string.Format("{0}Data\\EisTest\\", AppDomain.CurrentDomain.BaseDirectory);
-            var filePath = string.Format("{0}EISData_[{1}]_{2}.csv", targForderPath, KiwoomCommon._mxzComm.HostName.Replace('.', '_'), DateTime.Now.ToString("yyyyMMddHHmmss"));
+            var filePath = string.Format("{0}EISData_[{1}]_{2}.csv", targForderPath, KiwoomCommon.MxzComm.HostName.Replace('.', '_'), DateTime.Now.ToString("yyyyMMddHHmmss"));
 
             var di = new DirectoryInfo(targForderPath);
             if (!di.Exists)
@@ -725,7 +725,7 @@ namespace MZ21_ADCTester
         public void WriteDataFile5(List<VDCItem> vdcItems)  //Write File Check 시 저장 형시 변경 -> 팀장님 요청 25.01.03 lhw
         {
             var targForderPath = string.Format("{0}Data\\", AppDomain.CurrentDomain.BaseDirectory);
-            var filePath = string.Format("{0}ADCData_[{1}]_{2}.csv", targForderPath, KiwoomCommon._mxzComm.HostName.Replace('.', '_'), DateTime.Now.ToString("yyyyMMddHHmmss"));
+            var filePath = string.Format("{0}ADCData_[{1}]_{2}.csv", targForderPath, KiwoomCommon.MxzComm.HostName.Replace('.', '_'), DateTime.Now.ToString("yyyyMMddHHmmss"));
 
             var di = new DirectoryInfo(targForderPath);
 
@@ -1026,9 +1026,9 @@ namespace MZ21_ADCTester
         CalibrationFactorWindow _cbWindow;
         private void BtnCalibration_Click(object sender, RoutedEventArgs e)
         {
-            if (KiwoomCommon._mxzComm != null && KiwoomCommon._mxzComm.IsConnected)
+            if (KiwoomCommon.MxzComm != null && KiwoomCommon.MxzComm.IsConnected)
             {
-                _cbWindow = new CalibrationFactorWindow(KiwoomCommon._mxzComm);
+                _cbWindow = new CalibrationFactorWindow(KiwoomCommon.MxzComm);
                 _cbWindow.Show();
             }
         }
@@ -1036,9 +1036,9 @@ namespace MZ21_ADCTester
         ConfigurationWindow _cfgWindow;
         private void BtnConfiguration_Click(object sender, RoutedEventArgs e)
         {
-            if (KiwoomCommon._mxzComm != null && KiwoomCommon._mxzComm.IsConnected)
+            if (KiwoomCommon.MxzComm != null && KiwoomCommon.MxzComm.IsConnected)
             {
-                _cfgWindow = new ConfigurationWindow(KiwoomCommon._mxzComm);
+                _cfgWindow = new ConfigurationWindow(KiwoomCommon.MxzComm);
                 _cfgWindow.Show();
             }
         }
@@ -1153,7 +1153,7 @@ namespace MZ21_ADCTester
         double _adcFrequency;
         private void TbDDSFreq_LostFocus(object sender, RoutedEventArgs e)
         {
-            if (KiwoomCommon._mxzComm == null || !KiwoomCommon._mxzComm.IsConnected)
+            if (KiwoomCommon.MxzComm == null || !KiwoomCommon.MxzComm.IsConnected)
             {
                 return;
             }
@@ -1172,14 +1172,14 @@ namespace MZ21_ADCTester
             ddsCond.DDSMode = 2;
             ddsCond.DDSFrequency = (float)_ddsFrequency;
             ddsCond.DDSPhase = (float)_ddsPhase;
-            KiwoomCommon._mxzComm.WriteData(ddsCond);
+            KiwoomCommon.MxzComm.WriteData(ddsCond);
 
             TbDDSFreq.Text = _ddsFrequency.ToString("F4");
         }
 
         private void TbDDSPhase_LostFocus(object sender, RoutedEventArgs e)
         {
-            if (KiwoomCommon._mxzComm == null || !KiwoomCommon._mxzComm.IsConnected)
+            if (KiwoomCommon.MxzComm == null || !KiwoomCommon.MxzComm.IsConnected)
             {
                 return;
             }
@@ -1198,14 +1198,14 @@ namespace MZ21_ADCTester
             ddsCond.DDSMode = 2;
             ddsCond.DDSFrequency = (float)_ddsFrequency;
             ddsCond.DDSPhase = (float)_ddsPhase;
-            KiwoomCommon._mxzComm.WriteData(ddsCond);
+            KiwoomCommon.MxzComm.WriteData(ddsCond);
 
             TbDDSPhase.Text = _ddsPhase.ToString("F4");
         }
 
         private void TbADCFreq_LostFocus(object sender, RoutedEventArgs e)
         {
-            if (KiwoomCommon._mxzComm == null || !KiwoomCommon._mxzComm.IsConnected)
+            if (KiwoomCommon.MxzComm == null || !KiwoomCommon.MxzComm.IsConnected)
             {
                 return;
             }
@@ -1222,14 +1222,14 @@ namespace MZ21_ADCTester
 
             var adcCond = new st_adc_cond(0);
             adcCond.ADCFrequency = (float)_adcFrequency;
-            KiwoomCommon._mxzComm.WriteData(adcCond);
+            KiwoomCommon.MxzComm.WriteData(adcCond);
 
             TbADCFreq.Text = _adcFrequency.ToString("F4");
         }
 
         private void RBTestRange_Checked(object sender, RoutedEventArgs e)
         {
-            if (KiwoomCommon._mxzComm == null || !KiwoomCommon._mxzComm.IsConnected)
+            if (KiwoomCommon.MxzComm == null || !KiwoomCommon.MxzComm.IsConnected)
             {
                 return;
             }
@@ -1241,7 +1241,7 @@ namespace MZ21_ADCTester
 
             var rangeCond = new st_range_cond(0);
             rangeCond.Range = rangeNum;
-            KiwoomCommon._mxzComm.WriteData(rangeCond);
+            KiwoomCommon.MxzComm.WriteData(rangeCond);
         }
 
         private void BtnMux_Click(object sender, RoutedEventArgs e)
@@ -1281,12 +1281,12 @@ namespace MZ21_ADCTester
         {
             
             
-            if (KiwoomCommon._mxzComm == null || !KiwoomCommon._mxzComm.IsConnected)
+            if (KiwoomCommon.MxzComm == null || !KiwoomCommon.MxzComm.IsConnected)
             {
                 return;
             }
 
-            if (KiwoomCommon._mxzComm.IsConnected)
+            if (KiwoomCommon.MxzComm.IsConnected)
             {
                 var name = ((Button)sender).Name;
                 int range = name == "BtnSettingRange4A"  ? 1
@@ -1302,12 +1302,12 @@ namespace MZ21_ADCTester
         private void RBSettingRange_Checked(object sender, RoutedEventArgs e)
         {
 
-            if (KiwoomCommon._mxzComm == null || !KiwoomCommon._mxzComm .IsConnected)
+            if (KiwoomCommon.MxzComm == null || !KiwoomCommon.MxzComm .IsConnected)
             {
                 return;
             }
 
-            if (KiwoomCommon._mxzComm.IsConnected)
+            if (KiwoomCommon.MxzComm.IsConnected)
             {
                 var name = ((RadioButton)sender).Name;
                 int range = name == "RBSettingRange4A" ? 1
@@ -1322,7 +1322,7 @@ namespace MZ21_ADCTester
 
         private void BtnSettingRange_Click(object sender, RoutedEventArgs e)
         {
-            if (KiwoomCommon._mxzComm == null || !KiwoomCommon._mxzComm.IsConnected)
+            if (KiwoomCommon.MxzComm == null || !KiwoomCommon.MxzComm.IsConnected)
             {
                 return;
             }
@@ -1342,7 +1342,7 @@ namespace MZ21_ADCTester
 
             var rangeCond = new st_range_cond(0);
             rangeCond.Range = rangeNum;
-            KiwoomCommon._mxzComm.WriteData(rangeCond);
+            KiwoomCommon.MxzComm.WriteData(rangeCond);
 
         }
 
@@ -1351,16 +1351,16 @@ namespace MZ21_ADCTester
         {
             try
             {
-                if (KiwoomCommon._mxzComm == null || !KiwoomCommon._mxzComm.IsConnected)
+                if (KiwoomCommon.MxzComm == null || !KiwoomCommon.MxzComm.IsConnected)
                     return;
 
-                else if(KiwoomCommon._muxClient == null || !KiwoomCommon._muxClient.Connected)
+                else if(KiwoomCommon.MuxClient == null || !KiwoomCommon.MuxClient.Connected)
                 {
-                    KiwoomCommon._muxClient = new TcpClient(MuxIpAddress, MuxPortNo);
-                    KiwoomCommon._muxStream = KiwoomCommon._muxClient.GetStream();
+                    KiwoomCommon.MuxClient = new TcpClient(MuxIpAddress, MuxPortNo);
+                    KiwoomCommon.MuxStream = KiwoomCommon.MuxClient.GetStream();
                 }
 
-                if(KiwoomCommon._muxClient.Connected)
+                if(KiwoomCommon.MuxClient.Connected)
                 {
                     DataSend($"TEST 10\n");
                     Thread.Sleep(500);
@@ -1376,12 +1376,12 @@ namespace MZ21_ADCTester
 
         private void DataSend(string Messagge)
         {
-            if (KiwoomCommon._muxClient != null && KiwoomCommon._muxClient.Connected)
+            if (KiwoomCommon.MuxClient != null && KiwoomCommon.MuxClient.Connected)
             {
                 if (!string.IsNullOrEmpty(Messagge))
                 {
                     byte[] data = Encoding.UTF8.GetBytes(Messagge);
-                    KiwoomCommon._muxStream.Write(data, 0, data.Length);
+                    KiwoomCommon.MuxStream.Write(data, 0, data.Length);
                 }
             }
         }
