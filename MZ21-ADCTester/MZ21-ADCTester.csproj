@@ -100,6 +100,9 @@
     <Compile Include="EIS\SampleData.cs" />
     <Compile Include="EIS\SignalInfo.cs" />
     <Compile Include="EIS\SignalInfo2.cs" />
+    <Compile Include="Page\PageKiwoomCalibration.xaml.cs">
+      <DependentUpon>PageKiwoomCalibration.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Page\PagePhase.xaml.cs">
       <DependentUpon>PagePhase.xaml</DependentUpon>
     </Compile>
@@ -218,6 +221,10 @@
       <DependentUpon>TestImpedanceWindow.xaml</DependentUpon>
     </Compile>
     <Page Include="ADCWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Page\PageKiwoomCalibration.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
