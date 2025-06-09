@@ -47,6 +47,11 @@ namespace MZ21_ADCTester
 
             PageADCClib.disConntectActionEvent += (s, flag) =>
             {
+                PageKiwoomCalibration.DisConnectActionFunc(flag);
+            };
+
+            PageADCClib.disConntectActionEvent += (s, flag) =>
+            {
                 ConnectEventFunc(flag);
             };
         }
@@ -56,11 +61,13 @@ namespace MZ21_ADCTester
             if (Flag == true)
             {
                 TbPhase.IsEnabled = true;
+                TbCAL.IsEnabled = true;
             }
             else
             {
                 TbControl.SelectedIndex = 0;
                 TbPhase.IsEnabled = false;
+                TbCAL.IsEnabled = false;
             }
                 
         }
