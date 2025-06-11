@@ -20,11 +20,11 @@
                 <local:PageADCCalib x:Name="PageADCClib"/>
             </TabItem>
 
-            <TabItem x:Name="TbPhase" Header="Phase" FontSize="30" IsEnabled="False" Width="150">
+            <TabItem x:Name="TbPhase" Header="Phase" FontSize="30" IsEnabled="True" Width="150">
                 <page:PagePhase x:Name="PagePhase"/>
             </TabItem>
 
-            <TabItem x:Name="TbCAL" Header="CAL" FontSize="30" IsEnabled="False" Width="150">
+            <TabItem x:Name="TbCAL" Header="CAL" FontSize="30" IsEnabled="True" Width="150">
                 <page:PageKiwoomCalibration x:Name="PageKiwoomCalibration"/>
             </TabItem>
 

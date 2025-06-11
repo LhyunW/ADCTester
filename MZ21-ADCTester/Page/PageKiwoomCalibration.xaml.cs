@@ -1340,19 +1340,19 @@ namespace MZ21_ADCTester.Page
 
             else if (KiwoomCommon.SelectModelName.Equals("MUZ"))
             {
-                BtnRange004A.Visibility = Visibility.Visible;
-                BtnRange002A.Visibility = Visibility.Visible;
+                BtnRange04A.Visibility = Visibility.Visible;
+                BtnRange02A.Visibility = Visibility.Visible;
 
                 CalibrationValPath = AppDomain.CurrentDomain.BaseDirectory + "MUZ_Calibration.txt";
 
-                Grid.SetColumn(BtnRange004A, 1);
+                Grid.SetColumn(BtnRange04A, 1);
 
                 ChkbRange40mA.IsChecked = Convert.ToBoolean(GetValue(CalibrationValPath, "400mA", "Check", "True"));
                 TbRefResist40mA.Text = GetValue(CalibrationValPath, "400mA", "TestR", "0");
                 TbInputL40mA.Text = GetValue(CalibrationValPath, "400mA", "INputL", "0");
 
-                Grid.SetColumn(BtnRange002A, 2);
-                BtnRange002A.Margin = new Thickness(10, 0, 0, 0);
+                Grid.SetColumn(BtnRange02A, 2);
+                BtnRange02A.Margin = new Thickness(10, 0, 0, 0);
 
                 ChkbRange20mA.IsChecked = Convert.ToBoolean(GetValue(CalibrationValPath, "200mA", "Check", "False"));
                 TbRefResist20mA.Text = GetValue(CalibrationValPath, "200mA", "TestR", "0");

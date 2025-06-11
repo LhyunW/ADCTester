@@ -75,9 +75,8 @@ namespace MZ21_ADCTester
             BtnRange[2] = BtnRange04A;
             BtnRange[3] = BtnRange02A;
 
-            
-
             InitConnect();
+            RagneVisible();
         }
 
         private void InitConnect()
@@ -1444,6 +1443,59 @@ namespace MZ21_ADCTester
             var rangeCond = new st_range_cond(0);
             rangeCond.Range = rangeNum;
             KiwoomCommon.MxzComm.WriteData(rangeCond);
+        }
+
+        private void RagneVisible()
+        {
+            if (KiwoomCommon.SelectModelName.Equals("MFZ"))
+            {
+                BtnRange4A.Visibility = Visibility.Visible;
+                BtnRange2A.Visibility = Visibility.Visible;
+                BtnRange04A.Visibility = Visibility.Visible;
+                BtnRange02A.Visibility = Visibility.Visible;
+
+                Grid.SetColumn(BtnRange4A, 0);
+
+                Grid.SetColumn(BtnRange2A, 1);
+                BtnRange2A.Margin = new Thickness(10, 0, 0, 0);
+
+                Grid.SetColumn(BtnRange04A, 2);
+                BtnRange04A.Margin = new Thickness(10, 0, 0, 0);
+
+                Grid.SetColumn(BtnRange02A, 3);
+                BtnRange02A.Margin = new Thickness(10, 0, 0, 0);
+            }
+
+
+            else if (KiwoomCommon.SelectModelName.Equals("MCZ"))
+            {
+                BtnRange04A.Visibility = Visibility.Visible;
+                BtnRange02A.Visibility = Visibility.Visible;
+                BtnRange004A.Visibility = Visibility.Visible;
+                BtnRange002A.Visibility = Visibility.Visible;
+
+                Grid.SetColumn(BtnRange04A, 0);
+
+                Grid.SetColumn(BtnRange02A, 1);
+                BtnRange02A.Margin = new Thickness(10, 0, 0, 0);
+
+                Grid.SetColumn(BtnRange004A, 2);
+                BtnRange004A.Margin = new Thickness(10, 0, 0, 0);
+
+                Grid.SetColumn(BtnRange002A, 3);
+                BtnRange002A.Margin = new Thickness(10, 0, 0, 0);
+            }
+
+            else if (KiwoomCommon.SelectModelName.Equals("MUZ"))
+            {
+                BtnRange04A.Visibility = Visibility.Visible;
+                BtnRange02A.Visibility = Visibility.Visible;
+
+                Grid.SetColumn(BtnRange04A, 1);
+
+                Grid.SetColumn(BtnRange02A, 2);
+                BtnRange02A.Margin = new Thickness(10, 0, 0, 0);
+            }
         }
     }
 }
