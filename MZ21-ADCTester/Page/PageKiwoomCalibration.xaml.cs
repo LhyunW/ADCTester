@@ -1271,18 +1271,29 @@ namespace MZ21_ADCTester.Page
                 BtnRange04A.Visibility = Visibility.Visible;
                 BtnRange02A.Visibility = Visibility.Visible;
 
+                Grid.SetColumn(BtnRange4A, 0);
+
                 CalibrationValPath = AppDomain.CurrentDomain.BaseDirectory + "MFZ_Calibration.txt";
                 ChkbRange4A.IsChecked = Convert.ToBoolean(GetValue(CalibrationValPath, "4A", "Check", "True"));
                 TbRefResist4A.Text = GetValue(CalibrationValPath, "4A", "TestR", "0");
                 TbInputL4A.Text = GetValue(CalibrationValPath, "4A", "INputL", "0");
 
+                Grid.SetColumn(BtnRange2A, 1);
+                BtnRange2A.Margin = new Thickness(10, 0, 0, 0);
+
                 ChkbRange2A.IsChecked = Convert.ToBoolean(GetValue(CalibrationValPath, "2A", "Check", "False"));
                 TbRefResist2A.Text = GetValue(CalibrationValPath, "2A", "TestR", "0");
                 TbInputL2A.Text = GetValue(CalibrationValPath, "2A", "INputL", "0");
 
+                Grid.SetColumn(BtnRange04A, 2);
+                BtnRange04A.Margin =   new Thickness(10, 0, 0, 0);
+
                 ChkbRange400mA.IsChecked = Convert.ToBoolean(GetValue(CalibrationValPath, "400mA", "Check", "False"));
                 TbRefResist400mA.Text = GetValue(CalibrationValPath, "400mA", "TestR", "0");
                 TbInputL400mA.Text = GetValue(CalibrationValPath, "400mA", "INputL", "0");
+
+                Grid.SetColumn(BtnRange02A, 3);
+                BtnRange02A.Margin = new Thickness(10, 0, 0, 0);
 
                 ChkbRange200mA.IsChecked = Convert.ToBoolean(GetValue(CalibrationValPath, "200mA", "Check", "False"));
                 TbRefResist200mA.Text = GetValue(CalibrationValPath, "200mA", "TestR", "0");
@@ -1299,17 +1310,28 @@ namespace MZ21_ADCTester.Page
 
                 CalibrationValPath = AppDomain.CurrentDomain.BaseDirectory + "MCZ_Calibration.txt";
 
+                Grid.SetColumn(BtnRange04A, 0);
+
                 ChkbRange400mA.IsChecked = Convert.ToBoolean(GetValue(CalibrationValPath, "400mA", "Check", "True"));
                 TbRefResist400mA.Text = GetValue(CalibrationValPath, "400mA", "TestR", "0");
                 TbInputL400mA.Text = GetValue(CalibrationValPath, "400mA", "INputL", "0");
+
+                Grid.SetColumn(BtnRange02A, 1);
+                BtnRange02A.Margin = new Thickness(10, 0, 0, 0);
 
                 ChkbRange200mA.IsChecked = Convert.ToBoolean(GetValue(CalibrationValPath, "200mA", "Check", "False"));
                 TbRefResist200mA.Text = GetValue(CalibrationValPath, "200mA", "TestR", "0");
                 TbInputL200mA.Text = GetValue(CalibrationValPath, "200mA", "INputL", "0");
 
+                Grid.SetColumn(BtnRange004A, 2);
+                BtnRange004A.Margin = new Thickness(10, 0, 0, 0);
+
                 ChkbRange40mA.IsChecked = Convert.ToBoolean(GetValue(CalibrationValPath, "40mA", "Check", "False"));
                 TbRefResist40mA.Text = GetValue(CalibrationValPath, "40mA", "TestR", "0");
                 TbInputL40mA.Text = GetValue(CalibrationValPath, "40mA", "INputL", "0");
+
+                Grid.SetColumn(BtnRange002A, 3);
+                BtnRange002A.Margin = new Thickness(10, 0, 0, 0);
 
                 ChkbRange20mA.IsChecked = Convert.ToBoolean(GetValue(CalibrationValPath, "20mA", "Check", "False"));
                 TbRefResist20mA.Text = GetValue(CalibrationValPath, "20mA", "TestR", "0");
@@ -1323,9 +1345,14 @@ namespace MZ21_ADCTester.Page
 
                 CalibrationValPath = AppDomain.CurrentDomain.BaseDirectory + "MUZ_Calibration.txt";
 
+                Grid.SetColumn(BtnRange004A, 1);
+
                 ChkbRange40mA.IsChecked = Convert.ToBoolean(GetValue(CalibrationValPath, "400mA", "Check", "True"));
                 TbRefResist40mA.Text = GetValue(CalibrationValPath, "400mA", "TestR", "0");
                 TbInputL40mA.Text = GetValue(CalibrationValPath, "400mA", "INputL", "0");
+
+                Grid.SetColumn(BtnRange002A, 2);
+                BtnRange002A.Margin = new Thickness(10, 0, 0, 0);
 
                 ChkbRange20mA.IsChecked = Convert.ToBoolean(GetValue(CalibrationValPath, "200mA", "Check", "False"));
                 TbRefResist20mA.Text = GetValue(CalibrationValPath, "200mA", "TestR", "0");
