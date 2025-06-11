@@ -1404,13 +1404,29 @@ namespace MZ21_ADCTester
                 else BtnRange[i].Background = Brushes.Transparent;
             }
 
-            var rangeNum = (byte)(Btn.Name == "BtnRange4A" ? 1
-                                : Btn.Name == "BtnRange2A" ? 2
-                                : Btn.Name == "BtnRange04A" ? 3 : 4);
+            if(KiwoomCommon.SelectModelIndex == 0)
+            {
+                var rangeNum = (byte)(Btn.Name == "BtnRange4A" ? 1
+                                    : Btn.Name == "BtnRange2A" ? 2
+                                    : Btn.Name == "BtnRange04A" ? 3 : 4);
 
-            var rangeCond = new st_range_cond(0);
-            rangeCond.Range = rangeNum;
-            KiwoomCommon.MxzComm.WriteData(rangeCond);
+                var rangeCond = new st_range_cond(0);
+                rangeCond.Range = rangeNum;
+                KiwoomCommon.MxzComm.WriteData(rangeCond);
+            }
+
+            else if (KiwoomCommon.SelectModelIndex == 1 || KiwoomCommon.SelectModelIndex == 2)
+            {
+                var rangeNum = (byte)(Btn.Name == "BtnRange04A" ? 1
+                                    : Btn.Name == "BtnRange02A" ? 2
+                                    : Btn.Name == "BtnRange004A" ? 3 : 4);
+
+                var rangeCond = new st_range_cond(0);
+                rangeCond.Range = rangeNum;
+                KiwoomCommon.MxzComm.WriteData(rangeCond);
+            }
+
+            
         }
 
         private void ModelRangeSet()
@@ -1467,7 +1483,7 @@ namespace MZ21_ADCTester
             }
 
 
-            else if (KiwoomCommon.SelectModelName.Equals("MCZ"))
+            else if (KiwoomCommon.SelectModelName.Equals("MCZ") || KiwoomCommon.SelectModelName.Equals("MUZ"))
             {
                 BtnRange04A.Visibility = Visibility.Visible;
                 BtnRange02A.Visibility = Visibility.Visible;
@@ -1484,17 +1500,6 @@ namespace MZ21_ADCTester
 
                 Grid.SetColumn(BtnRange002A, 3);
                 BtnRange002A.Margin = new Thickness(10, 0, 0, 0);
-            }
-
-            else if (KiwoomCommon.SelectModelName.Equals("MUZ"))
-            {
-                BtnRange04A.Visibility = Visibility.Visible;
-                BtnRange02A.Visibility = Visibility.Visible;
-
-                Grid.SetColumn(BtnRange04A, 1);
-
-                Grid.SetColumn(BtnRange02A, 2);
-                BtnRange02A.Margin = new Thickness(10, 0, 0, 0);
             }
         }
     }

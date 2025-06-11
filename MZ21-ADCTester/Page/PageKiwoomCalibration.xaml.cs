@@ -1391,13 +1391,27 @@ namespace MZ21_ADCTester.Page
                 else CbRange[i].IsChecked = false;
             }
 
-            var rangeNum = (byte)(Btn.Name == "BtnRange4A" ? 1
-                                : Btn.Name == "BtnRange2A" ? 2
-                                : Btn.Name == "BtnRange04A" ? 3 : 4);
+            if (KiwoomCommon.SelectModelIndex == 0)
+            {
+                var rangeNum = (byte)(Btn.Name == "BtnRange4A" ? 1
+                                    : Btn.Name == "BtnRange2A" ? 2
+                                    : Btn.Name == "BtnRange04A" ? 3 : 4);
 
-            var rangeCond = new st_range_cond(0);
-            rangeCond.Range = rangeNum;
-            KiwoomCommon.MxzComm.WriteData(rangeCond);
+                var rangeCond = new st_range_cond(0);
+                rangeCond.Range = rangeNum;
+                KiwoomCommon.MxzComm.WriteData(rangeCond);
+            }
+
+            else if (KiwoomCommon.SelectModelIndex == 1 || KiwoomCommon.SelectModelIndex == 2)
+            {
+                var rangeNum = (byte)(Btn.Name == "BtnRange04A" ? 1
+                                    : Btn.Name == "BtnRange02A" ? 2
+                                    : Btn.Name == "BtnRange004A" ? 3 : 4);
+
+                var rangeCond = new st_range_cond(0);
+                rangeCond.Range = rangeNum;
+                KiwoomCommon.MxzComm.WriteData(rangeCond);
+            }
         }
 
         public void DisConnectActionFunc(bool conntectFlag)
