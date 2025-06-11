@@ -6,7 +6,7 @@
         xmlns:local="clr-namespace:MZ21_ADCTester"
         xmlns:page="clr-namespace:MZ21_ADCTester.Page"
         mc:Ignorable="d"
-        Title="MZ-21 ADCTester Kiwoom v0.2.0.0" Height="800" Width="1362">
+        Title="MZ-21 ADCTester Kiwoom v0.3.0.0" Height="800" Width="1362">
     <Grid>
         <TabControl x:Name="TbControl">
             <TabControl.ItemContainerStyle>
