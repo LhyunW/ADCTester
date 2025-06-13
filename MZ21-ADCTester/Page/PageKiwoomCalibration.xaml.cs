@@ -127,6 +127,11 @@ namespace MZ21_ADCTester.Page
             //BindEnumToComboBox(CbLRange, typeof(CurrentRange));
             //CbLRange.SelectedIndex = 0;
 
+            Init();
+        }
+
+        private void Init()
+        {
             LoadSetting();
             ResetUICalib();
             CalibrationGetValue();
@@ -178,7 +183,6 @@ namespace MZ21_ADCTester.Page
             lbPass.Visibility = isPass ? Visibility.Visible : Visibility.Collapsed;
             lbFail.Visibility = isPass ? Visibility.Collapsed : Visibility.Visible;
         }
-
 
         private void LoadSetting()
         {
@@ -291,7 +295,8 @@ namespace MZ21_ADCTester.Page
        
         private void UserControl_Unloaded(object sender, RoutedEventArgs e)
         {
-            KiwoomCommon.MxzComm?.Disconnect();
+            //KiwoomCommon.MxzComm?.Disconnect();
+            _calibState = CalibState.Stopping;
             _calibTimer?.Stop();
         }
 
@@ -402,6 +407,8 @@ namespace MZ21_ADCTester.Page
                     break;
             }
             BtnStartCalibration.Content = "STOP";
+            CurrStage = 1;
+            bStageUp = false;
             ResetUICalib();
         }
 
@@ -783,8 +790,8 @@ namespace MZ21_ADCTester.Page
 
                         break;
                     case CalibState.Stopping:
-
-                        SetCalibRes(_calibResult.Range, Visibility.Collapsed);
+                        
+                        if(_calibResult != null) SetCalibRes(_calibResult.Range, Visibility.Collapsed);
                         BtnStartCalibration.Content = "START";
                         _calibState = CalibState.None;
 
@@ -801,11 +808,14 @@ namespace MZ21_ADCTester.Page
         bool _isTesting;
         int _lastFinStepIdx;
         TestResult _testResult;
+        int CurrStage;
+        bool bStageUp;
         private void DoMeasure()
         {
             var status = new st_acia_status(0);
             KiwoomCommon.MxzComm.ReadData(ref status);
             var tStat = status.TestStatus;
+            int CurrValue;
 
             //LbTestStepNum.Content = (status.TestLastFinStepIdx + 1) + "/" + status.TestStepCnt;
             //TbTestType.Text = Util.GetEnumDescription((TestType)tStat.Type);
@@ -814,6 +824,24 @@ namespace MZ21_ADCTester.Page
 
             if (_isTesting)
             {
+                progressBar.Maximum = status.TestStepCnt;
+                progressBar.Minimum = 0;
+
+                if (status.TestLastFinStepIdx < 0) CurrValue = 0;
+                else CurrValue = status.TestLastFinStepIdx+1;
+
+                progressBar.Value = CurrValue;
+
+                Console.WriteLine("{0}/{1}", progressBar.Maximum, status.TestLastFinStepIdx);
+
+                if (progressBar.Maximum == status.TestLastFinStepIdx+1 && !bStageUp)
+                {
+                    CurrStage++;
+                    bStageUp = true;
+                }
+
+                LbProgress.Content = string.Format("2 to {0} 진행률: {1}%", CurrStage, (int)Math.Round((double)CurrValue / status.TestStepCnt * 100));
+
                 Debug.WriteLine("{0}/{1} LastFinIdx:{2}", status.TestLastFinStepIdx, status.TestStepCnt, _lastFinStepIdx);
                 if (status.TestLastFinStepIdx > _lastFinStepIdx)
                 {
@@ -1418,6 +1446,11 @@ namespace MZ21_ADCTester.Page
         {
             if (conntectFlag) ImConnectState.Source = new BitmapImage(new Uri("Pack://application:,,,/Resources/Smile.png"));
             else ImConnectState.Source = new BitmapImage(new Uri("Pack://application:,,,/Resources/angry.png"));
+        }
+
+        private void UserControl_Loaded(object sender, RoutedEventArgs e)
+        {
+            Init();
         }
 
 

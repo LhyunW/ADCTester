@@ -423,6 +423,7 @@ namespace MZ21_ADCTester
                 await Task.Delay(500);
 
                 this.Cursor = Cursors.Wait;
+                KiwoomCommon.MuxClient.Close();
                 AutoConnect();
             }
         }

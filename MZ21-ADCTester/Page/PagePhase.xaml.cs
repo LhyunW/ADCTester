@@ -30,7 +30,7 @@ namespace MZ21_ADCTester.Page
         public PagePhase()
         {
             InitializeComponent();
-            LbTitle.Content = string.Format("Result ({0})\n {1} ~ {2}",KiwoomCommon.SelectModelName, KiwoomCommon.RangeMin, KiwoomCommon.RangeMax);
+            LbTitle.Content = string.Format("통과범위 ({0})\n {1} ~ {2}",KiwoomCommon.SelectModelName, KiwoomCommon.RangeMin, KiwoomCommon.RangeMax);
 
             _bKeyCheck = false;
             _bKeyValue = string.Empty;
