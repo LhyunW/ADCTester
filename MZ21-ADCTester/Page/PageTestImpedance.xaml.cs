@@ -158,9 +158,15 @@ namespace MZ21_ADCTester.Page
             SetTBLimitsEnable(!(bool)CbAutoScale.IsChecked);
             BindEnumToComboBox(CbTestRange);
             var cnt = CbTestRange.Items.Count;
-            if(cnt >= 4)
+            //if(cnt >= 4)
+            //{
+            //    CbTestRange.SelectedIndex = 3;
+            //}
+
+            //2025.06.24수정 -> 요청자 정덕주C
+            if (cnt >= 5)
             {
-                CbTestRange.SelectedIndex = 3;
+                CbTestRange.SelectedIndex = 4;
             }
 
             SelectedFreqIdx = -1;
@@ -321,7 +327,10 @@ namespace MZ21_ADCTester.Page
 
                         if (ChkbTestRangeNext.IsChecked == true)
                         {
-                            CbTestRange.SelectedIndex = (CbTestRange.SelectedIndex + 1) % 4;
+                            //CbTestRange.SelectedIndex = (CbTestRange.SelectedIndex + 1) % 4;
+
+                            //2025.06.24 lhw 수정 -> 요청자 정덕주C
+                            CbTestRange.SelectedIndex = (CbTestRange.SelectedIndex + 1) % 5;
                         }
 
                         TbLoop.IsEnabled = true;
@@ -634,10 +643,18 @@ namespace MZ21_ADCTester.Page
             st_eis_test_procedure_condition cond = new st_eis_test_procedure_condition(0);
             cond.Type = 1;
             cond.EIS_Method = 1;
+            //cond.Range = (byte)(CbTestRange.SelectedIndex == 0 ? CurrentRange.I4A
+            //                  : CbTestRange.SelectedIndex == 1 ? CurrentRange.I2A
+            //                  : CbTestRange.SelectedIndex == 2 ? CurrentRange.I400mA
+            //                  : CurrentRange.I200mA);
+
+            //2025.06.24수정 -> 요청자 정덕주C
             cond.Range = (byte)(CbTestRange.SelectedIndex == 0 ? CurrentRange.I4A
-                : CbTestRange.SelectedIndex == 1 ? CurrentRange.I2A
-                : CbTestRange.SelectedIndex == 2 ? CurrentRange.I400mA
-                : CurrentRange.I200mA);
+                              : CbTestRange.SelectedIndex == 1 ? CurrentRange.I2A
+                              : CbTestRange.SelectedIndex == 2 ? CurrentRange.I400mA
+                              : CbTestRange.SelectedIndex == 3 ? CurrentRange.I200mA
+                              : CurrentRange.I100mA);
+
             cond.Test_Repeat = 1;
             cond.Start_Delay = startDelay;
             cond.Start_Freq = (float)_freqList.First();
@@ -691,11 +708,19 @@ namespace MZ21_ADCTester.Page
 
             st_eis_test_procedure_condition cond = new st_eis_test_procedure_condition(0);
             cond.Type = 1;
-            cond.EIS_Method = 1;
+            //cond.EIS_Method = 1;
+            //cond.Range = (byte)(CbTestRange.SelectedIndex == 0 ? CurrentRange.I4A
+            //                  : CbTestRange.SelectedIndex == 1 ? CurrentRange.I2A
+            //                  : CbTestRange.SelectedIndex == 2 ? CurrentRange.I400mA
+            //                  : CurrentRange.I200mA);
+
+            //2025.06.24수정 -> 요청자 정덕주C
             cond.Range = (byte)(CbTestRange.SelectedIndex == 0 ? CurrentRange.I4A
                               : CbTestRange.SelectedIndex == 1 ? CurrentRange.I2A
                               : CbTestRange.SelectedIndex == 2 ? CurrentRange.I400mA
-                              : CurrentRange.I200mA);
+                              : CbTestRange.SelectedIndex == 3 ? CurrentRange.I200mA
+                              : CurrentRange.I100mA);
+
             cond.Test_Repeat = 1;
             cond.Start_Delay = startDelay;
             cond.Start_Freq = (float)_freqList.First();

@@ -132,6 +132,13 @@ namespace Mintech.Device.MxZ.Packets
         public st_calib_ac_adc_data2 IAC4GainFactor;
         public float VI4PhaseCorrection;
 
+        //2025.06.24 lhw 추가
+        public st_calib_ac_adc_data2 VAC5OffsetFactor;
+        public st_calib_ac_adc_data2 VAC5GainFactor;
+        public st_calib_ac_adc_data2 IAC5OffsetFactor;
+        public st_calib_ac_adc_data2 IAC5GainFactor;
+        public float VI5PhaseCorrection;
+
         public st_calib_ac_adc_data(byte init)
         {
             VAC1OffsetFactor = new st_calib_ac_adc_data2(0);
@@ -165,6 +172,15 @@ namespace Mintech.Device.MxZ.Packets
             IAC4GainFactor = new st_calib_ac_adc_data2(0);
             IAC4GainFactor.Factor = 1.0f;
             VI4PhaseCorrection = 0;
+
+            //2025.06.24 lhw 추가
+            VAC5OffsetFactor = new st_calib_ac_adc_data2(0);
+            VAC5GainFactor = new st_calib_ac_adc_data2(0);
+            VAC5GainFactor.Factor = 1.0f;
+            IAC5OffsetFactor = new st_calib_ac_adc_data2(0);
+            IAC5GainFactor = new st_calib_ac_adc_data2(0);
+            IAC5GainFactor.Factor = 1.0f;
+            VI5PhaseCorrection = 0;
         }
 
         public byte[] ToByteArray()
