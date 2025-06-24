@@ -85,7 +85,11 @@ namespace Mintech.Device.MxZ
         [Description("400㎃")]
         I400mA = 3,
         [Description("200㎃")]
-        I200mA = 4
+        I200mA = 4,
+
+        //2025.06.24 lhw 추가 -> 요청자 정덕주C
+        [Description("100㎃")]
+        I100mA = 5
     }
 
     public enum FWUpdateMethod

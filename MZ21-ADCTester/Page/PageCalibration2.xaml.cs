@@ -140,6 +140,9 @@ namespace MZ21_ADCTester.Page
             SetCalibRes(CurrentRange.I400mA, Visibility.Collapsed);
             SetCalibRes(CurrentRange.I200mA, Visibility.Collapsed);
 
+            //2025.06.24 lhw 추가 -> 요청자 정덕주C
+            SetCalibRes(CurrentRange.I100mA, Visibility.Collapsed);
+
             PnNyquistPlot.Clear();
             PnNyquistPlotFitted.Clear();
         }
@@ -230,6 +233,12 @@ namespace MZ21_ADCTester.Page
                 case CurrentRange.I200mA:
                     _calibGain.VAC4GainFactor.Factor = (float)1.0;
                     _calibGain.IAC4GainFactor.Factor = (float)1.0;
+                    break;
+
+                //2025.06.24 lhw 추가 -> 요청자 정덕주C
+                case CurrentRange.I100mA:
+                    _calibGain.VAC5GainFactor.Factor = (float)1.0;
+                    _calibGain.IAC5GainFactor.Factor = (float)1.0;
                     break;
             }
 
@@ -368,8 +377,11 @@ namespace MZ21_ADCTester.Page
                 MessageBox.Show(@"Decade를 선택해주세요.");
             }
 
-            if (ChkbRange4A.IsChecked != true && ChkbRange2A.IsChecked != true
-                && ChkbRange400mA.IsChecked != true && ChkbRange200mA.IsChecked != true)
+            if (ChkbRange4A.IsChecked != true && 
+                ChkbRange2A.IsChecked != true && 
+                ChkbRange400mA.IsChecked != true && 
+                ChkbRange200mA.IsChecked != true && 
+                ChkbRange100mA.IsChecked != true) //2025.06.24 lhw ChkbRange100mA 추가
             {
                 MessageBox.Show(@"적어도 한개의 Range를 선택해야합니다.");
                 return;
@@ -390,12 +402,20 @@ namespace MZ21_ADCTester.Page
                 if ((i == 0 && ChkbRange4A.IsChecked == true)
                  || (i == 1 && ChkbRange2A.IsChecked == true)
                  || (i == 2 && ChkbRange400mA.IsChecked == true)
-                 || (i == 3 && ChkbRange200mA.IsChecked == true))
+                 || (i == 3 && ChkbRange200mA.IsChecked == true)
+                 || (i == 4 && ChkbRange100mA.IsChecked == true))  //2025.06.24 lhw ChkbRange100mA 추가
                 {
+                    //var cond = GetCond(i == 0 ? CurrentRange.I4A
+                    //                 : i == 1 ? CurrentRange.I2A
+                    //                 : i == 2 ? CurrentRange.I400mA
+                    //                          : CurrentRange.I200mA);
+
+                    //2025.06.24 lhw 수정 -> 요청자 정덕주C
                     var cond = GetCond(i == 0 ? CurrentRange.I4A 
                                      : i == 1 ? CurrentRange.I2A
-                                     : i == 2 ? CurrentRange.I400mA 
-                                              : CurrentRange.I200mA);
+                                     : i == 2 ? CurrentRange.I400mA
+                                     : i == 3 ? CurrentRange.I200mA
+                                              : CurrentRange.I100mA);
                     if (cond == null)
                         return;
                     _conditions.Add(cond);
@@ -452,6 +472,12 @@ namespace MZ21_ADCTester.Page
                 case CurrentRange.I200mA:
                     tbRefResist = TbRefResist200mA;
                     tbInputL = TbInputL200mA;
+                    break;
+
+                //2025.06.24 lhw 추가 -> 요청자 정덕주C
+                case CurrentRange.I100mA:
+                    tbRefResist = TbRefResist100mA;
+                    tbInputL = TbInputL100mA;
                     break;
             }
 
@@ -973,6 +999,12 @@ namespace MZ21_ADCTester.Page
                     _calibGain.VAC4GainFactor.Factor = (float)_calibResult.GainVac;
                     _calibGain.IAC4GainFactor.Factor = (float)_calibResult.GainIac;
                     break;
+
+                //2025.06.24 lhw 추가 -> 요청자 정덕주C
+                case CurrentRange.I100mA:
+                    _calibGain.VAC5GainFactor.Factor = (float)_calibResult.GainVac;
+                    _calibGain.IAC5GainFactor.Factor = (float)_calibResult.GainIac;
+                    break;
             }
             _mxzComm.WriteData(_calibGain);
         }
@@ -1279,6 +1311,11 @@ namespace MZ21_ADCTester.Page
             WritePrivateProfileString("200mA", "Check", ChkbRange200mA.IsChecked.ToString(), dlg.FileName);
             WritePrivateProfileString("200mA", "TestR", TbRefResist200mA.Text,               dlg.FileName);
             WritePrivateProfileString("200mA", "INputL", TbInputL200mA.Text,                 dlg.FileName);
+
+            //2025.06.24 lhw 추가
+            WritePrivateProfileString("100mA", "Check", ChkbRange100mA.IsChecked.ToString(), dlg.FileName);
+            WritePrivateProfileString("100mA", "TestR", TbRefResist100mA.Text,               dlg.FileName);
+            WritePrivateProfileString("100mA", "INputL", TbInputL100mA.Text,                 dlg.FileName);
         }
 
         private void BtnLoad_Click(object sender, RoutedEventArgs e)
@@ -1305,6 +1342,11 @@ namespace MZ21_ADCTester.Page
             ChkbRange200mA.IsChecked = Convert.ToBoolean(GetValue(dlg.FileName, "200mA", "Check", "True"));
             TbRefResist200mA.Text    = GetValue(dlg.FileName, "200mA", "TestR", "0");
             TbInputL200mA.Text       = GetValue(dlg.FileName, "200mA", "INputL", "0");
+
+            //2025.06.24 lhw 추가
+            ChkbRange100mA.IsChecked = Convert.ToBoolean(GetValue(dlg.FileName, "100mA", "Check", "True"));
+            TbRefResist100mA.Text    = GetValue(dlg.FileName, "100mA", "TestR", "0");
+            TbInputL100mA.Text       = GetValue(dlg.FileName, "100mA", "INputL", "0");
         }
 
         public static string GetValue(string path, string Section, string Key, string Default)
