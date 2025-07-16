@@ -78,17 +78,29 @@ namespace Mintech.Device.MxZ
 
     public enum CurrentRange
     {
-        [Description("4A")]
-        I4A = 1,
-        [Description("2A")]
-        I2A = 2,
-        [Description("400㎃")]
-        I400mA = 3,
-        [Description("200㎃")]
-        I200mA = 4,
+        //[Description("4A")]
+        //I4A = 1,
+        //[Description("2A")]
+        //I2A = 2,
+        //[Description("400㎃")]
+        //I400mA = 3,
+        //[Description("200㎃")]
+        //I200mA = 4,
 
-        //2025.06.24 lhw 추가 -> 요청자 정덕주C
-        [Description("100㎃")]
+        ////2025.06.24 lhw 추가 -> 요청자 정덕주C
+        //[Description("100㎃")]
+        //I100mA = 5
+
+        //2025.07.16 문구 변경
+        [Description("2A")]
+        I4A = 1,
+        [Description("400mA")]
+        I2A = 2,
+        [Description("200㎃")]
+        I400mA = 3,
+        [Description("40㎃")]
+        I200mA = 4,
+        [Description("10㎃")]
         I100mA = 5
     }
 

@@ -379,11 +379,11 @@ namespace MZ21_ADCTester.Page
                 MessageBox.Show(@"Decade를 선택해주세요.");
             }
 
-            if (ChkbRange4A.IsChecked != true && 
-                ChkbRange2A.IsChecked != true && 
-                ChkbRange400mA.IsChecked != true && 
-                ChkbRange200mA.IsChecked != true && 
-                ChkbRange100mA.IsChecked != true) //2025.06.24 lhw ChkbRange100mA 추가
+            if (ChkbRange2A.IsChecked != true && 
+                ChkbRange04A.IsChecked != true && 
+                ChkbRange02A.IsChecked != true && 
+                ChkbRange004A.IsChecked != true && 
+                ChkbRange001A.IsChecked != true) //2025.06.24 lhw ChkbRange100mA 추가
             {
                 MessageBox.Show(@"적어도 한개의 Range를 선택해야합니다.");
                 return;
@@ -401,11 +401,11 @@ namespace MZ21_ADCTester.Page
             _conditions = new List<CalibCondition>();
             for (int i = 0; i < 4; i++) // 체크박스 확인 후 교정 조건 추가
             {
-                if ((i == 0 && ChkbRange4A.IsChecked == true)
-                 || (i == 1 && ChkbRange2A.IsChecked == true)
-                 || (i == 2 && ChkbRange400mA.IsChecked == true)
-                 || (i == 3 && ChkbRange200mA.IsChecked == true)
-                 || (i == 4 && ChkbRange100mA.IsChecked == true))  //2025.06.24 lhw ChkbRange100mA 추가
+                if ((i == 0 && ChkbRange2A.IsChecked == true)
+                 || (i == 1 && ChkbRange04A.IsChecked == true)
+                 || (i == 2 && ChkbRange02A.IsChecked == true)
+                 || (i == 3 && ChkbRange004A.IsChecked == true)
+                 || (i == 4 && ChkbRange001A.IsChecked == true))  //2025.06.24 lhw ChkbRange100mA 추가
                 {
                     //var cond = GetCond(i == 0 ? CurrentRange.I4A
                     //                 : i == 1 ? CurrentRange.I2A
@@ -1298,24 +1298,24 @@ namespace MZ21_ADCTester.Page
             dlg.ShowDialog();
 
             //저장하기
-            WritePrivateProfileString("4A", "Check",  ChkbRange4A.IsChecked.ToString(), dlg.FileName);
+            WritePrivateProfileString("4A", "Check",  ChkbRange2A.IsChecked.ToString(), dlg.FileName);
             WritePrivateProfileString("4A", "TestR",  TbRefResist4A.Text,               dlg.FileName);
             WritePrivateProfileString("4A", "INputL", TbInputL4A.Text,                  dlg.FileName);
 
-            WritePrivateProfileString("2A", "Check", ChkbRange2A.IsChecked.ToString(),  dlg.FileName);
+            WritePrivateProfileString("2A", "Check", ChkbRange04A.IsChecked.ToString(),  dlg.FileName);
             WritePrivateProfileString("2A", "TestR", TbRefResist2A.Text,                dlg.FileName);
             WritePrivateProfileString("2A", "INputL", TbInputL2A.Text,                  dlg.FileName);
 
-            WritePrivateProfileString("400mA", "Check", ChkbRange400mA.IsChecked.ToString(), dlg.FileName);
+            WritePrivateProfileString("400mA", "Check", ChkbRange02A.IsChecked.ToString(), dlg.FileName);
             WritePrivateProfileString("400mA", "TestR", TbRefResist400mA.Text,               dlg.FileName);
             WritePrivateProfileString("400mA", "INputL", TbInputL400mA.Text,                 dlg.FileName);
 
-            WritePrivateProfileString("200mA", "Check", ChkbRange200mA.IsChecked.ToString(), dlg.FileName);
+            WritePrivateProfileString("200mA", "Check", ChkbRange004A.IsChecked.ToString(), dlg.FileName);
             WritePrivateProfileString("200mA", "TestR", TbRefResist200mA.Text,               dlg.FileName);
             WritePrivateProfileString("200mA", "INputL", TbInputL200mA.Text,                 dlg.FileName);
 
             //2025.06.24 lhw 추가
-            WritePrivateProfileString("100mA", "Check", ChkbRange100mA.IsChecked.ToString(), dlg.FileName);
+            WritePrivateProfileString("100mA", "Check", ChkbRange001A.IsChecked.ToString(), dlg.FileName);
             WritePrivateProfileString("100mA", "TestR", TbRefResist100mA.Text,               dlg.FileName);
             WritePrivateProfileString("100mA", "INputL", TbInputL100mA.Text,                 dlg.FileName);
         }
@@ -1329,24 +1329,24 @@ namespace MZ21_ADCTester.Page
 
             dlg.ShowDialog();
 
-            ChkbRange4A.IsChecked = Convert.ToBoolean(GetValue(dlg.FileName, "4A", "Check", "True"));
+            ChkbRange2A.IsChecked = Convert.ToBoolean(GetValue(dlg.FileName, "4A", "Check", "True"));
             TbRefResist4A.Text    = GetValue(dlg.FileName, "4A", "TestR", "0");
             TbInputL4A.Text       = GetValue(dlg.FileName, "4A", "INputL", "0");
 
-            ChkbRange2A.IsChecked = Convert.ToBoolean(GetValue(dlg.FileName, "2A", "Check", "True"));
+            ChkbRange04A.IsChecked = Convert.ToBoolean(GetValue(dlg.FileName, "2A", "Check", "True"));
             TbRefResist2A.Text    = GetValue(dlg.FileName, "2A", "TestR", "0");
             TbInputL2A.Text       = GetValue(dlg.FileName, "2A", "INputL", "0");
 
-            ChkbRange400mA.IsChecked = Convert.ToBoolean(GetValue(dlg.FileName, "400mA", "Check", "True"));
+            ChkbRange02A.IsChecked = Convert.ToBoolean(GetValue(dlg.FileName, "400mA", "Check", "True"));
             TbRefResist400mA.Text    = GetValue(dlg.FileName, "400mA", "TestR", "0");
             TbInputL400mA.Text       = GetValue(dlg.FileName, "400mA", "INputL", "0");
 
-            ChkbRange200mA.IsChecked = Convert.ToBoolean(GetValue(dlg.FileName, "200mA", "Check", "True"));
+            ChkbRange004A.IsChecked = Convert.ToBoolean(GetValue(dlg.FileName, "200mA", "Check", "True"));
             TbRefResist200mA.Text    = GetValue(dlg.FileName, "200mA", "TestR", "0");
             TbInputL200mA.Text       = GetValue(dlg.FileName, "200mA", "INputL", "0");
 
             //2025.06.24 lhw 추가
-            ChkbRange100mA.IsChecked = Convert.ToBoolean(GetValue(dlg.FileName, "100mA", "Check", "True"));
+            ChkbRange001A.IsChecked = Convert.ToBoolean(GetValue(dlg.FileName, "100mA", "Check", "True"));
             TbRefResist100mA.Text    = GetValue(dlg.FileName, "100mA", "TestR", "0");
             TbInputL100mA.Text       = GetValue(dlg.FileName, "100mA", "INputL", "0");
         }

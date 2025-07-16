@@ -48,6 +48,8 @@ namespace MZ21_ADCTester
 
             SetAxixLimitDefault();
             SetTBLimitsEnable(!(bool)CbAutoScale.IsChecked);
+
+            RBTestRange2A.IsChecked = true;
         }
 
 

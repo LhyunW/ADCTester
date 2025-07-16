@@ -53,7 +53,7 @@
                     </Grid.RowDefinitions>
                     <ComboBox x:Name="CbCalibEisCurrent" Width="120" SelectionChanged="CbCalibEisCurrent_SelectionChanged" HorizontalAlignment="Left" VerticalAlignment="Top">
                         <ComboBoxItem>2A</ComboBoxItem>
-                        <ComboBoxItem>400A</ComboBoxItem>
+                        <ComboBoxItem>400mA</ComboBoxItem>
                         <ComboBoxItem>200mA</ComboBoxItem>
                         <ComboBoxItem>40mA</ComboBoxItem>
                         <ComboBoxItem>10mA</ComboBoxItem>
