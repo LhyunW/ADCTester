@@ -987,9 +987,10 @@ namespace MZ21_ADCTester
             }
 
             var rdBtn = (RadioButton)sender;
-            var rangeNum = (byte)(rdBtn.Name == "RBTestRange4A" ? 1
-                : rdBtn.Name == "RBTestRange2A" ? 2
-                : rdBtn.Name == "RBTestRange04A" ? 3 : 4);
+            var rangeNum = (byte)(rdBtn.Name == "RBTestRange2A" ? 1
+                : rdBtn.Name == "RBTestRange04A" ? 2
+                : rdBtn.Name == "RBTestRange02A" ? 3
+                : rdBtn.Name == "RBTestRange004A" ? 4 : 5);
 
             var rangeCond = new st_range_cond(0);
             rangeCond.Range = rangeNum;

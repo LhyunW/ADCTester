@@ -651,11 +651,11 @@ namespace MZ21_ADCTester.Page
             //                  : CurrentRange.I200mA);
 
             //2025.06.24수정 -> 요청자 정덕주C
-            cond.Range = (byte)(CbTestRange.SelectedIndex == 0 ? CurrentRange.I4A
-                              : CbTestRange.SelectedIndex == 1 ? CurrentRange.I2A
-                              : CbTestRange.SelectedIndex == 2 ? CurrentRange.I400mA
-                              : CbTestRange.SelectedIndex == 3 ? CurrentRange.I200mA
-                              : CurrentRange.I100mA);
+            cond.Range = (byte)(CbTestRange.SelectedIndex == 0 ? CurrentRange.I4A   //2A
+                              : CbTestRange.SelectedIndex == 1 ? CurrentRange.I2A   //400mA
+                              : CbTestRange.SelectedIndex == 2 ? CurrentRange.I400mA    //200mA
+                              : CbTestRange.SelectedIndex == 3 ? CurrentRange.I200mA    //40mA
+                              : CurrentRange.I100mA);   //10mA
 
             cond.Test_Repeat = 1;
             cond.Start_Delay = startDelay;

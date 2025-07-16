@@ -174,6 +174,10 @@ namespace MZ21_ADCTester.Page
                     _calibGain.VAC4GainFactor.Factor = (float)1.0;
                     _calibGain.IAC4GainFactor.Factor = (float)1.0;
                     break;
+                case CurrentRange.I100mA:
+                    _calibGain.VAC5GainFactor.Factor = (float)1.0;
+                    _calibGain.IAC5GainFactor.Factor = (float)1.0;
+                    break;
             }
 
             for (int i = 0; i < 3; i++)

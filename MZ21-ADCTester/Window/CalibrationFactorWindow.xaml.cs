@@ -180,6 +180,7 @@ namespace MZ21_ADCTester
                                 break;
                         }
                     }
+                    
                     else if (CbACADCCurrent.SelectedIndex == 3)
                     {
                         switch (rowIndex)
@@ -198,6 +199,29 @@ namespace MZ21_ADCTester
                                 break;
                             case 4:
                                 _stCalibAcAdcData.VI4PhaseCorrection = (float)calibItem.Value;
+                                break;
+                        }
+                    }
+
+                    //2025.07.16 Index 추가
+                    else if (CbACADCCurrent.SelectedIndex == 4)
+                    {
+                        switch (rowIndex)
+                        {
+                            case 0:
+                                _stCalibAcAdcData.VAC5OffsetFactor.Factor = (float)calibItem.Value;
+                                break;
+                            case 1:
+                                _stCalibAcAdcData.VAC5GainFactor.Factor = (float)calibItem.Value;
+                                break;
+                            case 2:
+                                _stCalibAcAdcData.IAC5OffsetFactor.Factor = (float)calibItem.Value;
+                                break;
+                            case 3:
+                                _stCalibAcAdcData.IAC5GainFactor.Factor = (float)calibItem.Value;
+                                break;
+                            case 4:
+                                _stCalibAcAdcData.VI5PhaseCorrection = (float)calibItem.Value;
                                 break;
                         }
                     }
@@ -262,6 +286,17 @@ namespace MZ21_ADCTester
                 ACADCCalibItems.Add(new CalibItem("IAC Offset", (double)_stCalibAcAdcData.IAC4OffsetFactor.Factor));
                 ACADCCalibItems.Add(new CalibItem("IAC Gain", (double)_stCalibAcAdcData.IAC4GainFactor.Factor));
                 ACADCCalibItems.Add(new CalibItem("Phase Correction", (double)_stCalibAcAdcData.VI4PhaseCorrection));
+                DgAcAdc.ItemsSource = ACADCCalibItems;
+            }
+            //2025.07.16 Index 추가
+            if (CbACADCCurrent.SelectedIndex == 4)
+            {
+                ACADCCalibItems = new ObservableCollection<CalibItem>();
+                ACADCCalibItems.Add(new CalibItem("VAC Offset", (double)_stCalibAcAdcData.VAC5OffsetFactor.Factor));
+                ACADCCalibItems.Add(new CalibItem("VAC Gain", (double)_stCalibAcAdcData.VAC5GainFactor.Factor));
+                ACADCCalibItems.Add(new CalibItem("IAC Offset", (double)_stCalibAcAdcData.IAC5OffsetFactor.Factor));
+                ACADCCalibItems.Add(new CalibItem("IAC Gain", (double)_stCalibAcAdcData.IAC5GainFactor.Factor));
+                ACADCCalibItems.Add(new CalibItem("Phase Correction", (double)_stCalibAcAdcData.VI5PhaseCorrection));
                 DgAcAdc.ItemsSource = ACADCCalibItems;
             }
         }

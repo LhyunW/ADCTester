@@ -9,7 +9,7 @@
              mc:Ignorable="d" d:DesignHeight="800" d:DesignWidth="1362" Background="White" Unloaded="UserControl_Unloaded">
     <Grid Margin="10,0,10,10 ">
         <Grid.RowDefinitions>
-            <RowDefinition Height="120" />
+            <RowDefinition Height="150" />
             <RowDefinition />
         </Grid.RowDefinitions>
         <Grid.ColumnDefinitions>

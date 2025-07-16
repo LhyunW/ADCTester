@@ -16,10 +16,11 @@
                         <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
                     <ComboBox x:Name="CbACADCCurrent" Width="120" SelectionChanged="CbACADCCurrent_SelectionChanged" HorizontalAlignment="Left">
-                        <ComboBoxItem>4A</ComboBoxItem>
                         <ComboBoxItem>2A</ComboBoxItem>
                         <ComboBoxItem>400mA</ComboBoxItem>
                         <ComboBoxItem>200mA</ComboBoxItem>
+                        <ComboBoxItem>40mA</ComboBoxItem>
+                        <ComboBoxItem>10mA</ComboBoxItem>
                     </ComboBox>
                     <DataGrid Name="DgAcAdc" Grid.Row="1" AutoGenerateColumns="True" Margin="0,10,0,0" CellEditEnding="DgAcAdc_CellEditEnding" CanUserSortColumns="False" />
                     <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,0,0">
@@ -51,10 +52,11 @@
                         <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
                     <ComboBox x:Name="CbCalibEisCurrent" Width="120" SelectionChanged="CbCalibEisCurrent_SelectionChanged" HorizontalAlignment="Left" VerticalAlignment="Top">
-                        <ComboBoxItem>4A</ComboBoxItem>
                         <ComboBoxItem>2A</ComboBoxItem>
-                        <ComboBoxItem>400mA</ComboBoxItem>
+                        <ComboBoxItem>400A</ComboBoxItem>
                         <ComboBoxItem>200mA</ComboBoxItem>
+                        <ComboBoxItem>40mA</ComboBoxItem>
+                        <ComboBoxItem>10mA</ComboBoxItem>
                     </ComboBox>
                     <DataGrid Name="DgCalibEis" Grid.Row="1" AutoGenerateColumns="True" CellEditEnding="DgCalibEis_CellEditEnding" CanUserSortColumns="False" Margin="0,10,0,0" />
                     <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,0,0" >

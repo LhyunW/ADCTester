@@ -427,16 +427,20 @@ namespace Mintech.Device.MxZ.Packets
     [StructLayout(LayoutKind.Sequential, Pack = 1)]
     public struct st_range_cond // 0xDC
     {
-        public byte Range;  // 1 : 4A
-                            // 2 : 2A
-                            // 3 : 400mA
-                            // 4 : 200mA
+        //2025.07.16 Range 조건 변경 lhw - 정덕주C
+
+        public byte Range;  // 1 : 2A
+                            // 2 : 400mA
+                            // 3 : 200mA
+                            // 4 : 40mA
+                            // 5 : 10mA
+
         [MarshalAs(UnmanagedType.ByValArray, SizeConst = 3)]
         public byte[] Padding;
 
         public st_range_cond(byte init)
         {
-            Range = 4;
+            Range = 5;
             Padding = new byte[3];
         }
 
