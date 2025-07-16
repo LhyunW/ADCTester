@@ -318,6 +318,7 @@ namespace MZ21_ADCTester.Page
                 TBHostName.IsEnabled = false;
                 TBTcpPort.IsEnabled = false;
                 BtnStartCalibration.IsEnabled = true;
+                BtnCalibration.IsEnabled = true;
             }
             else
             {
@@ -325,6 +326,7 @@ namespace MZ21_ADCTester.Page
                 TBHostName.IsEnabled = true;
                 TBTcpPort.IsEnabled = true;
                 BtnStartCalibration.IsEnabled = false;
+                BtnCalibration.IsEnabled = false;
             }
         }
 
@@ -1357,7 +1359,18 @@ namespace MZ21_ADCTester.Page
             else return Default;
         }
 
-        
+        //2025.07.16 강제 Calibration 추가 - 정덕주C
+        CalibrationFactorWindow _cbWindow;
+        private void BtnCalibration_Click(object sender, RoutedEventArgs e)
+        {
+            if (_mxzComm != null && _mxzComm.IsConnected)
+            {
+                _cbWindow = new CalibrationFactorWindow(_mxzComm);
+                _cbWindow.Show();
+            }
+        }
+
+
 
         //public class ZCalibration
         //{

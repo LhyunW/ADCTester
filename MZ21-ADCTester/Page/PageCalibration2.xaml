@@ -55,7 +55,7 @@
                     </StackPanel>
                 </StackPanel>
             </GroupBox>
-            
+            <Button x:Name="BtnCalibration" Content="Calibration" Width="100" IsEnabled="False" Click="BtnCalibration_Click" Margin="5,0,0,0" />
         </StackPanel>
         <GroupBox Header="교정" Margin="0,0,0,0" Grid.Row="1" Grid.RowSpan="2">
             <StackPanel>

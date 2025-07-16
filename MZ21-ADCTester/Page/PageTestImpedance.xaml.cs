@@ -212,6 +212,8 @@ namespace MZ21_ADCTester.Page
         {
             try
             {
+                if (_mxzComm == null) return;
+
                 var status = new st_acia_status(0);
                 _mxzComm.ReadData(ref status);
                 var tStat = status.TestStatus;
