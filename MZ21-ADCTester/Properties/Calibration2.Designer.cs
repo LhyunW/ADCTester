@@ -190,5 +190,36 @@ namespace MZ21_ADCTester.Properties {
                 this["InputInduct200mA"] = value;
             }
         }
+
+
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("0.1")]
+        public double TestResist10mA
+        {
+            get
+            {
+                return ((double)(this["TestResist10mA"]));
+            }
+            set
+            {
+                this["TestResist10mA"] = value;
+            }
+        }
+
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("8.65E-08")]
+        public double InputInduct10mA
+        {
+            get
+            {
+                return ((double)(this["InputInduct10mA"]));
+            }
+            set
+            {
+                this["InputInduct10mA"] = value;
+            }
+        }
     }
 }

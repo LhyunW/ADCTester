@@ -150,14 +150,19 @@ namespace MZ21_ADCTester.Page
         public void SetCalibRes(CurrentRange range, Visibility visibility, bool isPass = true)
         {
             Border border = range == CurrentRange.I4A ? BdCalibRes4A
-                : range == CurrentRange.I2A ? BdCalibRes2A
-                : range == CurrentRange.I400mA ? BdCalibRes400mA : BdCalibRes200mA;
+                          : range == CurrentRange.I2A ? BdCalibRes2A
+                          : range == CurrentRange.I400mA ? BdCalibRes400mA
+                          : range == CurrentRange.I200mA ? BdCalibRes200mA : BdCalibRes100mA;
+
             Label lbPass = range == CurrentRange.I4A ? LbCalibResPass4A
-                : range == CurrentRange.I2A ? LbCalibResPass2A
-                : range == CurrentRange.I400mA ? LbCalibResPass400mA : LbCalibResPass200mA;
+                         : range == CurrentRange.I2A ? LbCalibResPass2A
+                         : range == CurrentRange.I400mA ? LbCalibResPass400mA
+                         : range == CurrentRange.I200mA ? LbCalibResPass200mA : LbCalibResPass100mA;
+
             Label lbFail = range == CurrentRange.I4A ? LbCalibResFail4A
-                : range == CurrentRange.I2A ? LbCalibResFail2A
-                : range == CurrentRange.I400mA ? LbCalibResFail400mA : LbCalibResFail200mA;
+                         : range == CurrentRange.I2A ? LbCalibResFail2A
+                         : range == CurrentRange.I400mA ? LbCalibResFail400mA
+                         : range == CurrentRange.I200mA ? LbCalibResFail200mA : LbCalibResFail100mA;
 
             border.Visibility = visibility;
             lbPass.Visibility = isPass ? Visibility.Visible : Visibility.Collapsed;
@@ -183,6 +188,10 @@ namespace MZ21_ADCTester.Page
             TbInputL400mA.Text = "" + setting.InputInduct400mA;
             TbRefResist200mA.Text = "" + setting.TestResist200mA;
             TbInputL200mA.Text = "" + setting.InputInduct200mA;
+
+            //2025 07 22 추가 lhw
+            TbRefResist100mA.Text = "" + setting.TestResist10mA;
+            TbInputL100mA.Text    = "" + setting.InputInduct10mA;
         }
 
         private void SaveSetting()
@@ -205,6 +214,11 @@ namespace MZ21_ADCTester.Page
             setting.InputInduct400mA = double.Parse(TbInputL400mA.Text);
             setting.TestResist200mA = double.Parse(TbRefResist200mA.Text);
             setting.InputInduct200mA = double.Parse(TbInputL200mA.Text);
+
+            //2025 07 22 추가 lhw
+            setting.TestResist200mA = double.Parse(TbRefResist100mA.Text);
+            setting.InputInduct200mA = double.Parse(TbInputL100mA.Text);
+
             setting.Save();
         }
 
@@ -244,6 +258,7 @@ namespace MZ21_ADCTester.Page
 
             for (int i = 0; i < 3; i++)
             {
+                var test = (int)(range - 1);
                 var idx = (int)(range - 1) * 3 + i;
                 _calibEis.EisFactors[idx].N1 = 1.0f;
                 _calibEis.EisFactors[idx].N2 = 1.0f;
@@ -399,7 +414,7 @@ namespace MZ21_ADCTester.Page
             //}
 
             _conditions = new List<CalibCondition>();
-            for (int i = 0; i < 4; i++) // 체크박스 확인 후 교정 조건 추가
+            for (int i = 0; i < 5; i++) // 체크박스 확인 후 교정 조건 추가
             {
                 if ((i == 0 && ChkbRange2A.IsChecked == true)
                  || (i == 1 && ChkbRange04A.IsChecked == true)
@@ -1089,7 +1104,7 @@ namespace MZ21_ADCTester.Page
         {
             var targForderPath = string.Format("{0}Data\\", AppDomain.CurrentDomain.BaseDirectory);
             var filePath = string.Format("{0}Calibration_[{1}]_[{2}]_{3}.csv", targForderPath, _mxzComm.HostName.Replace('.', '_'),
-                Util.GetEnumDescription(res.Range), DateTime.Now.ToString("yyyyMMddHHmmss"));
+                           Util.GetEnumDescription(res.Range), DateTime.Now.ToString("yyyyMMddHHmmss"));
 
             var di = new DirectoryInfo(targForderPath);
             if (!di.Exists)

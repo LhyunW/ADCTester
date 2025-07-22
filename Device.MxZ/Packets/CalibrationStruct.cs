@@ -291,13 +291,17 @@ namespace Mintech.Device.MxZ.Packets
 
     public struct st_calib_eis_data
     {
-        [MarshalAs(UnmanagedType.ByValArray, SizeConst = 12)]
+        //2025 07 22 lhw 12 -> 15로 Size 변경 lhw
+
+        //[MarshalAs(UnmanagedType.ByValArray, SizeConst = 12)]
+        [MarshalAs(UnmanagedType.ByValArray, SizeConst = 15)]
         public st_calib_eis_data2[] EisFactors;
 
         public st_calib_eis_data(byte init)
         {
-            EisFactors = new st_calib_eis_data2[12];
-            for(int i = 0; i < 12; i++)
+            EisFactors = new st_calib_eis_data2[15];
+            //for(int i = 0; i < 12; i++)
+            for (int i = 0; i < 15; i++)
             {
                 EisFactors[i] = new st_calib_eis_data2(0);
             }

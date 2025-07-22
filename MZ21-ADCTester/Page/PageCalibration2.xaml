@@ -292,30 +292,37 @@
             <StackPanel>
                 <Border x:Name="BdCalibRes4A" BorderBrush="LightGray" BorderThickness="1" Margin="10">
                     <StackPanel>
-                        <Label Content="4A" FontSize="20" FontWeight="Bold"/>
+                        <Label Content="2A" FontSize="20" FontWeight="Bold"/>
                         <Label x:Name="LbCalibResPass4A" Content="PASS" FontSize="36" Foreground="#FF06B806" FontWeight="Bold"/>
                         <Label x:Name="LbCalibResFail4A" Content="FAIL" FontSize="36" FontWeight="Bold" Foreground="#FFEA0D0D"/>
                     </StackPanel>
                 </Border>
                 <Border x:Name="BdCalibRes2A" BorderBrush="LightGray" BorderThickness="1" Margin="10">
                     <StackPanel>
-                        <Label Content="2A" FontSize="20" FontWeight="Bold"/>
+                        <Label Content="400mA" FontSize="20" FontWeight="Bold"/>
                         <Label x:Name="LbCalibResPass2A" Content="PASS" FontSize="36" Foreground="#FF06B806" FontWeight="Bold"/>
                         <Label x:Name="LbCalibResFail2A" Content="FAIL" FontSize="36" FontWeight="Bold" Foreground="#FFEA0D0D"/>
                     </StackPanel>
                 </Border>
                 <Border x:Name="BdCalibRes400mA" BorderBrush="LightGray" BorderThickness="1" Margin="10">
                     <StackPanel>
-                        <Label Content="400mA" FontSize="20" FontWeight="Bold"/>
+                        <Label Content="200mA" FontSize="20" FontWeight="Bold"/>
                         <Label x:Name="LbCalibResPass400mA" Content="PASS" FontSize="36" Foreground="#FF06B806" FontWeight="Bold"/>
                         <Label x:Name="LbCalibResFail400mA" Content="FAIL" FontSize="36" FontWeight="Bold" Foreground="#FFEA0D0D"/>
                     </StackPanel>
                 </Border>
                 <Border x:Name="BdCalibRes200mA" BorderBrush="LightGray" BorderThickness="1" Margin="10">
                     <StackPanel>
-                        <Label Content="200mA" FontSize="20" FontWeight="Bold"/>
+                        <Label Content="40mA" FontSize="20" FontWeight="Bold"/>
                         <Label x:Name="LbCalibResPass200mA" Content="PASS" FontSize="36" Foreground="#FF06B806" FontWeight="Bold"/>
                         <Label x:Name="LbCalibResFail200mA" Content="FAIL" FontSize="36" FontWeight="Bold" Foreground="#FFEA0D0D"/>
+                    </StackPanel>
+                </Border>
+                <Border x:Name="BdCalibRes100mA" BorderBrush="LightGray" BorderThickness="1" Margin="10">
+                    <StackPanel>
+                        <Label Content="10mA" FontSize="20" FontWeight="Bold"/>
+                        <Label x:Name="LbCalibResPass100mA" Content="PASS" FontSize="36" Foreground="#FF06B806" FontWeight="Bold"/>
+                        <Label x:Name="LbCalibResFail100mA" Content="FAIL" FontSize="36" FontWeight="Bold" Foreground="#FFEA0D0D"/>
                     </StackPanel>
                 </Border>
             </StackPanel>
