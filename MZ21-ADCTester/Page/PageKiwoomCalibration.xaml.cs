@@ -133,7 +133,8 @@ namespace MZ21_ADCTester.Page
         private void Init()
         {
             LoadSetting();
-            ResetUICalib();
+            //ResetUICalib();
+            SetCalibRes2();
             CalibrationGetValue();
 
             _calibTimer = new DispatcherTimer();                    //객체생성
@@ -154,6 +155,21 @@ namespace MZ21_ADCTester.Page
             CbRange[3] = ChkbRange200mA;
             CbRange[4] = ChkbRange40mA;
             CbRange[5] = ChkbRange20mA;
+
+            if(KiwoomCommon.SelectModelIndex == 0)
+            {
+                LbCalRes4A.Content = "4A";
+                LbCalRes2A.Content = "2A";
+                LbCalRes04A.Content = "0.4A";
+                LbCalRes02A.Content = "0.2A";
+            }
+            else 
+            {
+                LbCalRes4A.Content = "0.4A";
+                LbCalRes2A.Content = "0.2A";
+                LbCalRes04A.Content = "0.04A";
+                LbCalRes02A.Content = "0.02A";
+            }
         }
 
         public void ResetUICalib()
@@ -172,16 +188,36 @@ namespace MZ21_ADCTester.Page
             Border border = range == CurrentRange.I4A ? BdCalibRes4A
                 : range == CurrentRange.I2A ? BdCalibRes2A
                 : range == CurrentRange.I400mA ? BdCalibRes400mA : BdCalibRes200mA;
+
             Label lbPass = range == CurrentRange.I4A ? LbCalibResPass4A
                 : range == CurrentRange.I2A ? LbCalibResPass2A
                 : range == CurrentRange.I400mA ? LbCalibResPass400mA : LbCalibResPass200mA;
+
             Label lbFail = range == CurrentRange.I4A ? LbCalibResFail4A
                 : range == CurrentRange.I2A ? LbCalibResFail2A
                 : range == CurrentRange.I400mA ? LbCalibResFail400mA : LbCalibResFail200mA;
 
-            border.Visibility = visibility;
+            //border.Visibility = visibility;
             lbPass.Visibility = isPass ? Visibility.Visible : Visibility.Collapsed;
             lbFail.Visibility = isPass ? Visibility.Collapsed : Visibility.Visible;
+
+
+
+        }
+
+        public void SetCalibRes2()
+        {
+            LbCalibResPass4A.Visibility = Visibility.Collapsed;
+            LbCalibResFail4A.Visibility = Visibility.Collapsed;
+
+            LbCalibResPass2A.Visibility = Visibility.Collapsed;
+            LbCalibResFail2A.Visibility = Visibility.Collapsed;
+
+            LbCalibResPass400mA.Visibility = Visibility.Collapsed;
+            LbCalibResFail400mA.Visibility = Visibility.Collapsed;
+
+            LbCalibResPass200mA.Visibility = Visibility.Collapsed;
+            LbCalibResFail200mA.Visibility = Visibility.Collapsed;
         }
 
         private void LoadSetting()
@@ -409,7 +445,9 @@ namespace MZ21_ADCTester.Page
             BtnStartCalibration.Content = "STOP";
             CurrStage = 1;
             bStageUp = false;
-            ResetUICalib();
+            //ResetUICalib();
+            SetCalibRes2();
+
         }
 
         private CalibCondition GetCond(CurrentRange range)
@@ -785,15 +823,31 @@ namespace MZ21_ADCTester.Page
 
                         SetCalibRes(_calibResult.Range, Visibility.Visible, _calibResult.IsPass);
 
-                        BtnStartCalibration.Content = "START";
+                        //BtnStartCalibration.Content = "START";
                         _calibState = CalibState.None;
+
+                        GbRange.IsEnabled = true;
+                        BtnStartCalibration.IsEnabled = false;
+
+                        if (_calibResult.IsPass) Console.Beep(1000, 500);
+                        else
+                        {
+                            Console.Beep(500, 500);
+                            Thread.Sleep(200);
+                            Console.Beep(500, 500);
+                            Thread.Sleep(200);
+                            Console.Beep(500, 500);
+                        }
 
                         break;
                     case CalibState.Stopping:
                         
                         if(_calibResult != null) SetCalibRes(_calibResult.Range, Visibility.Collapsed);
-                        BtnStartCalibration.Content = "START";
+                        //BtnStartCalibration.Content = "START";
                         _calibState = CalibState.None;
+
+                        GbRange.IsEnabled = true;
+                        BtnStartCalibration.IsEnabled = false;
 
                         break;
                 }
@@ -1399,6 +1453,8 @@ namespace MZ21_ADCTester.Page
 
         private void BtnSettingRange_Click(object sender, RoutedEventArgs e)
         {
+            _conditions = new List<CalibCondition>();
+
             if (_calibState != CalibState.None)
             {
                 return;
@@ -1419,6 +1475,7 @@ namespace MZ21_ADCTester.Page
                 else CbRange[i].IsChecked = false;
             }
 
+            //장비별 Range Setting
             if (KiwoomCommon.SelectModelIndex == 0)
             {
                 var rangeNum = (byte)(Btn.Name == "BtnRange4A" ? 1
@@ -1428,6 +1485,23 @@ namespace MZ21_ADCTester.Page
                 var rangeCond = new st_range_cond(0);
                 rangeCond.Range = rangeNum;
                 KiwoomCommon.MxzComm.WriteData(rangeCond);
+
+                for (int i = 0; i < 4; i++) 
+                {
+                    if ((i == 0 && ChkbRange4A.IsChecked == true)
+                     || (i == 1 && ChkbRange2A.IsChecked == true)
+                     || (i == 2 && ChkbRange400mA.IsChecked == true)
+                     || (i == 3 && ChkbRange200mA.IsChecked == true))
+                    {
+                        var cond = GetCond(i == 0 ? CurrentRange.I4A
+                                         : i == 1 ? CurrentRange.I2A
+                                         : i == 2 ? CurrentRange.I400mA
+                                                  : CurrentRange.I200mA);
+                        if (cond == null)
+                            return;
+                        _conditions.Add(cond);
+                    }
+                }
             }
 
             else if (KiwoomCommon.SelectModelIndex == 1 || KiwoomCommon.SelectModelIndex == 2)
@@ -1439,7 +1513,55 @@ namespace MZ21_ADCTester.Page
                 var rangeCond = new st_range_cond(0);
                 rangeCond.Range = rangeNum;
                 KiwoomCommon.MxzComm.WriteData(rangeCond);
+
+                for (int i = 0; i < 4; i++) 
+                {
+                    if ((i == 0 && ChkbRange400mA.IsChecked == true)
+                     || (i == 1 && ChkbRange200mA.IsChecked == true)
+                     || (i == 2 && ChkbRange40mA.IsChecked == true)
+                     || (i == 3 && ChkbRange20mA.IsChecked == true))
+                    {
+                        var cond = GetCond(i == 0 ? CurrentRange.I4A
+                                         : i == 1 ? CurrentRange.I2A
+                                         : i == 2 ? CurrentRange.I400mA
+                                                  : CurrentRange.I200mA);
+                        if (cond == null)
+                            return;
+                        _conditions.Add(cond);
+                    }
+                }
             }
+
+            SaveSetting();
+
+            _currRangeIdx = 0;
+            _currRange    = _conditions[0].Range;
+            _reference    = _conditions[0].Reference;
+            _resist       = _conditions[0].Resistance;
+            _induct       = _conditions[0].Inductance;
+
+            _calibMode = CalibMode.GainOnlyLApply;
+            _currRepeatIdx = -1;
+            _calibResults = new List<CalibResult>();
+
+            switch (_calibMode)
+            {
+                case CalibMode.All:
+                case CalibMode.GainOnly:
+                case CalibMode.GainOnlyLApply:
+                    _calibState = CalibState.Start;
+                    break;
+                case CalibMode.EISOnly:
+                    _calibState = CalibState.StartGainApplied;
+                    break;
+            }
+            CurrStage = 1;
+            bStageUp = false;
+            //ResetUICalib();
+
+            //SetCalibRes2();
+            GbRange.IsEnabled = false;
+            BtnStartCalibration.IsEnabled = true;
         }
 
         public void DisConnectActionFunc(bool conntectFlag)
