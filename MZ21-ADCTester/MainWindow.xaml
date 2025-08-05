@@ -6,7 +6,7 @@
         xmlns:local="clr-namespace:MZ21_ADCTester"
         xmlns:Page="clr-namespace:MZ21_ADCTester.Page" x:Class="MZ21_ADCTester.MainWindow"
         mc:Ignorable="d"
-        Title="MZ-21 ADCTester Range Add v0.1.2.4" Height="330" Width="350" ResizeMode="CanMinimize" KeyDown="Window_KeyDown">
+        Title="MZ-21 ADCTester Range Add v0.1.2.5" Height="330" Width="350" ResizeMode="CanMinimize" KeyDown="Window_KeyDown">
 
     <Grid>
         <Grid.ColumnDefinitions>

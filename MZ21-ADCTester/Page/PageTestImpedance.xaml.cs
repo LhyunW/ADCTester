@@ -229,7 +229,8 @@ namespace MZ21_ADCTester.Page
                 TbTestStat.Text = Util.GetEnumDescription((State)tStat.Test);
 
                 if(TbTestStat.Text.Equals("Ready") && BtnStartTest.Content.Equals("START") ||
-                   TbTestStat.Text.Equals("Testing") && BtnStartTest.Content.Equals("STOP"))
+                   TbTestStat.Text.Equals("Testing") && BtnStartTest.Content.Equals("STOP") ||
+                   TbTestStat.Text.Equals("NotReady") && BtnStartTest.Content.Equals("START"))
                 {
                     BtnStartTest.IsEnabled = true;
                 }
@@ -836,6 +837,15 @@ namespace MZ21_ADCTester.Page
         private void BtnNextZData_Click(object sender, RoutedEventArgs e)
         {
             SelectedFreqIdx++;
+        }
+
+        private void UserControl_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.Key == Key.M && Keyboard.Modifiers == (ModifierKeys.Control | ModifierKeys.Alt))
+            {
+                if (BtnStartTest.IsEnabled == true) BtnStartTest.IsEnabled = false;
+                else BtnStartTest.IsEnabled = true;
+            }
         }
     }
 }
