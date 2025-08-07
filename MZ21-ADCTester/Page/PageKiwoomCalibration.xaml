@@ -63,6 +63,7 @@
                             <ColumnDefinition Width="50*"/>
                         </Grid.ColumnDefinitions>
                         <Button x:Name="BtnStartCalibration" Grid.Column="1" VerticalAlignment="Stretch"  Content="STOP" Margin="10,10,0,10" Click="BtnStartCalibration_Click" />
+                        <Button x:Name="BtnResetCalibration" Grid.Column="2" VerticalAlignment="Stretch"  Content="Reset" Margin="10,10,0,10" Click="BtnResetCalibration_Click" />
                     </Grid>
 
                 </Grid>

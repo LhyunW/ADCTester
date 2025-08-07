@@ -829,14 +829,14 @@ namespace MZ21_ADCTester.Page
                         GbRange.IsEnabled = true;
                         BtnStartCalibration.IsEnabled = false;
 
-                        if (_calibResult.IsPass) Console.Beep(1000, 500);
+                        if (_calibResult.IsPass) Console.Beep(300, 5000);
                         else
                         {
-                            Console.Beep(500, 500);
+                            Console.Beep(1000, 500);
                             Thread.Sleep(200);
-                            Console.Beep(500, 500);
+                            Console.Beep(1000, 500);
                             Thread.Sleep(200);
-                            Console.Beep(500, 500);
+                            Console.Beep(1000, 500);
                         }
 
                         break;
@@ -1573,6 +1573,30 @@ namespace MZ21_ADCTester.Page
         private void UserControl_Loaded(object sender, RoutedEventArgs e)
         {
             Init();
+        }
+
+        private void BtnResetCalibration_Click(object sender, RoutedEventArgs e)
+        {
+            LbCalibResPass4A.Content = "";
+            LbCalibResPass2A.Content = "";
+            LbCalibResPass400mA.Content = "";
+            LbCalibResPass200mA.Content = "";
+
+            LbCalibResFail4A.Content = "";
+            LbCalibResFail2A.Content = "";
+            LbCalibResFail400mA.Content = "";
+            LbCalibResFail200mA.Content = "";
+
+            //Console.Beep(1000, 500);
+            //Thread.Sleep(200);
+            //Console.Beep(1000, 500);
+            //Thread.Sleep(200);
+            //Console.Beep(1000, 500);
+        }
+
+        private void BtnResetCalibration_Click22(object sender, RoutedEventArgs e)
+        {
+            //Console.Beep(300, 5000);
         }
 
 
